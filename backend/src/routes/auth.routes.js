@@ -9,4 +9,6 @@ router.get('/me', requireAdmin, (req, res) => {
   res.json({ status: 'success', data: req.user });
 });
 
+router.post('/login', controller.login);
+
 module.exports = router;

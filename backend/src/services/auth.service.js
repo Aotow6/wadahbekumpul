@@ -20,4 +20,22 @@ async function adminLogin(staffId, pin) {
   return { token, staff: { id: admin.id, name: admin.name, role: admin.role } };
 }
 
-module.exports = { adminLogin };
+async function login(staffId, pin) {
+  const { rows } = await pool.query(
+    `SELECT id, name, role, pin_hash FROM staff
+     WHERE id = $1 AND is_active = TRUE`,
+    [staffId]
+  );
+  const user = rows[0];
+  const valid = user && user.pin_hash && (await bcrypt.compare(pin, user.pin_hash));
+  if (!valid) return null;
+
+  const token = jwt.sign(
+    { id: user.id, role: user.role },
+    process.env.JWT_SECRET,
+    { expiresIn: '12h' }
+  );
+  return { token, staff: { id: user.id, name: user.name, role: user.role } };
+}
+
+module.exports = { adminLogin, login };

@@ -31,4 +31,6 @@ app.use('/api/v1/ingredients', requireAdmin, require('./routes/ingredient.routes
 
 app.use('/api/v1/menus', require('./routes/menu.routes'));
 
+app.use('/api/v1/shifts', require('./routes/shift.routes'));
+
 module.exports = app;

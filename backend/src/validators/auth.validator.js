@@ -5,4 +5,9 @@ const adminLoginSchema = Joi.object({
   pin: Joi.string().min(4).max(12).required(),
 });
 
-module.exports = { adminLoginSchema };
+const loginSchema = Joi.object({
+  staff_id: Joi.number().integer().positive().required(),
+  pin: Joi.string().min(4).max(12).required(),
+}).required();
+
+module.exports = { adminLoginSchema, loginSchema };
