@@ -1,0 +1,29 @@
+const express = require('express');
+const cors = require('cors');
+
+const app = express();
+app.use(cors());
+app.use(express.json());
+
+const pool = require('./db/pool');
+
+app.get('/api/v1/health', async (req, res) => {
+  try {
+    const { rows } = await pool.query('SELECT now() AS waktu');
+    res.json({ status: 'ok', db: 'terhubung', waktu: rows[0].waktu });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ status: 'error', db: 'gagal terhubung' });
+  }
+});
+
+app.use('/api/v1/staff', require('./routes/staff.routes'));
+
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ status: 'error', message: 'Terjadi kesalahan pada server' });
+});
+
+app.use('/api/v1/auth', require('./routes/auth.routes'));
+
+module.exports = app;
