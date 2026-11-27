@@ -1,0 +1,110 @@
+import React, { useMemo, useState } from 'react';
+import { Ban, Search } from 'lucide-react';
+import CancellationDialog from '../../components/CancellationDialog';
+import DateNavigator from '../../components/DateNavigator';
+import PageHeader from '../../components/PageHeader';
+import { formatDate, getTodayDate } from '../../utils/dates';
+import { readTransactions, saveTransactions } from '../../utils/transactions';
+
+const money = (value) => `Rp${value.toLocaleString('id-ID')}`;
+
+export default function StaffRiwayat() {
+  const staffName = sessionStorage.getItem('wadah.staffName') || 'Rani';
+  const [transactions, setTransactions] = useState(readTransactions);
+  const [date, setDate] = useState(getTodayDate);
+  const [filter, setFilter] = useState('Semua');
+  const [search, setSearch] = useState('');
+  const [pendingCancellation, setPendingCancellation] = useState(null);
+  const staffTransactions = useMemo(
+    () => transactions.filter((item) => item.staff === staffName && item.date === date),
+    [date, staffName, transactions]
+  );
+  const filteredTransactions = useMemo(() => staffTransactions.filter((item) => {
+    const matchesStatus = filter === 'Semua' || item.status === filter;
+    const query = search.trim().toLowerCase();
+    const matchesSearch = `${item.id} ${staffName} ${item.items} ${item.method} ${item.status} ${item.cancelReason || ''}`.toLowerCase().includes(query);
+    return matchesStatus && matchesSearch;
+  }), [filter, search, staffName, staffTransactions]);
+  const successfulTotal = staffTransactions.filter((item) => item.status === 'Berhasil').reduce((sum, item) => sum + item.total, 0);
+
+  const cancelTransaction = (reason) => {
+    if (!pendingCancellation) return;
+    const updatedTransactions = transactions.map((item) => item.id === pendingCancellation.id
+      ? { ...item, status: 'Dibatalkan', cancelReason: reason, cancelledBy: staffName, cancelledAt: new Date().toISOString() }
+      : item);
+    saveTransactions(updatedTransactions);
+    setTransactions(updatedTransactions);
+    setPendingCancellation(null);
+  };
+
+  return (
+    <div className="p-4 md:p-8 max-w-7xl mx-auto">
+      <PageHeader title="Riwayat Saya" subtitle={`Transaksi ${staffName} yang tercatat pada tanggal terpilih.`} />
+      <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="rounded-2xl border-2 border-brand-maroon bg-brand-orange p-5 text-brand-maroon shadow-[4px_4px_0px_#3E1A2B]">
+          <p className="text-xs font-bold uppercase tracking-wide">Penjualan berhasil</p><p className="mt-1 font-display text-2xl font-extrabold">{money(successfulTotal)}</p>
+        </div>
+        <div className="rounded-2xl border-2 border-brand-maroon bg-white p-5 text-brand-maroon shadow-[4px_4px_0px_#3E1A2B]">
+          <p className="text-xs font-bold uppercase tracking-wide text-gray-500">Jumlah transaksi</p><p className="mt-1 font-display text-2xl font-extrabold">{staffTransactions.length}</p>
+        </div>
+      </div>
+
+      <section className="rounded-3xl border-2 border-brand-maroon bg-white p-4 shadow-[4px_4px_0px_#3E1A2B] md:p-6">
+        <div className="mb-5 flex flex-col gap-4">
+          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-center">
+            <div>
+              <h2 className="font-display text-xl font-bold text-brand-maroon">Transaksi · {formatDate(date)}</h2>
+              <p className="mt-1 text-xs text-gray-500">{staffTransactions.length} transaksi pada tanggal ini</p>
+            </div>
+            <div className="w-full md:w-[360px]"><DateNavigator value={date} onChange={setDate} /></div>
+          </div>
+          <label className="flex items-center gap-2 rounded-xl border-2 border-brand-maroon px-3 py-2 md:max-w-sm">
+            <Search size={16} className="text-gray-400" />
+            <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Cari ID, staff, menu..." className="w-full outline-none text-sm" />
+          </label>
+        </div>
+        <div className="mb-4 flex gap-2 overflow-x-auto pb-1">
+          {['Semua', 'Berhasil', 'Dibatalkan'].map((status) => (
+            <button key={status} type="button" onClick={() => setFilter(status)} className={`whitespace-nowrap rounded-full border-2 border-brand-maroon px-4 py-1.5 text-xs font-bold ${filter === status ? 'bg-brand-maroon text-white' : 'bg-white text-brand-maroon'}`}>{status}</button>
+          ))}
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full min-w-[760px] text-left">
+            <thead><tr className="border-b-2 border-gray-100 text-[10px] uppercase tracking-wider text-gray-500">
+              <th className="p-3">ID / Waktu</th><th className="p-3">Menu</th><th className="p-3">Pembayaran</th><th className="p-3 text-right">Total</th><th className="p-3 text-center">Status</th><th className="p-3 text-center">Aksi</th>
+            </tr></thead>
+            <tbody>{filteredTransactions.map((item) => (
+              <tr key={item.id} className="border-b border-gray-100 last:border-0 hover:bg-gray-50">
+                <td className="p-3"><p className="text-sm font-bold text-brand-maroon">{item.id}</p><p className="font-mono text-xs text-gray-500">{item.time}</p></td>
+                <td className="max-w-sm p-3 text-sm text-brand-maroon">{item.items}</td>
+                <td className="p-3 text-xs font-bold text-brand-maroon">{item.method}</td>
+                <td className="p-3 text-right font-mono text-sm text-brand-maroon">{money(item.total)}</td>
+                <td className="p-3 text-center">
+                  <span className={`whitespace-nowrap rounded-full border px-3 py-1 text-[10px] font-bold ${item.status === 'Berhasil' ? 'border-brand-maroon text-brand-maroon' : 'border-brand-orange bg-[#FCEAE8] text-brand-orange'}`}>{item.status}</span>
+                  {item.cancelReason && <p title={item.cancelReason} className="mt-1 max-w-40 text-[10px] text-gray-500">{item.cancelledBy} · {item.cancelReason}</p>}
+                  {item.cancelledAt && <p className="mt-1 text-[10px] text-gray-400">{new Date(item.cancelledAt).toLocaleString('id-ID')}</p>}
+                </td>
+                <td className="p-3 text-center">
+                  {item.status === 'Berhasil' ? (
+                    <button type="button" onClick={() => setPendingCancellation(item)} aria-label={`Batalkan ${item.id}`} title="Batalkan transaksi" className="rounded-lg border border-brand-maroon p-2 text-brand-maroon hover:bg-[#FCEAE8]"><Ban size={15} /></button>
+                  ) : <span className="text-[10px] font-bold text-gray-400">Tercatat</span>}
+                </td>
+              </tr>
+            ))}</tbody>
+          </table>
+          {!filteredTransactions.length && <p className="py-8 text-center text-sm text-gray-500">Tidak ada transaksi yang cocok dengan tanggal dan pencarian.</p>}
+        </div>
+      </section>
+
+      {pendingCancellation && (
+        <CancellationDialog
+          transaction={pendingCancellation}
+          cancelledBy={staffName}
+          onClose={() => setPendingCancellation(null)}
+          onConfirm={cancelTransaction}
+        />
+      )}
+    </div>
+  );
+}
