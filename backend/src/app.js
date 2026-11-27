@@ -26,4 +26,9 @@ app.use((err, req, res, next) => {
 
 app.use('/api/v1/auth', require('./routes/auth.routes'));
 
+const { requireAdmin } = require('./middleware/auth');
+app.use('/api/v1/ingredients', requireAdmin, require('./routes/ingredient.routes'));
+
+app.use('/api/v1/menus', require('./routes/menu.routes'));
+
 module.exports = app;
