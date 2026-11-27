@@ -33,4 +33,6 @@ app.use('/api/v1/menus', require('./routes/menu.routes'));
 
 app.use('/api/v1/shifts', require('./routes/shift.routes'));
 
+app.use('/api/v1/transactions', require('./routes/transaction.routes'));
+
 module.exports = app;
