@@ -37,4 +37,8 @@ app.use('/api/v1/transactions', require('./routes/transaction.routes'));
 
 app.use('/api/v1/addons', require('./routes/addon.routes'));
 
+app.use('/api/v1/playbox', require('./routes/playbox.routes'));
+
+app.use('/api/v1/expenses', require('./routes/expense.routes'));
+
 module.exports = app;
