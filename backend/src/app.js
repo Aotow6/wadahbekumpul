@@ -41,4 +41,8 @@ app.use('/api/v1/playbox', require('./routes/playbox.routes'));
 
 app.use('/api/v1/expenses', require('./routes/expense.routes'));
 
+app.use('/api/v1/reports', requireAdmin, require('./routes/report.routes'));
+
+app.use('/api/v1/cash-closings', requireAdmin, require('./routes/cash.routes'));
+
 module.exports = app;
