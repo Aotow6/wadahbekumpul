@@ -35,4 +35,6 @@ app.use('/api/v1/shifts', require('./routes/shift.routes'));
 
 app.use('/api/v1/transactions', require('./routes/transaction.routes'));
 
+app.use('/api/v1/addons', require('./routes/addon.routes'));
+
 module.exports = app;
