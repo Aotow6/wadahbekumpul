@@ -152,4 +152,101 @@ async function create(user, input) {
   }
 }
 
-module.exports = { create };
+async function list(user, { date = null, status = null }) {
+  const staffId = user.role === 'admin' ? null : user.id;
+  const { rows } = await pool.query(
+    `SELECT v.transaction_id AS id, v.code, v.occurred_at, v.status, v.payment_method,
+            v.total_amount, v.cups, v.staff_id, s.name AS staff_name
+     FROM v_transaction_totals v
+     JOIN staff s ON s.id = v.staff_id
+     WHERE (v.occurred_at AT TIME ZONE 'Asia/Makassar')::date
+             = COALESCE($1::date, (now() AT TIME ZONE 'Asia/Makassar')::date)
+       AND ($2::int IS NULL OR v.staff_id = $2)
+       AND ($3::text IS NULL OR v.status = $3)
+     ORDER BY v.occurred_at DESC`,
+    [date, staffId, status]
+  );
+  return rows;
+}
+
+async function detail(user, id) {
+  const head = await pool.query(
+    `SELECT v.transaction_id AS id, v.code, v.occurred_at, v.status, v.payment_method,
+            v.total_amount, v.cups, v.hpp, v.gross_profit, v.hpp_incomplete,
+            v.staff_id, s.name AS staff_name,
+            t.cancel_reason, t.canceled_at, t.note
+     FROM v_transaction_totals v
+     JOIN transactions t ON t.id = v.transaction_id
+     JOIN staff s ON s.id = v.staff_id
+     WHERE v.transaction_id = $1`,
+    [id]
+  );
+  const trx = head.rows[0];
+  if (!trx || (user.role !== 'admin' && trx.staff_id !== user.id)) return null;
+
+  const items = await pool.query(
+    `SELECT ti.line_no, ti.menu_id, m.name AS menu_name, ti.qty, ti.unit_price, ti.note,
+            COALESCE(
+              json_agg(json_build_object(
+                'addon_id', a.addon_id, 'name', ad.name, 'qty', a.qty, 'unit_price', a.unit_price
+              )) FILTER (WHERE a.addon_id IS NOT NULL), '[]'
+            ) AS addons
+     FROM transaction_items ti
+     JOIN menus m ON m.id = ti.menu_id
+     LEFT JOIN transaction_item_addons a ON a.transaction_item_id = ti.id
+     LEFT JOIN addons ad ON ad.id = a.addon_id
+     WHERE ti.transaction_id = $1
+     GROUP BY ti.id, m.name
+     ORDER BY ti.line_no`,
+    [id]
+  );
+
+  return {
+    ...trx,
+    hpp: Number(trx.hpp),
+    gross_profit: Number(trx.gross_profit),
+    items: items.rows,
+  };
+}
+
+async function cancel(user, id, reason) {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+
+    const { rows } = await client.query(
+      'SELECT id, staff_id, shift_id, status FROM transactions WHERE id = $1 FOR UPDATE',
+      [id]
+    );
+    const t = rows[0];
+    if (!t) throw fail(404, 'Transaksi tidak ditemukan');
+    if (t.status === 'BATAL') throw fail(409, 'Transaksi sudah dibatalkan');
+
+    if (user.role !== 'admin') {
+      if (t.staff_id !== user.id) throw fail(403, 'Hanya bisa membatalkan transaksi sendiri');
+      const sh = await client.query(
+        'SELECT id FROM shifts WHERE staff_id = $1 AND ended_at IS NULL',
+        [user.id]
+      );
+      if (!sh.rows[0] || sh.rows[0].id !== t.shift_id) {
+        throw fail(403, 'Hanya bisa membatalkan transaksi dari shift yang sedang berjalan');
+      }
+    }
+
+    await client.query(
+      `UPDATE transactions
+       SET status = 'BATAL', cancel_reason = $2, canceled_by = $3, canceled_at = now()
+       WHERE id = $1`,
+      [id, reason, user.id]
+    );
+    await client.query('COMMIT');
+    return { id, status: 'BATAL', cancel_reason: reason };
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
+module.exports = { create, list, detail, cancel };
