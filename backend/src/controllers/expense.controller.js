@@ -1,6 +1,6 @@
 const service = require('../services/expense.service');
-const { createSchema, listQuerySchema } = require('../validators/expense.validator');
-const { handleError, validate } = require('../utils/http');
+const { createSchema, listQuerySchema, cancelSchema } = require('../validators/expense.validator');
+const { handleError, validate, isId } = require('../utils/http');
 
 async function categories(req, res, next) {
   try {
@@ -30,4 +30,17 @@ async function list(req, res, next) {
   }
 }
 
-module.exports = { categories, create, list };
+async function cancel(req, res, next) {
+  try {
+    if (!isId(req.params.id)) {
+      return res.status(400).json({ status: 'fail', message: 'ID tidak valid' });
+    }
+    const v = validate(cancelSchema, req.body, res);
+    if (!v) return;
+    res.json({ status: 'success', data: await service.cancel(req.user, req.params.id, v.reason) });
+  } catch (err) {
+    handleError(err, res, next);
+  }
+}
+
+module.exports = { categories, create, list, cancel };

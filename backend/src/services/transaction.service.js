@@ -156,9 +156,25 @@ async function list(user, { date = null, status = null }) {
   const staffId = user.role === 'admin' ? null : user.id;
   const { rows } = await pool.query(
     `SELECT v.transaction_id AS id, v.code, v.occurred_at, v.status, v.payment_method,
-            v.total_amount, v.cups, v.staff_id, s.name AS staff_name
+            v.total_amount, v.cups, v.staff_id, s.name AS staff_name,
+            t.cancel_reason, t.canceled_at, cb.name AS canceled_by_name,
+            (SELECT string_agg(
+                      ti.qty::text || '× ' || m.name || COALESCE(' (' || ad.txt || ')', ''),
+                      ', ' ORDER BY ti.line_no)
+               FROM transaction_items ti
+               JOIN menus m ON m.id = ti.menu_id
+               LEFT JOIN LATERAL (
+                 SELECT string_agg(a.name || CASE WHEN x.qty > 1 THEN ' ×' || x.qty::text ELSE '' END,
+                                   ', ' ORDER BY a.name) AS txt
+                 FROM transaction_item_addons x
+                 JOIN addons a ON a.id = x.addon_id
+                 WHERE x.transaction_item_id = ti.id
+               ) ad ON TRUE
+              WHERE ti.transaction_id = v.transaction_id) AS items_summary
      FROM v_transaction_totals v
+     JOIN transactions t ON t.id = v.transaction_id
      JOIN staff s ON s.id = v.staff_id
+     LEFT JOIN staff cb ON cb.id = t.canceled_by
      WHERE (v.occurred_at AT TIME ZONE 'Asia/Makassar')::date
              = COALESCE($1::date, (now() AT TIME ZONE 'Asia/Makassar')::date)
        AND ($2::int IS NULL OR v.staff_id = $2)
@@ -174,10 +190,11 @@ async function detail(user, id) {
     `SELECT v.transaction_id AS id, v.code, v.occurred_at, v.status, v.payment_method,
             v.total_amount, v.cups, v.hpp, v.gross_profit, v.hpp_incomplete,
             v.staff_id, s.name AS staff_name,
-            t.cancel_reason, t.canceled_at, t.note
+            t.cancel_reason, t.canceled_at, cb.name AS canceled_by_name, t.note
      FROM v_transaction_totals v
      JOIN transactions t ON t.id = v.transaction_id
      JOIN staff s ON s.id = v.staff_id
+     LEFT JOIN staff cb ON cb.id = t.canceled_by
      WHERE v.transaction_id = $1`,
     [id]
   );

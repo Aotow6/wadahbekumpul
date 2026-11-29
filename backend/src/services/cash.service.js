@@ -11,8 +11,10 @@ async function getDay({ date = null }) {
             CASE WHEN m.method = 'Tunai' THEN (
               SELECT COALESCE(SUM(e.amount), 0)::int FROM expenses e
               WHERE e.payment_method = 'Tunai'
+                AND e.status = 'AKTIF'
                 AND (e.spent_at AT TIME ZONE 'Asia/Makassar')::date = d.day
             ) END AS cash_expenses,
+            COALESCE((SELECT value::numeric FROM settings WHERE key = 'cash_diff_threshold_pct'), 0.02) AS threshold_pct,
             c.counted_amount, c.diff_amount, c.diff_pct, c.is_flagged, c.note, c.closed_at
      FROM d
      CROSS JOIN (VALUES ('Tunai'), ('QRIS')) AS m(method)
@@ -23,6 +25,26 @@ async function getDay({ date = null }) {
   );
   return rows.map((r) => ({
     ...r,
+    threshold_pct: Number(r.threshold_pct),
+    diff_pct: r.diff_pct === null ? null : Number(r.diff_pct),
+  }));
+}
+
+async function history({ from = null, to = null }) {
+  const { rows } = await pool.query(
+    `SELECT to_char(c.closing_date, 'YYYY-MM-DD') AS date, c.method,
+            c.system_amount, c.counted_amount, c.diff_amount, c.diff_pct, c.is_flagged,
+            c.threshold_pct, c.note, c.closed_at, s.name AS closed_by_name
+     FROM cash_closings c
+     JOIN staff s ON s.id = c.closed_by
+     WHERE c.closing_date BETWEEN COALESCE($1::date, (now() AT TIME ZONE 'Asia/Makassar')::date - 29)
+                              AND COALESCE($2::date, (now() AT TIME ZONE 'Asia/Makassar')::date)
+     ORDER BY c.closing_date DESC, c.method DESC`,
+    [from, to]
+  );
+  return rows.map((r) => ({
+    ...r,
+    threshold_pct: Number(r.threshold_pct),
     diff_pct: r.diff_pct === null ? null : Number(r.diff_pct),
   }));
 }
@@ -64,4 +86,4 @@ async function close(user, { date, method, counted_amount, note = null }) {
   };
 }
 
-module.exports = { getDay, close };
+module.exports = { getDay, history, close };

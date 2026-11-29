@@ -5,5 +5,6 @@ const { requireAuth } = require('../middleware/auth');
 router.get('/categories', requireAuth, controller.categories);
 router.get('/', requireAuth, controller.list);
 router.post('/', requireAuth, controller.create);
+router.post('/:id/cancel', requireAuth, controller.cancel);
 
 module.exports = router;

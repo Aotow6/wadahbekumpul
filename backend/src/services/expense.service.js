@@ -47,7 +47,7 @@ async function list(user, { date = null }) {
   const staffId = user.role === 'admin' ? null : user.id;
   const { rows } = await pool.query(
     `SELECT e.id, e.code, e.spent_at, e.description, e.amount, e.payment_method,
-            c.name AS category, c.in_hpp, s.name AS staff_name
+            e.status, e.cancel_reason, c.name AS category, c.in_hpp, s.name AS staff_name
      FROM expenses e
      JOIN expense_categories c ON c.id = e.category_id
      JOIN staff s ON s.id = e.staff_id
@@ -60,4 +60,43 @@ async function list(user, { date = null }) {
   return rows;
 }
 
-module.exports = { categories, create, list };
+async function cancel(user, id, reason) {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const { rows } = await client.query(
+      'SELECT id, staff_id, shift_id, status FROM expenses WHERE id = $1 FOR UPDATE',
+      [id]
+    );
+    const e = rows[0];
+    if (!e) throw fail(404, 'Pengeluaran tidak ditemukan');
+    if (e.status === 'BATAL') throw fail(409, 'Pengeluaran sudah dibatalkan');
+
+    if (user.role !== 'admin') {
+      if (e.staff_id !== user.id) throw fail(403, 'Hanya bisa membatalkan pengeluaran sendiri');
+      const sh = await client.query(
+        'SELECT id FROM shifts WHERE staff_id = $1 AND ended_at IS NULL',
+        [user.id]
+      );
+      if (!sh.rows[0] || sh.rows[0].id !== e.shift_id) {
+        throw fail(403, 'Hanya bisa membatalkan pengeluaran dari shift yang sedang berjalan');
+      }
+    }
+
+    await client.query(
+      `UPDATE expenses
+       SET status = 'BATAL', cancel_reason = $2, canceled_by = $3, canceled_at = now()
+       WHERE id = $1`,
+      [id, reason, user.id]
+    );
+    await client.query('COMMIT');
+    return { id: e.id, status: 'BATAL', cancel_reason: reason };
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
+module.exports = { categories, create, list, cancel };
