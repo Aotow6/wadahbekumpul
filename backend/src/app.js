@@ -1,6 +1,8 @@
 const express = require('express');
 const cors = require('cors');
 const pool = require('./db/pool');
+const fs = require('fs');
+const path = require('path');
 const { requireAdmin } = require('./middleware/auth');
 
 const app = express();
@@ -16,6 +18,17 @@ app.get('/api/v1/health', async (req, res) => {
     res.status(500).json({ status: 'error', db: 'gagal terhubung' });
   }
 });
+
+// Dokumentasi API (Swagger UI) di /api-docs, sumber: docs/openapi.yaml
+try {
+  const swaggerUi = require('swagger-ui-express');
+  const YAML = require('yaml');
+  const spec = YAML.parse(fs.readFileSync(path.join(__dirname, '../docs/openapi.yaml'), 'utf8'));
+  app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(spec, { customSiteTitle: 'API Wadah Berkumpul' }));
+  app.get('/api-docs.json', (req, res) => res.json(spec));
+} catch (err) {
+  console.warn('Swagger tidak aktif:', err.message);
+}
 
 app.use('/api/v1/auth', require('./routes/auth.routes'));
 app.use('/api/v1/staff', require('./routes/staff.routes'));

@@ -4,7 +4,11 @@ const { handleError, validate, isId } = require('../utils/http');
 
 async function list(req, res, next) {
   try {
-    res.json({ status: 'success', data: await service.list() });
+    let data = await service.list();
+    if (req.user.role !== 'admin') {
+      data = data.map(({ id, name, category, price, is_cup }) => ({ id, name, category, price, is_cup }));
+    }
+    res.json({ status: 'success', data });
   } catch (err) {
     next(err);
   }

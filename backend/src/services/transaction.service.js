@@ -6,6 +6,12 @@ function fail(status, message) {
   return err;
 }
 
+function hideCosts(user, data) {
+  if (user.role === 'admin') return data;
+  const { hpp, gross_profit, hpp_incomplete, ...rest } = data;
+  return rest;
+}
+
 async function create(user, input) {
   const { payment_method, occurred_at = null, note = null, items } = input;
   const client = await pool.connect();
@@ -143,7 +149,7 @@ async function create(user, input) {
     await client.query('COMMIT');
 
     const t = totalRes.rows[0];
-    return { ...t, hpp: Number(t.hpp), gross_profit: Number(t.gross_profit) };
+    return hideCosts(user, { ...t, hpp: Number(t.hpp), gross_profit: Number(t.gross_profit) });
   } catch (err) {
     await client.query('ROLLBACK');
     throw err;
@@ -218,12 +224,12 @@ async function detail(user, id) {
     [id]
   );
 
-  return {
+  return hideCosts(user, {
     ...trx,
     hpp: Number(trx.hpp),
     gross_profit: Number(trx.gross_profit),
     items: items.rows,
-  };
+  });
 }
 
 async function cancel(user, id, reason) {

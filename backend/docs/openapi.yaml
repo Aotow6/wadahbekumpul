@@ -1,0 +1,2701 @@
+openapi: 3.0.3
+info:
+  title: API Wadah Berkumpul
+  version: 1.0.0
+  description: 'API back end aplikasi web kafe Wadah Berkumpul (Asah 2026, tim A26-CS095).
+
+
+    **Konvensi**
+
+    - Awalan URL `/api/v1`. Format JSON.
+
+    - Sukses: `{ "status": "success", "data": ... }`. Gagal: `{ "status": "fail" | "error", "message": "..." }` (`fail` = kesalahan input atau akses, `error` = kesalahan server).
+
+    - Autentikasi: `POST /auth/login`, lalu kirim `Authorization: Bearer <token>`. Peran: `staff` dan `admin`.
+
+    - Alur staff: login, `POST /shifts/start`, baru boleh mencatat transaksi, PlayBox, dan pengeluaran. Akhiri dengan `POST /shifts/end`.
+
+    - Uang berupa bilangan bulat rupiah. Waktu berupa ISO 8601 (UTC); "hari" dan filter `date` dihitung dalam WITA (Asia/Makassar).
+
+    - ID `bigint` (transaksi, PlayBox, pengeluaran) dikirim sebagai **string**.
+
+    - Tidak ada hapus permanen: data dibatalkan (`BATAL`) atau dinonaktifkan (`is_active`).
+
+    - Harga dan HPP di-snapshot saat transaksi dicatat, jadi riwayat tidak berubah bila harga diubah.
+
+    - HPP, margin, dan laba hanya terlihat oleh admin.
+
+    - Kode status: 200/201 sukses, 400 input tidak valid, 401 token bermasalah, 403 tidak punya akses, 404 tidak ditemukan, 409 konflik kondisi (mis. belum mulai shift).'
+servers:
+- url: /api/v1
+  description: 'Server yang sedang membuka dokumentasi ini (lokal: http://localhost:3000/api/v1)'
+tags:
+- name: Sistem
+  description: Cek kesehatan
+- name: Autentikasi
+  description: Login dan token
+- name: Staff
+  description: Kelola staff
+- name: Bahan
+  description: Data bahan baku
+- name: Menu
+  description: Menu dan resep
+- name: Tambahan
+  description: Shot dan Sirup
+- name: Shift
+  description: Mulai dan akhiri shift
+- name: Transaksi
+  description: Penjualan
+- name: PlayBox
+  description: Sewa PlayBox
+- name: Pengeluaran
+  description: Pengeluaran harian
+- name: Pengaturan
+  description: Tarif PlayBox
+- name: Dashboard
+  description: Ringkasan beranda
+- name: Laporan
+  description: Laporan admin
+- name: Kas akhir hari
+  description: Pengecekan kas
+paths:
+  /health:
+    get:
+      tags:
+      - Sistem
+      summary: Cek server dan database
+      description: '**Akses:** Tanpa login.
+
+
+        Gagal terhubung ke database: 500 dengan `{status: "error", db: "gagal terhubung"}`.'
+      responses:
+        '200':
+          description: Server dan database hidup
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: ok
+                  db:
+                    type: string
+                    example: terhubung
+                  waktu:
+                    type: string
+                    format: date-time
+  /auth/login:
+    post:
+      tags:
+      - Autentikasi
+      summary: Login (staff atau admin) dengan PIN
+      description: '**Akses:** Tanpa login. Token berlaku 12 jam. Kirim di header `Authorization: Bearer <token>`. Staff harus memanggil `POST /shifts/start` setelah login sebelum bisa mencatat transaksi.
+
+
+        401 `PIN salah` juga dikembalikan bila staff belum punya PIN atau sudah nonaktif.'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+            example:
+              staff_id: 4
+              pin: '1234'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/LoginResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /auth/admin-login:
+    post:
+      tags:
+      - Autentikasi
+      summary: Login khusus admin
+      description: '**Akses:** Tanpa login. Sama seperti `/auth/login` tetapi hanya menerima akun admin; token berlaku 8 jam. Boleh dipakai front end untuk tombol "Masuk Admin".'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+            example:
+              staff_id: 1
+              pin: '1234'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/LoginResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /auth/me:
+    get:
+      tags:
+      - Autentikasi
+      summary: Cek token yang sedang dipakai
+      description: '**Akses:** Perlu login (staff atau admin).'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/TokenPayload'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /staff:
+    get:
+      tags:
+      - Staff
+      summary: Daftar staff aktif untuk layar pilih nama
+      description: '**Akses:** Tanpa login. Sengaja terbuka karena dipakai sebelum login. Tidak memuat PIN. Urutan: admin dulu, lalu staff urut nama.'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Staff'
+    post:
+      tags:
+      - Staff
+      summary: Tambah staff
+      description: '**Akses:** Khusus admin. PIN wajib dan disimpan sebagai hash.
+
+
+        409: nama staff aktif sudah ada.'
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StaffCreate'
+            example:
+              name: Nama Staff
+              pin: '1234'
+              shift_label: Pagi
+      responses:
+        '201':
+          description: Dibuat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/StaffFull'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /staff/all:
+    get:
+      tags:
+      - Staff
+      summary: Semua staff termasuk yang nonaktif
+      description: '**Akses:** Khusus admin.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/StaffFull'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /staff/{id}:
+    patch:
+      tags:
+      - Staff
+      summary: Ubah nama, label shift, atau status aktif
+      description: '**Akses:** Khusus admin. Menonaktifkan staff juga menutup shift yang masih berjalan. Tidak ada hapus permanen. Admin tidak bisa menonaktifkan akunnya sendiri (400).'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^\d+$
+        description: ID numerik
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/StaffUpdate'
+            example:
+              is_active: false
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/StaffFull'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /staff/{id}/pin:
+    put:
+      tags:
+      - Staff
+      summary: Ganti PIN staff
+      description: '**Akses:** Khusus admin.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^\d+$
+        description: ID numerik
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PinRequest'
+      responses:
+        '200':
+          description: PIN diperbarui
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  message:
+                    type: string
+                    example: PIN diperbarui
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /ingredients:
+    get:
+      tags:
+      - Bahan
+      summary: Daftar bahan aktif
+      description: '**Akses:** Khusus admin.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Ingredient'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags:
+      - Bahan
+      summary: Tambah bahan
+      description: '**Akses:** Khusus admin. Harga beli dan isi kemasan boleh kosong; resep yang memakai bahan tanpa harga ditandai BELUM LENGKAP. Satu bahan hanya punya satu satuan (gram/ml/pcs), jadi 1 L = `pack_size: 1000` dengan `unit: ml`.'
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IngredientCreate'
+            example:
+              name: Kopi Arabika
+              unit: gram
+              purchase_price: 120000
+              pack_size: 1000
+      responses:
+        '201':
+          description: Dibuat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/Ingredient'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /ingredients/{id}:
+    patch:
+      tags:
+      - Bahan
+      summary: Ubah bahan (harga, kemasan, nama) atau nonaktifkan
+      description: '**Akses:** Khusus admin. Mengubah harga TIDAK mengubah riwayat transaksi (harga disimpan saat transaksi). Dampak ke HPP menu terlihat di `GET /menus`.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^\d+$
+        description: ID numerik
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/IngredientUpdate'
+            example:
+              purchase_price: 130000
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/Ingredient'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /menus:
+    get:
+      tags:
+      - Menu
+      summary: Daftar menu aktif
+      description: '**Akses:** Perlu login (staff atau admin). Staff menerima data untuk kasir saja (`MenuStaff`). Admin menerima juga HPP dan margin (`MenuAdmin`). Margin di sini hanya margin bahan.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    oneOf:
+                    - type: array
+                      items:
+                        $ref: '#/components/schemas/MenuStaff'
+                    - type: array
+                      items:
+                        $ref: '#/components/schemas/MenuAdmin'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    post:
+      tags:
+      - Menu
+      summary: Tambah menu beserta resep
+      description: '**Akses:** Khusus admin. Menu dan resep disimpan dalam satu transaksi database (gagal sebagian = batal semua).'
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MenuCreate'
+            example:
+              name: Kopi Tes
+              category: Kopi
+              price: 15000
+              recipe:
+              - ingredient_id: 1
+                qty: 18
+      responses:
+        '201':
+          description: Dibuat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/MenuDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /menus/{id}:
+    get:
+      tags:
+      - Menu
+      summary: Detail menu beserta resep
+      description: '**Akses:** Khusus admin.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^\d+$
+        description: ID numerik
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/MenuDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags:
+      - Menu
+      summary: Ubah menu, resep, atau nonaktifkan
+      description: '**Akses:** Khusus admin. HPP selalu dihitung dari resep; tidak ada input HPP manual.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^\d+$
+        description: ID numerik
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MenuUpdate'
+            example:
+              price: 16000
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/MenuDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /addons:
+    get:
+      tags:
+      - Tambahan
+      summary: Daftar tambahan (Shot, Sirup)
+      description: '**Akses:** Perlu login (staff atau admin). Harga diambil dari sini, jangan di-hardcode di front end. Staff tidak menerima HPP.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    oneOf:
+                    - type: array
+                      items:
+                        $ref: '#/components/schemas/AddonStaff'
+                    - type: array
+                      items:
+                        $ref: '#/components/schemas/AddonAdmin'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /addons/{id}/recipe:
+    put:
+      tags:
+      - Tambahan
+      summary: Atur resep tambahan
+      description: '**Akses:** Khusus admin. Resep lama diganti seluruhnya.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^\d+$
+        description: ID numerik
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddonRecipeRequest'
+            example:
+              recipe:
+              - ingredient_id: 3
+                qty: 9
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/AddonAdmin'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /shifts/current:
+    get:
+      tags:
+      - Shift
+      summary: Shift yang sedang berjalan milik akun ini
+      description: '**Akses:** Perlu login (staff atau admin).
+
+
+        `data` bernilai `null` bila belum ada shift berjalan.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    nullable: true
+                    allOf:
+                    - $ref: '#/components/schemas/Shift'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /shifts/start:
+    post:
+      tags:
+      - Shift
+      summary: Mulai shift
+      description: '**Akses:** Perlu login (staff atau admin). Satu akun hanya boleh punya satu shift berjalan.
+
+
+        409 `Shift sudah berjalan`.'
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ShiftStart'
+      responses:
+        '201':
+          description: Shift dimulai
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/Shift'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /shifts/end:
+    post:
+      tags:
+      - Shift
+      summary: Akhiri shift
+      description: '**Akses:** Perlu login (staff atau admin).
+
+
+        409 bila tidak ada shift berjalan.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/ShiftEnded'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /transactions:
+    post:
+      tags:
+      - Transaksi
+      summary: Catat transaksi penjualan
+      description: '**Akses:** Perlu login (staff atau admin). Wajib punya shift berjalan (409 bila belum). `staff_id` dan `shift_id` diambil server dari token. Harga menu, harga tambahan, dan harga bahan di-snapshot saat dicatat, jadi riwayat tidak berubah bila harga diubah. Semua langkah dalam satu transaksi database.
+
+
+        Respons untuk staff TIDAK memuat `hpp`, `gross_profit`, dan `hpp_incomplete`.
+
+
+        400 juga untuk menu atau tambahan yang tidak ada atau tidak aktif.'
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionCreate'
+            example:
+              payment_method: QRIS
+              items:
+              - menu_id: 5
+                qty: 1
+              - menu_id: 5
+                qty: 1
+                note: less ice
+                addons:
+                - addon_id: 1
+                  qty: 1
+      responses:
+        '201':
+          description: Tersimpan
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/TransactionResultAdmin'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+    get:
+      tags:
+      - Transaksi
+      summary: Riwayat transaksi
+      description: '**Akses:** Perlu login (staff atau admin). Default: hari ini (WITA). Staff hanya melihat transaksinya sendiri, admin melihat semua.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: date
+        in: query
+        required: false
+        description: Tanggal (WITA). Default hari ini.
+        schema:
+          type: string
+          pattern: ^\d{4}-\d{2}-\d{2}$
+          example: '2026-11-28'
+      - name: status
+        in: query
+        schema:
+          type: string
+          enum:
+          - SELESAI
+          - BATAL
+        description: Filter status
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TransactionListItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /transactions/{id}:
+    get:
+      tags:
+      - Transaksi
+      summary: Detail transaksi beserta baris dan tambahan
+      description: '**Akses:** Perlu login (staff atau admin). Staff hanya bisa membuka transaksinya sendiri (selain itu 404). `hpp`, `gross_profit`, `hpp_incomplete` hanya untuk admin.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^\d+$
+        description: ID numerik
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/TransactionDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /transactions/{id}/cancel:
+    post:
+      tags:
+      - Transaksi
+      summary: Batalkan transaksi
+      description: '**Akses:** Perlu login (staff atau admin). Admin boleh membatalkan transaksi mana pun. Staff hanya transaksinya sendiri yang dicatat di shift yang sedang berjalan (403 selain itu). Alasan wajib. Transaksi batal tidak dihitung di semua laporan.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^\d+$
+        description: ID numerik
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelRequest'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/CancelResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /playbox:
+    post:
+      tags:
+      - PlayBox
+      summary: Catat sewa PlayBox
+      description: '**Akses:** Perlu login (staff atau admin). Dibayar di muka di kasir, jadi pendapatan dicatat saat sewa dimulai. Wajib punya shift berjalan. Tarif per jam diambil dari `settings` dan di-snapshot.'
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlayboxCreate'
+            example:
+              duration_hours: 2
+              payment_method: Tunai
+      responses:
+        '201':
+          description: Tersimpan
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/PlayboxRental'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+    get:
+      tags:
+      - PlayBox
+      summary: Riwayat sewa PlayBox
+      description: '**Akses:** Perlu login (staff atau admin). Default hari ini. Staff hanya melihat sewa miliknya.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: date
+        in: query
+        required: false
+        description: Tanggal (WITA). Default hari ini.
+        schema:
+          type: string
+          pattern: ^\d{4}-\d{2}-\d{2}$
+          example: '2026-11-28'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PlayboxListItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /playbox/{id}/cancel:
+    post:
+      tags:
+      - PlayBox
+      summary: Batalkan sewa PlayBox
+      description: '**Akses:** Khusus admin.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^\d+$
+        description: ID numerik
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelRequest'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: object
+                    properties:
+                      id:
+                        type: integer
+                      code:
+                        type: string
+                      status:
+                        type: string
+                        example: BATAL
+                      cancel_reason:
+                        type: string
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /expenses/categories:
+    get:
+      tags:
+      - Pengeluaran
+      summary: Daftar kategori pengeluaran
+      description: '**Akses:** Perlu login (staff atau admin). Ambil dari sini, jangan di-hardcode di front end.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ExpenseCategory'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /expenses:
+    post:
+      tags:
+      - Pengeluaran
+      summary: Catat pengeluaran
+      description: '**Akses:** Perlu login (staff atau admin). Staff wajib punya shift berjalan; admin boleh tanpa shift. Metode bayar opsional.
+
+
+        400 juga bila `category_id` tidak ditemukan.'
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ExpenseCreate'
+            example:
+              description: Beli susu UHT
+              amount: 85000
+              category_id: 1
+              payment_method: Tunai
+      responses:
+        '201':
+          description: Tersimpan
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/ExpenseCreated'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '409':
+          $ref: '#/components/responses/Conflict'
+    get:
+      tags:
+      - Pengeluaran
+      summary: Daftar pengeluaran
+      description: '**Akses:** Perlu login (staff atau admin). Default hari ini. Staff hanya melihat miliknya. Pengeluaran batal tetap tampil dengan `status: BATAL`.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: date
+        in: query
+        required: false
+        description: Tanggal (WITA). Default hari ini.
+        schema:
+          type: string
+          pattern: ^\d{4}-\d{2}-\d{2}$
+          example: '2026-11-28'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ExpenseListItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /expenses/{id}/cancel:
+    post:
+      tags:
+      - Pengeluaran
+      summary: Batalkan pengeluaran
+      description: '**Akses:** Perlu login (staff atau admin). Aturan sama seperti pembatalan transaksi: admin boleh semua, staff hanya miliknya dari shift yang berjalan.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^\d+$
+        description: ID numerik
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CancelRequest'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/CancelResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /settings/playbox-rate:
+    get:
+      tags:
+      - Pengaturan
+      summary: Tarif PlayBox per jam saat ini
+      description: '**Akses:** Perlu login (staff atau admin).'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/PlayboxRate'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+    put:
+      tags:
+      - Pengaturan
+      summary: Ubah tarif PlayBox per jam
+      description: '**Akses:** Khusus admin. Hanya berlaku untuk sewa berikutnya.'
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/PlayboxRateRequest'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/PlayboxRate'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /dashboard/today:
+    get:
+      tags:
+      - Dashboard
+      summary: Ringkasan hari ini (untuk beranda staff dan admin)
+      description: '**Akses:** Perlu login (staff atau admin). Seluruh kedai, tanpa HPP, margin, dan laba.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/TodaySummary'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /dashboard/hourly:
+    get:
+      tags:
+      - Dashboard
+      summary: Penjualan per jam
+      description: '**Akses:** Khusus admin.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: date
+        in: query
+        required: false
+        description: Tanggal (WITA). Default hari ini.
+        schema:
+          type: string
+          pattern: ^\d{4}-\d{2}-\d{2}$
+          example: '2026-11-28'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/HourlySales'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /reports/summary:
+    get:
+      tags:
+      - Laporan
+      summary: Ringkasan harian untuk dashboard dan laporan
+      description: '**Akses:** Khusus admin. Default 30 hari terakhir. Bulanan = jumlahkan `days` per bulan. Hanya transaksi `SELESAI`; pengeluaran kategori `in_hpp` tidak dikurangkan lagi.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: from
+        in: query
+        required: false
+        description: Tanggal awal
+        schema:
+          type: string
+          pattern: ^\d{4}-\d{2}-\d{2}$
+          example: '2026-11-28'
+      - name: to
+        in: query
+        required: false
+        description: Tanggal akhir
+        schema:
+          type: string
+          pattern: ^\d{4}-\d{2}-\d{2}$
+          example: '2026-11-28'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/SummaryReport'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /reports/ingredient-usage:
+    get:
+      tags:
+      - Laporan
+      summary: Pemakaian bahan teoretis per hari
+      description: '**Akses:** Khusus admin.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: date
+        in: query
+        required: false
+        description: Tanggal (WITA). Default hari ini.
+        schema:
+          type: string
+          pattern: ^\d{4}-\d{2}-\d{2}$
+          example: '2026-11-28'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/IngredientUsage'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /cash-closings:
+    get:
+      tags:
+      - Kas akhir hari
+      summary: Angka "menurut sistem" dan status penutupan satu hari
+      description: '**Akses:** Khusus admin. Selalu dua baris: Tunai dan QRIS (dicek terpisah). `system_amount` belum dikurangi pengeluaran tunai (lihat `cash_expenses`).'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: date
+        in: query
+        required: false
+        description: Tanggal (WITA). Default hari ini.
+        schema:
+          type: string
+          pattern: ^\d{4}-\d{2}-\d{2}$
+          example: '2026-11-28'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/CashDayRow'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags:
+      - Kas akhir hari
+      summary: Simpan hitungan kas akhir hari
+      description: '**Akses:** Khusus admin. Satu baris per tanggal dan metode: mengirim ulang untuk tanggal dan metode yang sama memperbarui baris lama. Selisih dan penanda dihitung database (batas default 2%).
+
+
+        400 bila tanggal di masa depan.'
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CashClosingRequest'
+            example:
+              date: '2026-11-28'
+              method: QRIS
+              counted_amount: 34000
+      responses:
+        '201':
+          description: Tersimpan
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/CashClosing'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+  /cash-closings/history:
+    get:
+      tags:
+      - Kas akhir hari
+      summary: Riwayat penutupan kas
+      description: '**Akses:** Khusus admin. Default 30 hari terakhir, terbaru dulu.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: from
+        in: query
+        required: false
+        description: Tanggal awal
+        schema:
+          type: string
+          pattern: ^\d{4}-\d{2}-\d{2}$
+          example: '2026-11-28'
+      - name: to
+        in: query
+        required: false
+        description: Tanggal akhir
+        schema:
+          type: string
+          pattern: ^\d{4}-\d{2}-\d{2}$
+          example: '2026-11-28'
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/CashHistoryRow'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  schemas:
+    Error:
+      type: object
+      properties:
+        status:
+          type: string
+          enum:
+          - fail
+          - error
+          example: fail
+        message:
+          type: string
+          example: Pesan penjelasan untuk pengguna
+      required:
+      - status
+      - message
+    Staff:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        role:
+          type: string
+          enum:
+          - staff
+          - admin
+        shift_label:
+          type: string
+          enum:
+          - Pagi
+          - Sore
+          - Cadangan
+          nullable: true
+    StaffFull:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        role:
+          type: string
+          enum:
+          - staff
+          - admin
+        shift_label:
+          type: string
+          enum:
+          - Pagi
+          - Sore
+          - Cadangan
+          nullable: true
+        is_active:
+          type: boolean
+    LoginRequest:
+      type: object
+      properties:
+        staff_id:
+          type: integer
+        pin:
+          type: string
+          minLength: 4
+          maxLength: 12
+      required:
+      - staff_id
+      - pin
+    LoginResult:
+      type: object
+      properties:
+        token:
+          type: string
+        staff:
+          type: object
+          properties:
+            id:
+              type: integer
+            name:
+              type: string
+            role:
+              type: string
+              enum:
+              - staff
+              - admin
+    TokenPayload:
+      type: object
+      properties:
+        id:
+          type: integer
+        role:
+          type: string
+          enum:
+          - staff
+          - admin
+        iat:
+          type: integer
+        exp:
+          type: integer
+    StaffCreate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 100
+        role:
+          type: string
+          enum:
+          - staff
+          - admin
+          default: staff
+        shift_label:
+          type: string
+          enum:
+          - Pagi
+          - Sore
+          - Cadangan
+          nullable: true
+        pin:
+          type: string
+          minLength: 4
+          maxLength: 12
+      required:
+      - name
+      - pin
+    StaffUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 100
+        shift_label:
+          type: string
+          enum:
+          - Pagi
+          - Sore
+          - Cadangan
+          nullable: true
+        is_active:
+          type: boolean
+      description: Minimal satu field.
+    PinRequest:
+      type: object
+      properties:
+        pin:
+          type: string
+          minLength: 4
+          maxLength: 12
+      required:
+      - pin
+    Ingredient:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        unit:
+          type: string
+          enum:
+          - gram
+          - ml
+          - pcs
+        purchase_price:
+          type: integer
+          nullable: true
+        pack_size:
+          type: number
+          nullable: true
+        unit_price:
+          type: number
+          description: Harga per satuan, otomatis. null bila harga atau isi kemasan belum diisi.
+          nullable: true
+        is_active:
+          type: boolean
+        data_status:
+          type: string
+    IngredientCreate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 100
+        unit:
+          type: string
+          enum:
+          - gram
+          - ml
+          - pcs
+        purchase_price:
+          type: integer
+          minimum: 0
+          description: Harga beli per kemasan (rupiah)
+          nullable: true
+        pack_size:
+          type: number
+          exclusiveMinimum: true
+          minimum: 0
+          description: Isi kemasan dalam satuan bahan
+          nullable: true
+      required:
+      - name
+      - unit
+    IngredientUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 100
+        purchase_price:
+          type: integer
+          minimum: 0
+          nullable: true
+        pack_size:
+          type: number
+          exclusiveMinimum: true
+          minimum: 0
+          nullable: true
+        is_active:
+          type: boolean
+      description: Minimal satu field. Satuan (unit) tidak bisa diubah.
+    RecipeLine:
+      type: object
+      properties:
+        ingredient_id:
+          type: integer
+        qty:
+          type: number
+          exclusiveMinimum: true
+          minimum: 0
+          description: Takaran dalam satuan bahan
+        role:
+          type: string
+          enum:
+          - utama
+          - tambahan
+          default: utama
+      required:
+      - ingredient_id
+      - qty
+    MenuStaff:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        category:
+          type: string
+          enum:
+          - Kopi
+          - Non-kopi
+          - Makanan
+          - Camilan
+        price:
+          type: integer
+        is_cup:
+          type: boolean
+    MenuAdmin:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        category:
+          type: string
+          enum:
+          - Kopi
+          - Non-kopi
+          - Makanan
+          - Camilan
+        price:
+          type: integer
+        is_cup:
+          type: boolean
+        recipe_status:
+          type: string
+          enum:
+          - LENGKAP
+          - BELUM LENGKAP
+        hpp:
+          type: number
+          nullable: true
+        margin_rp:
+          type: number
+          nullable: true
+        margin_pct:
+          type: number
+          description: Pecahan, 0.856 = 85,6%
+          nullable: true
+    MenuDetail:
+      allOf:
+      - $ref: '#/components/schemas/MenuAdmin'
+      - type: object
+        properties:
+          is_active:
+            type: boolean
+          recipe:
+            type: array
+            items:
+              type: object
+              properties:
+                ingredient_id:
+                  type: integer
+                name:
+                  type: string
+                unit:
+                  type: string
+                qty:
+                  type: number
+                role:
+                  type: string
+                unit_price:
+                  type: number
+                  nullable: true
+    MenuCreate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 100
+        category:
+          type: string
+          enum:
+          - Kopi
+          - Non-kopi
+          - Makanan
+          - Camilan
+        price:
+          type: integer
+          minimum: 1
+        is_cup:
+          type: boolean
+          default: true
+        recipe:
+          type: array
+          items:
+            $ref: '#/components/schemas/RecipeLine'
+      required:
+      - name
+      - category
+      - price
+    MenuUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 100
+        category:
+          type: string
+          enum:
+          - Kopi
+          - Non-kopi
+          - Makanan
+          - Camilan
+        price:
+          type: integer
+          minimum: 1
+        is_cup:
+          type: boolean
+        is_active:
+          type: boolean
+        recipe:
+          type: array
+          items:
+            $ref: '#/components/schemas/RecipeLine'
+          description: Bila dikirim, resep lama DIGANTI seluruhnya. Bahan tidak boleh kembar.
+      description: 'Minimal satu field. Tidak ada hapus permanen: nonaktifkan dengan is_active=false.'
+    AddonStaff:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        price:
+          type: integer
+    AddonAdmin:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        price:
+          type: integer
+        recipe_status:
+          type: string
+          enum:
+          - LENGKAP
+          - BELUM LENGKAP
+        hpp:
+          type: number
+          nullable: true
+    AddonRecipeRequest:
+      type: object
+      properties:
+        recipe:
+          type: array
+          items:
+            type: object
+            properties:
+              ingredient_id:
+                type: integer
+              qty:
+                type: number
+                exclusiveMinimum: true
+                minimum: 0
+            required:
+            - ingredient_id
+            - qty
+          minItems: 1
+          description: Resep lama diganti seluruhnya. Bahan tidak boleh kembar.
+      required:
+      - recipe
+    Shift:
+      type: object
+      properties:
+        id:
+          type: integer
+        staff_id:
+          type: integer
+        shift_label:
+          type: string
+          nullable: true
+        started_at:
+          type: string
+          format: date-time
+    ShiftEnded:
+      type: object
+      properties:
+        id:
+          type: integer
+        staff_id:
+          type: integer
+        shift_label:
+          type: string
+          nullable: true
+        started_at:
+          type: string
+          format: date-time
+        ended_at:
+          type: string
+          format: date-time
+    ShiftStart:
+      type: object
+      properties:
+        shift_label:
+          type: string
+          enum:
+          - Pagi
+          - Sore
+          - Cadangan
+    TransactionCreate:
+      type: object
+      properties:
+        payment_method:
+          type: string
+          enum:
+          - QRIS
+          - Tunai
+        occurred_at:
+          type: string
+          format: date-time
+          description: 'Untuk transaksi susulan. Tidak boleh di masa depan. Default: sekarang.'
+        note:
+          type: string
+          maxLength: 200
+          nullable: true
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              menu_id:
+                type: integer
+              qty:
+                type: integer
+                minimum: 1
+                maximum: 99
+              note:
+                type: string
+                maxLength: 100
+                example: less ice
+                nullable: true
+              addons:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    addon_id:
+                      type: integer
+                    qty:
+                      type: integer
+                      minimum: 1
+                      maximum: 99
+                      description: JUMLAH TOTAL untuk baris ini (bukan per gelas). Mis. 2 gelas masing-masing 1 shot = qty 2.
+                  required:
+                  - addon_id
+                  - qty
+                description: addon_id tidak boleh kembar dalam satu baris.
+            required:
+            - menu_id
+            - qty
+          minItems: 1
+          maxItems: 50
+          description: Satu elemen = satu baris keranjang. Untuk gelas dengan tambahan berbeda, kirim sebagai baris terpisah.
+      required:
+      - payment_method
+      - items
+    TransactionResultAdmin:
+      type: object
+      properties:
+        id:
+          type: string
+          description: ID bigint, dikirim sebagai string
+          example: '1'
+        code:
+          type: string
+          example: WB-20261128-001
+        occurred_at:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum:
+          - SELESAI
+          - BATAL
+        payment_method:
+          type: string
+          enum:
+          - QRIS
+          - Tunai
+        total_amount:
+          type: integer
+        cups:
+          type: integer
+        hpp:
+          type: number
+        gross_profit:
+          type: number
+        hpp_incomplete:
+          type: boolean
+          description: true bila ada bahan/resep yang belum lengkap sehingga HPP belum akurat
+    TransactionListItem:
+      type: object
+      properties:
+        id:
+          type: string
+          example: '1'
+        code:
+          type: string
+        occurred_at:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum:
+          - SELESAI
+          - BATAL
+        payment_method:
+          type: string
+          enum:
+          - QRIS
+          - Tunai
+        total_amount:
+          type: integer
+        cups:
+          type: integer
+        staff_id:
+          type: integer
+        staff_name:
+          type: string
+        cancel_reason:
+          type: string
+          nullable: true
+        canceled_at:
+          type: string
+          format: date-time
+          nullable: true
+        canceled_by_name:
+          type: string
+          nullable: true
+        items_summary:
+          type: string
+          example: 2× Kopi Susu (Shot), 1× Americano
+          nullable: true
+    TransactionDetail:
+      type: object
+      properties:
+        id:
+          type: string
+          example: '1'
+        code:
+          type: string
+        occurred_at:
+          type: string
+          format: date-time
+        status:
+          type: string
+          enum:
+          - SELESAI
+          - BATAL
+        payment_method:
+          type: string
+          enum:
+          - QRIS
+          - Tunai
+        total_amount:
+          type: integer
+        cups:
+          type: integer
+        staff_id:
+          type: integer
+        staff_name:
+          type: string
+        cancel_reason:
+          type: string
+          nullable: true
+        canceled_at:
+          type: string
+          format: date-time
+          nullable: true
+        canceled_by_name:
+          type: string
+          nullable: true
+        note:
+          type: string
+          nullable: true
+        hpp:
+          type: number
+          description: Hanya untuk admin
+        gross_profit:
+          type: number
+          description: Hanya untuk admin
+        hpp_incomplete:
+          type: boolean
+          description: Hanya untuk admin
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              line_no:
+                type: integer
+              menu_id:
+                type: integer
+              menu_name:
+                type: string
+              qty:
+                type: integer
+              unit_price:
+                type: integer
+              note:
+                type: string
+                nullable: true
+              addons:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    addon_id:
+                      type: integer
+                    name:
+                      type: string
+                    qty:
+                      type: integer
+                    unit_price:
+                      type: integer
+    CancelRequest:
+      type: object
+      properties:
+        reason:
+          type: string
+          minLength: 3
+          maxLength: 200
+          example: Salah input
+      required:
+      - reason
+    CancelResult:
+      type: object
+      properties:
+        id:
+          type: string
+        status:
+          type: string
+          example: BATAL
+        cancel_reason:
+          type: string
+    PlayboxCreate:
+      type: object
+      properties:
+        duration_hours:
+          type: integer
+          minimum: 1
+          maximum: 24
+        payment_method:
+          type: string
+          enum:
+          - QRIS
+          - Tunai
+        occurred_at:
+          type: string
+          format: date-time
+          description: Opsional, tidak boleh di masa depan
+      required:
+      - duration_hours
+      - payment_method
+    PlayboxRental:
+      type: object
+      properties:
+        id:
+          type: string
+          example: '1'
+        code:
+          type: string
+          example: PB-0001
+        occurred_at:
+          type: string
+          format: date-time
+        duration_hours:
+          type: integer
+        rate_per_hour:
+          type: integer
+        amount:
+          type: integer
+        payment_method:
+          type: string
+          enum:
+          - QRIS
+          - Tunai
+        status:
+          type: string
+          enum:
+          - SELESAI
+          - BATAL
+    PlayboxListItem:
+      allOf:
+      - $ref: '#/components/schemas/PlayboxRental'
+      - type: object
+        properties:
+          cancel_reason:
+            type: string
+            nullable: true
+          staff_name:
+            type: string
+    ExpenseCategory:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        in_hpp:
+          type: boolean
+          description: true = sudah masuk HPP lewat resep, tidak dikurangkan lagi di laba rugi
+    ExpenseCreate:
+      type: object
+      properties:
+        description:
+          type: string
+          minLength: 3
+          maxLength: 200
+        amount:
+          type: integer
+          minimum: 1
+        category_id:
+          type: integer
+        payment_method:
+          type: string
+          enum:
+          - QRIS
+          - Tunai
+          nullable: true
+        spent_at:
+          type: string
+          format: date-time
+          description: Opsional, tidak boleh di masa depan
+      required:
+      - description
+      - amount
+      - category_id
+    ExpenseCreated:
+      type: object
+      properties:
+        id:
+          type: string
+          example: '1'
+        code:
+          type: string
+          example: EXP-0001
+        spent_at:
+          type: string
+          format: date-time
+        description:
+          type: string
+        amount:
+          type: integer
+        category_id:
+          type: integer
+        payment_method:
+          type: string
+          nullable: true
+    ExpenseListItem:
+      type: object
+      properties:
+        id:
+          type: string
+          example: '1'
+        code:
+          type: string
+        spent_at:
+          type: string
+          format: date-time
+        description:
+          type: string
+        amount:
+          type: integer
+        payment_method:
+          type: string
+          nullable: true
+        status:
+          type: string
+          enum:
+          - AKTIF
+          - BATAL
+        cancel_reason:
+          type: string
+          nullable: true
+        category:
+          type: string
+        in_hpp:
+          type: boolean
+        staff_name:
+          type: string
+    PlayboxRate:
+      type: object
+      properties:
+        rate_per_hour:
+          type: integer
+          nullable: true
+        updated_at:
+          type: string
+          format: date-time
+          nullable: true
+    PlayboxRateRequest:
+      type: object
+      properties:
+        rate_per_hour:
+          type: integer
+          minimum: 1
+          maximum: 1000000
+          example: 10000
+      required:
+      - rate_per_hour
+    TodaySummary:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        transactions:
+          type: integer
+        sales:
+          type: integer
+        cups:
+          type: integer
+        playbox:
+          type: integer
+        playbox_hours:
+          type: integer
+      description: Tanpa HPP, margin, dan laba.
+    HourlySales:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        peak_hour:
+          type: integer
+          description: Jam (0-23, WITA) dengan penjualan tertinggi; null bila belum ada penjualan
+          nullable: true
+        hours:
+          type: array
+          items:
+            type: object
+            properties:
+              hour:
+                type: integer
+              transactions:
+                type: integer
+              sales:
+                type: integer
+              cups:
+                type: integer
+          description: Selalu 24 elemen (jam 0 sampai 23)
+    DailySummary:
+      type: object
+      properties:
+        day:
+          type: string
+          format: date
+        transactions:
+          type: integer
+        sales:
+          type: integer
+        hpp:
+          type: number
+        gross_profit:
+          type: number
+        cups:
+          type: integer
+        playbox:
+          type: integer
+        playbox_hours:
+          type: integer
+        expenses_deducted:
+          type: integer
+        profit_loss:
+          type: number
+          description: Laba kotor + PlayBox - pengeluaran yang belum masuk HPP
+        hpp_incomplete:
+          type: boolean
+    SummaryReport:
+      type: object
+      properties:
+        days:
+          type: array
+          items:
+            $ref: '#/components/schemas/DailySummary'
+        totals:
+          type: object
+          properties:
+            transactions:
+              type: integer
+            sales:
+              type: integer
+            hpp:
+              type: number
+            cups:
+              type: integer
+            playbox:
+              type: integer
+            expenses_deducted:
+              type: integer
+            profit_loss:
+              type: number
+    IngredientUsage:
+      type: object
+      properties:
+        ingredient_id:
+          type: integer
+        name:
+          type: string
+        unit:
+          type: string
+        qty_used:
+          type: number
+        cost:
+          type: number
+      description: Pemakaian TEORETIS (resep x terjual), bukan stok fisik.
+    CashDayRow:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        method:
+          type: string
+          enum:
+          - Tunai
+          - QRIS
+        system_amount:
+          type: integer
+          description: Penjualan + PlayBox menurut sistem untuk metode ini
+        cash_expenses:
+          type: integer
+          nullable: true
+          description: 'Hanya baris Tunai: pengeluaran tunai hari itu (informasi, belum dikurangkan). null untuk QRIS.'
+        threshold_pct:
+          type: number
+          example: 0.02
+        counted_amount:
+          type: integer
+          nullable: true
+        diff_amount:
+          type: integer
+          nullable: true
+        diff_pct:
+          type: number
+          nullable: true
+        is_flagged:
+          type: boolean
+          nullable: true
+        note:
+          type: string
+          nullable: true
+        closed_at:
+          type: string
+          format: date-time
+          nullable: true
+      description: counted_amount dan turunannya null bila hari itu belum ditutup.
+    CashClosingRequest:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+          example: '2026-11-28'
+        method:
+          type: string
+          enum:
+          - Tunai
+          - QRIS
+        counted_amount:
+          type: integer
+          minimum: 0
+        note:
+          type: string
+          maxLength: 200
+          nullable: true
+      required:
+      - date
+      - method
+      - counted_amount
+    CashClosing:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        method:
+          type: string
+          enum:
+          - Tunai
+          - QRIS
+        system_amount:
+          type: integer
+        counted_amount:
+          type: integer
+        threshold_pct:
+          type: number
+        diff_amount:
+          type: integer
+        diff_pct:
+          type: number
+          nullable: true
+        is_flagged:
+          type: boolean
+        note:
+          type: string
+          nullable: true
+        closed_at:
+          type: string
+          format: date-time
+    CashHistoryRow:
+      type: object
+      properties:
+        date:
+          type: string
+          format: date
+        method:
+          type: string
+          enum:
+          - Tunai
+          - QRIS
+        system_amount:
+          type: integer
+        counted_amount:
+          type: integer
+        diff_amount:
+          type: integer
+        diff_pct:
+          type: number
+          nullable: true
+        is_flagged:
+          type: boolean
+        threshold_pct:
+          type: number
+        note:
+          type: string
+          nullable: true
+        closed_at:
+          type: string
+          format: date-time
+        closed_by_name:
+          type: string
+  responses:
+    BadRequest:
+      description: Input tidak valid
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            status: fail
+            message: Pesan validasi, mis. "payment_method" is required
+    Unauthorized:
+      description: Token tidak ada, tidak valid, atau kedaluwarsa
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            status: fail
+            message: Token tidak ada
+    Forbidden:
+      description: Tidak punya akses
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            status: fail
+            message: Khusus admin
+    NotFound:
+      description: Data tidak ditemukan
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            status: fail
+            message: Data tidak ditemukan
+    Conflict:
+      description: Konflik dengan kondisi data saat ini
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            status: fail
+            message: Mulai shift dulu sebelum mencatat transaksi

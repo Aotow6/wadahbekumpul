@@ -3,7 +3,11 @@ const { setRecipeSchema } = require('../validators/addon.validator');
 
 async function list(req, res, next) {
   try {
-    res.json({ status: 'success', data: await service.list() });
+    let data = await service.list();
+    if (req.user.role !== 'admin') {
+      data = data.map(({ id, name, price }) => ({ id, name, price }));
+    }
+    res.json({ status: 'success', data });
   } catch (err) {
     next(err);
   }
