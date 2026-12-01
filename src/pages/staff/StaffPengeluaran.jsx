@@ -138,7 +138,7 @@ export default function StaffPengeluaran() {
               ))}
             </div>
           </div>
-        </aside>
+        </div>
       </div>
     </div>
   );
