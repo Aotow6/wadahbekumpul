@@ -20,12 +20,35 @@ app.get('/api/v1/health', async (req, res) => {
 });
 
 // Dokumentasi API (Swagger UI) di /api-docs, sumber: docs/openapi.yaml
+// Aset tampilan diambil dari CDN karena file statis paket tidak terlayani di Vercel.
 try {
-  const swaggerUi = require('swagger-ui-express');
   const YAML = require('yaml');
   const spec = YAML.parse(fs.readFileSync(path.join(__dirname, '../docs/openapi.yaml'), 'utf8'));
-  app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(spec, { customSiteTitle: 'API Wadah Berkumpul' }));
+  const SWAGGER_UI = 'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5.17.14';
+
   app.get('/api-docs.json', (req, res) => res.json(spec));
+  app.get(['/api-docs', '/api-docs/'], (req, res) => {
+    res.type('html').send(`<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>API Wadah Berkumpul</title>
+  <link rel="stylesheet" href="${SWAGGER_UI}/swagger-ui.css">
+</head>
+<body>
+  <div id="swagger-ui"></div>
+  <script src="${SWAGGER_UI}/swagger-ui-bundle.js"></script>
+  <script>
+    window.ui = SwaggerUIBundle({
+      url: '/api-docs.json',
+      dom_id: '#swagger-ui',
+      persistAuthorization: true,
+    });
+  </script>
+</body>
+</html>`);
+  });
 } catch (err) {
   console.warn('Swagger tidak aktif:', err.message);
 }
