@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { 
   Home, ShoppingCart, History, Gamepad2, Wallet, 
-  BookOpen, PlusSquare, Moon, BarChart2, Users, LogOut, Coffee, Menu, X, Settings
+  BookOpen, PlusSquare, Moon, BarChart2, Users, LogOut, Coffee, Menu, X, Settings, Package
 } from 'lucide-react';
 import { getUser, logout } from '../utils/api';
 
@@ -22,6 +22,7 @@ export default function AdminLayout() {
     ]},
     { section: 'DATA', items: [
       { to: '/admin/daftar-menu', icon: <BookOpen size={18}/>, label: 'Daftar Menu' },
+      { to: '/admin/daftar-bahan', icon: <Package size={18}/>, label: 'Daftar Bahan' },
       { to: '/admin/tambah-menu', icon: <PlusSquare size={18}/>, label: 'Tambah Menu & HPP' },
     ]},
     { section: 'AKHIR HARI', items: [

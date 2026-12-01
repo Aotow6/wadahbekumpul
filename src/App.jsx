@@ -20,6 +20,7 @@ import StaffPanduan from './pages/staff/StaffPanduan';
 import AdminBeranda from './pages/admin/AdminBeranda';
 import AdminDaftarMenu from './pages/admin/AdminDaftarMenu';
 import AdminTambahMenu from './pages/admin/AdminTambahMenu';
+import AdminDaftarBahan from './pages/admin/AdminDaftarBahan';
 import AdminKasirAkhir from './pages/admin/AdminKasirAkhir';
 import AdminRiwayatKasirAkhir from './pages/admin/AdminRiwayatKasirAkhir';
 import AdminLaporan from './pages/admin/AdminLaporan';
@@ -57,6 +58,7 @@ export default function App() {
         
         {/* Halaman yang udah selesai */}
         <Route path="daftar-menu" element={<AdminDaftarMenu />} />
+        <Route path="daftar-bahan" element={<AdminDaftarBahan />} />
         <Route path="tambah-menu" element={<AdminTambahMenu />} />
         <Route path="kasir-akhir" element={<AdminKasirAkhir />} />
         <Route path="riwayat-kasir-akhir" element={<AdminRiwayatKasirAkhir />} />
