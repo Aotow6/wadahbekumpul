@@ -4,9 +4,11 @@ import {
   Home, ShoppingCart, History, Gamepad2, Wallet, 
   BookOpen, PlusSquare, Moon, BarChart2, Users, LogOut, Coffee, Menu, X, Settings
 } from 'lucide-react';
+import { getUser, logout } from '../utils/api';
 
 export default function AdminLayout() {
   const navigate = useNavigate();
+  const user = getUser();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false); // State buat HP
 
   const menus = [
@@ -92,13 +94,13 @@ export default function AdminLayout() {
         <div className="mt-4 pt-4 border-t border-white/10 shrink-0">
           <div className="flex items-center justify-between bg-white/5 rounded-xl p-3 border border-white/10">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-brand-orange rounded-full flex items-center justify-center text-white font-bold text-sm">O</div>
+              <div className="w-8 h-8 bg-brand-orange rounded-full flex items-center justify-center text-white font-bold text-sm">{user?.name?.charAt(0).toUpperCase()}</div>
               <div>
-                <p className="text-white text-sm font-bold">Owner</p>
+                <p className="text-white text-sm font-bold">{user?.name}</p>
                 <p className="text-gray-400 text-xs">Admin</p>
               </div>
             </div>
-            <button onClick={() => navigate('/')} className="text-gray-400 hover:text-white">
+            <button onClick={async () => { await logout(); navigate('/'); }} className="text-gray-400 hover:text-white">
               <LogOut size={16} />
             </button>
           </div>

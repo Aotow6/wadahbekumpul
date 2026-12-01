@@ -32,6 +32,14 @@ import AdminPanduan from './pages/admin/AdminPanduan';
 import AdminTarifPlayBox from './pages/admin/AdminTarifPlayBox';
 import AdminRiwayatPlayBox from './pages/admin/AdminRiwayatPlayBox';
 
+import { getToken, getUser } from './utils/api';
+
+function RequireAuth({ role, children }) {
+  const user = getUser();
+  if (!getToken() || !user || user.role !== role) return <Navigate to="/" replace />;
+  return children;
+}
+
 export default function App() {
   return (
     <Routes>
@@ -39,7 +47,7 @@ export default function App() {
       <Route path="/" element={<Login />} />
 
       {/* 2. RUTE ADMIN */}
-      <Route path="/admin" element={<AdminLayout />}>
+      <Route path="/admin" element={<RequireAuth role="admin"><AdminLayout /></RequireAuth>}>
         <Route index element={<AdminBeranda />} />
         <Route path="kasir" element={<AdminKasir />} />
         <Route path="riwayat" element={<AdminRiwayat />} />
@@ -60,7 +68,7 @@ export default function App() {
       </Route>
 
       {/* 3. RUTE STAFF */}
-      <Route path="/staff" element={<StaffLayout />}>
+      <Route path="/staff" element={<RequireAuth role="staff"><StaffLayout /></RequireAuth>}>
         <Route index element={<StaffBeranda />} />
         <Route path="kasir" element={<StaffKasir />} />
         <Route path="riwayat" element={<StaffRiwayat />} />

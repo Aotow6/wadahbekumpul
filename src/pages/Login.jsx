@@ -1,16 +1,47 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, Coffee, KeyRound, ShieldCheck, Users, X } from 'lucide-react';
-import { readStaff } from '../utils/staff';
+import { api, setSession } from '../utils/api';
 
 export default function Login() {
   const navigate = useNavigate();
-  const [staffList] = useState(() => readStaff()
-    .filter((staff) => staff.status === 'AKTIF')
-    .map((staff) => ({ ...staff, shiftLabel: `${staff.shift} · ${staff.time}` })));
-  const [selectedStaff, setSelectedStaff] = useState(staffList[0]?.name || '');
+  const [people, setPeople] = useState([]);
+  const [loadingStaff, setLoadingStaff] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const [selectedId, setSelectedId] = useState(null);
   const [loginRole, setLoginRole] = useState(null);
   const [pin, setPin] = useState('');
+  const [loginError, setLoginError] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+
+  const staffList = people
+    .filter((p) => p.role === 'staff')
+    .map((p) => ({
+      ...p,
+      initial: p.name.charAt(0).toUpperCase(),
+      shiftLabel: p.shift_label || 'Shift belum diatur',
+    }));
+  const admin = people.find((p) => p.role === 'admin');
+  const selectedStaff = staffList.find((p) => p.id === selectedId);
+
+  const loadStaff = useCallback(async () => {
+    setLoadingStaff(true);
+    setLoadError('');
+    try {
+      const data = await api('/staff', { auth: false });
+      setPeople(data);
+      const first = data.find((p) => p.role === 'staff');
+      setSelectedId((current) => current ?? first?.id ?? null);
+    } catch (err) {
+      setLoadError(err.message);
+    } finally {
+      setLoadingStaff(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadStaff();
+  }, [loadStaff]);
 
   useEffect(() => {
     if (!loginRole) return undefined;
@@ -23,15 +54,48 @@ export default function Login() {
 
   const openPinDialog = (role) => {
     setPin('');
+    setLoginError('');
     setLoginRole(role);
   };
 
-  const continueLogin = (event) => {
+  const continueLogin = async (event) => {
     event.preventDefault();
-    if (!loginRole) return;
-    if (loginRole === 'staff') sessionStorage.setItem('wadah.staffName', selectedStaff);
-    navigate(loginRole === 'admin' ? '/admin' : '/staff');
-    setLoginRole(null);
+    if (!loginRole || submitting) return;
+    const target = loginRole === 'admin' ? admin : selectedStaff;
+    if (!target) return;
+    if (pin.length < 4) {
+      setLoginError('PIN minimal 4 angka.');
+      return;
+    }
+
+    setSubmitting(true);
+    setLoginError('');
+    try {
+      const result = await api('/auth/login', {
+        method: 'POST',
+        auth: false,
+        body: { staff_id: target.id, pin },
+      });
+      setSession(result);
+
+      if (loginRole === 'staff') {
+        // Login = mulai shift. Kalau shift masih terbuka (mis. tab sempat ditutup), lanjutkan saja.
+        const current = await api('/shifts/current');
+        if (!current) {
+          await api('/shifts/start', {
+            method: 'POST',
+            body: target.shift_label ? { shift_label: target.shift_label } : {},
+          });
+        }
+        sessionStorage.setItem('wadah.staffName', target.name); // sementara, sampai halaman lain disambung
+      }
+      setLoginRole(null);
+      navigate(loginRole === 'admin' ? '/admin' : '/staff');
+    } catch (err) {
+      setLoginError(err.message);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -68,7 +132,7 @@ export default function Login() {
           <header className="mb-6 text-center md:text-left">
             <p className="mb-2 text-xs font-bold uppercase tracking-[0.18em] text-brand-orange">Akses kasir</p>
             <h2 className="font-display text-3xl font-extrabold text-brand-maroon">Masuk sebagai</h2>
-            <p className="mt-2 text-sm text-gray-500">Pilih staff atau admin untuk melanjutkan. PIN belum diaktifkan.</p>
+            <p className="mt-2 text-sm text-gray-500">Pilih staff atau admin, lalu masukkan PIN.</p>
           </header>
 
           <div className="grid items-stretch gap-4 md:grid-cols-2 md:gap-5">
@@ -84,14 +148,21 @@ export default function Login() {
               </div>
 
               <div className="space-y-2">
+                {loadingStaff && <p className="py-6 text-center text-sm text-gray-500">Memuat daftar staff…</p>}
+                {loadError && (
+                  <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                    <p>{loadError}</p>
+                    <button type="button" onClick={loadStaff} className="mt-2 font-bold underline">Coba lagi</button>
+                  </div>
+                )}
                 {staffList.map((staff) => (
                   <button
                     key={staff.id}
                     type="button"
-                    aria-pressed={selectedStaff === staff.name}
-                    onClick={() => setSelectedStaff(staff.name)}
+                    aria-pressed={selectedId === staff.id}
+                    onClick={() => setSelectedId(staff.id)}
                     className={`flex w-full items-center gap-3 rounded-xl border p-2.5 text-left transition-colors sm:p-3 ${
-                      selectedStaff === staff.name
+                      selectedId === staff.id
                         ? 'border-brand-orange bg-[#FFF6F4]'
                         : 'border-gray-200 hover:border-brand-orange'
                     }`}
@@ -103,14 +174,14 @@ export default function Login() {
                       <span className="block text-sm font-bold text-brand-maroon">{staff.name}</span>
                       <span className="block text-xs text-gray-500">{staff.shiftLabel}</span>
                     </span>
-                    {selectedStaff === staff.name && <span className="h-2 w-2 rounded-full bg-brand-orange" />}
+                    {selectedId === staff.id && <span className="h-2 w-2 rounded-full bg-brand-orange" />}
                   </button>
                 ))}
               </div>
 
               <button
                 type="button"
-                disabled={!selectedStaff}
+                disabled={!selectedId}
                 onClick={() => openPinDialog('staff')}
                 className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-brand-maroon bg-brand-orange py-3 font-bold text-white shadow-[2px_2px_0px_#3E1A2B] transition-colors hover:bg-[#df4828] disabled:cursor-not-allowed disabled:opacity-50"
               >
@@ -136,13 +207,13 @@ export default function Login() {
                 <p className="max-w-xs text-sm leading-relaxed text-gray-200">
                   Masuk ke pengelolaan menu, staff, laporan, dan pengaturan.
                 </p>
-                <p className="mt-3 text-xs text-gray-400">PIN akan ditambahkan nanti.</p>
               </div>
 
               <button
                 type="button"
+                disabled={!admin}
                 onClick={() => openPinDialog('admin')}
-                className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-brand-orange bg-brand-orange py-3 font-bold text-white transition-colors hover:bg-[#df4828]"
+                className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-brand-orange bg-brand-orange py-3 font-bold text-white transition-colors hover:bg-[#df4828] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Masuk Admin <ArrowRight size={17} />
               </button>
@@ -167,7 +238,7 @@ export default function Login() {
             <div className="mb-5 flex items-start justify-between gap-4">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wider text-brand-orange">
-                  {loginRole === 'admin' ? 'Admin / Owner' : `Staff · ${selectedStaff}`}
+                  {loginRole === 'admin' ? 'Admin / Owner' : `Staff · ${selectedStaff?.name}`}
                 </p>
                 <h2 id="pin-dialog-title" className="mt-1 font-display text-2xl font-extrabold text-brand-maroon">Masukkan PIN</h2>
               </div>
@@ -182,7 +253,7 @@ export default function Login() {
             </div>
 
             <form onSubmit={continueLogin}>
-              <label htmlFor="login-pin" className="mb-2 block text-xs font-bold uppercase tracking-wide text-gray-500">PIN (opsional)</label>
+              <label htmlFor="login-pin" className="mb-2 block text-xs font-bold uppercase tracking-wide text-gray-500">PIN</label>
               <div className="flex items-center gap-3 rounded-xl border-2 border-brand-maroon bg-white px-4 focus-within:ring-2 focus-within:ring-brand-orange">
                 <KeyRound size={18} className="shrink-0 text-brand-maroon" />
                 <input
@@ -190,15 +261,19 @@ export default function Login() {
                   type="password"
                   inputMode="numeric"
                   autoComplete="off"
-                  maxLength={4}
+                  maxLength={12}
                   autoFocus
                   value={pin}
-                  onChange={(event) => setPin(event.target.value.replace(/\D/g, '').slice(0, 4))}
+                  onChange={(event) => setPin(event.target.value.replace(/\D/g, '').slice(0, 12))}
                   placeholder="••••"
                   className="w-full bg-transparent py-3 font-mono text-lg tracking-[0.4em] text-brand-maroon outline-none"
                 />
               </div>
-              <p className="mt-2 text-xs leading-relaxed text-gray-500">PIN belum diatur. Kosongkan kolom atau isi bebas untuk melanjutkan.</p>
+              {loginError ? (
+                <p role="alert" className="mt-2 text-xs font-semibold text-red-600">{loginError}</p>
+              ) : (
+                <p className="mt-2 text-xs leading-relaxed text-gray-500">Masukkan PIN dari admin.</p>
+              )}
               <div className="mt-6 grid grid-cols-2 gap-3">
                 <button
                   type="button"
@@ -209,9 +284,10 @@ export default function Login() {
                 </button>
                 <button
                   type="submit"
-                  className="rounded-xl border-2 border-brand-maroon bg-brand-orange py-3 font-bold text-white shadow-[2px_2px_0px_#3E1A2B]"
+                  disabled={submitting}
+                  className="rounded-xl border-2 border-brand-maroon bg-brand-orange py-3 font-bold text-white shadow-[2px_2px_0px_#3E1A2B] disabled:opacity-60"
                 >
-                  {pin ? 'Lanjutkan' : 'Lanjut aja'}
+                  {submitting ? 'Memeriksa…' : 'Lanjutkan'}
                 </button>
               </div>
             </form>
