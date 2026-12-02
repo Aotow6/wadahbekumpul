@@ -60,6 +60,135 @@ async function list(user, { date = null }) {
   return rows;
 }
 
+async function history(user, { from = null, to = null, category_id = null, staff_id = null }) {
+  const visibleStaffId = user.role === 'admin' ? staff_id : user.id;
+  const { rows } = await pool.query(
+    `SELECT e.id, e.code, e.spent_at, e.description, e.amount, e.payment_method,
+            e.status, e.cancel_reason, e.canceled_at, c.id AS category_id, c.name AS category,
+            c.in_hpp, s.id AS staff_id, s.name AS staff_name,
+            p.ingredient_id, p.ingredient_name_snapshot, p.package_count, p.pack_size, p.unit,
+            p.purchase_price
+     FROM expenses e
+     JOIN expense_categories c ON c.id = e.category_id
+     JOIN staff s ON s.id = e.staff_id
+     LEFT JOIN ingredient_purchase_records p ON p.expense_id = e.id
+     WHERE ($1::date IS NULL OR (e.spent_at AT TIME ZONE 'Asia/Makassar')::date >= $1::date)
+       AND ($2::date IS NULL OR (e.spent_at AT TIME ZONE 'Asia/Makassar')::date <= $2::date)
+       AND ($3::int IS NULL OR e.category_id = $3)
+       AND ($4::int IS NULL OR e.staff_id = $4)
+     ORDER BY e.spent_at DESC, e.id DESC`,
+    [from, to, category_id, visibleStaffId]
+  );
+  return rows;
+}
+
+async function attachPurchase(user, expenseId, purchase) {
+  const client = await pool.connect();
+  try {
+    await client.query('BEGIN');
+    const { rows: expenseRows } = await client.query(
+      `SELECT e.id, e.staff_id, e.category_id, e.amount, e.status, c.in_hpp
+       FROM expenses e
+       JOIN expense_categories c ON c.id = e.category_id
+       WHERE e.id = $1 FOR UPDATE`,
+      [expenseId]
+    );
+    const expense = expenseRows[0];
+    if (!expense) throw fail(404, 'Pengeluaran tidak ditemukan');
+    if (user.role !== 'admin' && expense.staff_id !== user.id) {
+      throw fail(403, 'Hanya bisa menambahkan detail bahan ke pengeluaran sendiri');
+    }
+    if (expense.status !== 'AKTIF') throw fail(409, 'Pengeluaran yang dibatalkan tidak bisa menambah stok');
+    if (!expense.in_hpp) throw fail(400, 'Detail bahan hanya berlaku untuk kategori bahan baku atau kemasan');
+
+    await client.query("SELECT pg_advisory_xact_lock(hashtext('ingredient_purchase'))");
+    let ingredient;
+    if (purchase.ingredient_id) {
+      const { rows } = await client.query(
+        'SELECT id, name, unit FROM ingredients WHERE id = $1 FOR UPDATE',
+        [purchase.ingredient_id]
+      );
+      ingredient = rows[0];
+      if (!ingredient) throw fail(404, 'Bahan yang dipilih tidak ditemukan');
+    } else {
+      const { rows } = await client.query(
+        `SELECT id, name, unit FROM ingredients
+         WHERE lower(name) = lower($1) ORDER BY id LIMIT 2 FOR UPDATE`,
+        [purchase.name]
+      );
+      if (rows.length > 1) throw fail(409, 'Ada nama bahan ganda dengan perbedaan huruf besar/kecil; minta admin merapikan daftar bahan');
+      ingredient = rows[0];
+      if (!ingredient) {
+        const { rows: inserted } = await client.query(
+          `INSERT INTO ingredients (name, unit, purchase_price, pack_size)
+           VALUES ($1, $2, $3, $4)
+           RETURNING id, name, unit`,
+          [purchase.name, purchase.unit, Math.round(expense.amount / purchase.package_count), purchase.pack_size]
+        );
+        ingredient = inserted[0];
+      }
+    }
+
+    if (ingredient.unit !== purchase.unit) {
+      throw fail(409, `Satuan ${ingredient.name} sudah terdaftar sebagai ${ingredient.unit}`);
+    }
+
+    const { rows: previousRows } = await client.query(
+      `SELECT ingredient_id, ingredient_name_snapshot, unit, package_count, pack_size, purchase_price
+       FROM ingredient_purchase_records WHERE expense_id = $1 FOR UPDATE`,
+      [expenseId]
+    );
+    const purchasePrice = Math.round(expense.amount / purchase.package_count);
+    if (previousRows[0]) {
+      const previous = previousRows[0];
+      const sameDetails = Number(previous.ingredient_id) === Number(ingredient.id)
+        && previous.unit === purchase.unit
+        && Number(previous.package_count) === Number(purchase.package_count)
+        && Number(previous.pack_size) === Number(purchase.pack_size)
+        && Number(previous.purchase_price) === purchasePrice;
+      if (!sameDetails) throw fail(409, 'Detail bahan untuk pengeluaran ini sudah tercatat dan tidak bisa diganti');
+      await client.query('COMMIT');
+      return {
+        expense_id: expenseId,
+        ingredient_id: ingredient.id,
+        name: ingredient.name,
+        package_count: Number(previous.package_count),
+        pack_size: Number(previous.pack_size),
+        unit: previous.unit,
+      };
+    }
+
+    await client.query(
+      `UPDATE ingredients
+       SET purchase_price = $2, pack_size = $3, is_active = TRUE, updated_at = now()
+       WHERE id = $1`,
+      [ingredient.id, purchasePrice, purchase.pack_size]
+    );
+    await client.query(
+      `INSERT INTO ingredient_purchase_records
+         (expense_id, ingredient_id, ingredient_name_snapshot, unit, package_count, pack_size,
+          purchase_price, recorded_by)
+       VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
+      [expenseId, ingredient.id, ingredient.name, purchase.unit, purchase.package_count,
+       purchase.pack_size, purchasePrice, user.id]
+    );
+    await client.query('COMMIT');
+    return {
+      expense_id: expenseId,
+      ingredient_id: ingredient.id,
+      name: ingredient.name,
+      package_count: purchase.package_count,
+      pack_size: purchase.pack_size,
+      unit: purchase.unit,
+    };
+  } catch (err) {
+    await client.query('ROLLBACK');
+    throw err;
+  } finally {
+    client.release();
+  }
+}
+
 async function cancel(user, id, reason) {
   const client = await pool.connect();
   try {
@@ -99,4 +228,4 @@ async function cancel(user, id, reason) {
   }
 }
 
-module.exports = { categories, create, list, cancel };
+module.exports = { categories, create, list, history, attachPurchase, cancel };

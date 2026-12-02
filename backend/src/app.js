@@ -3,7 +3,8 @@ const cors = require('cors');
 const pool = require('./db/pool');
 const fs = require('fs');
 const path = require('path');
-const { requireAdmin } = require('./middleware/auth');
+const { requireAdmin, requireAuth } = require('./middleware/auth');
+const ingredientController = require('./controllers/ingredient.controller');
 
 const app = express();
 app.use(cors());
@@ -55,6 +56,7 @@ try {
 
 app.use('/api/v1/auth', require('./routes/auth.routes'));
 app.use('/api/v1/staff', require('./routes/staff.routes'));
+app.get('/api/v1/ingredients/suggestions', requireAuth, ingredientController.suggestions);
 app.use('/api/v1/ingredients', requireAdmin, require('./routes/ingredient.routes'));
 app.use('/api/v1/menus', require('./routes/menu.routes'));
 app.use('/api/v1/addons', require('./routes/addon.routes'));
@@ -62,6 +64,7 @@ app.use('/api/v1/shifts', require('./routes/shift.routes'));
 app.use('/api/v1/transactions', require('./routes/transaction.routes'));
 app.use('/api/v1/playbox', require('./routes/playbox.routes'));
 app.use('/api/v1/expenses', require('./routes/expense.routes'));
+app.use('/api/v1/inventory', require('./routes/inventory.routes'));
 app.use('/api/v1/settings', require('./routes/settings.routes'));
 app.use('/api/v1/dashboard', require('./routes/dashboard.routes'));
 app.use('/api/v1/reports', requireAdmin, require('./routes/report.routes'));
