@@ -19,10 +19,12 @@ export default function AdminLayout() {
       { to: '/admin/sewa', icon: <Gamepad2 size={18}/>, label: 'Sewa PlayBox' },
       { to: '/admin/riwayat-playbox', icon: <History size={18}/>, label: 'Riwayat PlayBox' },
       { to: '/admin/pengeluaran', icon: <Wallet size={18}/>, label: 'Pengeluaran' },
+      { to: '/admin/riwayat-pengeluaran', icon: <History size={18}/>, label: 'Riwayat Pengeluaran' },
     ]},
     { section: 'DATA', items: [
       { to: '/admin/daftar-menu', icon: <BookOpen size={18}/>, label: 'Daftar Menu' },
       { to: '/admin/daftar-bahan', icon: <Package size={18}/>, label: 'Daftar Bahan' },
+      { to: '/admin/stok-bahan', icon: <Package size={18}/>, label: 'Stok Bahan' },
       { to: '/admin/tambah-menu', icon: <PlusSquare size={18}/>, label: 'Tambah Menu & HPP' },
     ]},
     { section: 'AKHIR HARI', items: [

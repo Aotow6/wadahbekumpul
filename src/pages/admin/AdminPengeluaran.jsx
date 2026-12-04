@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import PageHeader from '../../components/PageHeader';
 import { AlertTriangle, Banknote, CheckCircle2, QrCode, Sparkles } from 'lucide-react';
+import IngredientPurchaseFields from '../../components/IngredientPurchaseFields';
 import { api } from '../../utils/api';
 import { formatDate } from '../../utils/dates';
 
@@ -11,12 +12,6 @@ const METHODS = [
   { value: 'Tunai', label: 'Tunai', icon: <Banknote size={14} /> },
   { value: 'QRIS', label: 'QRIS', icon: <QrCode size={14} /> },
   { value: null, label: 'Tidak dicatat', icon: null },
-];
-
-const UNITS = [
-  { value: 'gram', label: 'gram (g)' },
-  { value: 'ml', label: 'mililiter (ml)' },
-  { value: 'pcs', label: 'pcs' },
 ];
 
 const fetchExpenseData = (date) => Promise.all([
@@ -35,12 +30,14 @@ export default function AdminPengeluaran() {
   const [categoryId, setCategoryId] = useState(null);
   const [method, setMethod] = useState(null);
   const [purchaseName, setPurchaseName] = useState('');
+  const [selectedIngredient, setSelectedIngredient] = useState(null);
   const [packageCount, setPackageCount] = useState('1');
   const [packSize, setPackSize] = useState('');
   const [unit, setUnit] = useState('gram');
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [saveError, setSaveError] = useState('');
+  const [pendingPurchase, setPendingPurchase] = useState(null);
 
   const loadData = useCallback(async () => {
     setLoadError('');
@@ -89,27 +86,8 @@ export default function AdminPengeluaran() {
     setAmountText(digits ? `Rp${Number(digits).toLocaleString('id-ID')}` : '');
   };
 
-  const syncIngredient = async (purchase, existingIngredient, amount) => {
-    const ingredientData = {
-      purchase_price: Math.round(amount / Number(packageCount)),
-      pack_size: Number(packSize),
-    };
-    if (existingIngredient) {
-      await api(`/ingredients/${existingIngredient.id}`, { method: 'PATCH', body: ingredientData });
-      return;
-    }
-    await api('/ingredients', {
-      method: 'POST',
-      body: {
-        name: purchase.name,
-        unit: purchase.unit,
-        ...ingredientData,
-      },
-    });
-  };
-
   const saveExpense = async () => {
-    if (saving) return;
+    if (saving || pendingPurchase) return;
     const amount = Number(amountText.replace(/\D/g, ''));
     setSaved(false);
     setSaveError('');
@@ -124,19 +102,8 @@ export default function AdminPengeluaran() {
     }
 
     setSaving(true);
-    let existingIngredient = null;
+    let expenseSaved = false;
     try {
-      if (activeCategory?.in_hpp) {
-        const ingredients = await api('/ingredients');
-        existingIngredient = ingredients.find((ingredient) =>
-          ingredient.name.trim().toLowerCase() === purchaseName.trim().toLowerCase()
-        ) || null;
-        if (existingIngredient && existingIngredient.unit !== unit) {
-          setSaveError(`Satuan bahan ini sudah terdaftar sebagai ${existingIngredient.unit}. Gunakan satuan yang sama.`);
-          return;
-        }
-      }
-
       const body = {
         description: description.trim(),
         amount,
@@ -144,29 +111,79 @@ export default function AdminPengeluaran() {
         payment_method: method,
       };
       if (date && date !== todayWita()) body.spent_at = `${date}T12:00:00+08:00`;
-      await api('/expenses', { method: 'POST', body });
+      const expense = await api('/expenses', { method: 'POST', body });
+      expenseSaved = true;
 
       setDescription('');
       setAmountText('');
-      setSaved(true);
 
       if (activeCategory?.in_hpp) {
+        const purchaseBody = {
+          ...(selectedIngredient ? { ingredient_id: selectedIngredient.id } : { name: purchaseName.trim() }),
+          unit,
+          package_count: Number(packageCount),
+          pack_size: Number(packSize),
+        };
+        const pending = { expenseId: expense.id, body: purchaseBody };
         try {
-          await syncIngredient({ name: purchaseName.trim(), unit }, existingIngredient, amount);
+          await api(`/expenses/${expense.id}/purchase`, { method: 'POST', body: purchaseBody });
           setPurchaseName('');
+          setSelectedIngredient(null);
           setPackageCount('1');
           setPackSize('');
         } catch (err) {
-          setSaved(false);
-          setSaveError(`Pengeluaran tersimpan, tetapi daftar bahan gagal diperbarui: ${err.message}. Jangan kirim ulang pengeluaran; perbarui bahan melalui Daftar Bahan.`);
+          setPendingPurchase(pending);
+          setSaveError(`Pengeluaran sudah tercatat, tetapi detail bahan belum tersimpan: ${err.message}. Coba simpan detail bahan lagi tanpa mengirim ulang pengeluaran.`);
+          await loadData();
+          return;
         }
       }
 
+      setSaved(true);
       await loadData();
     } catch (err) {
-      setSaveError(err.message);
+      setSaveError(expenseSaved
+        ? `Pengeluaran sudah tercatat, tetapi terjadi kesalahan: ${err.message}. Jangan kirim ulang pengeluaran.`
+        : err.message);
     } finally {
       setSaving(false);
+    }
+  };
+
+  const retryPendingPurchase = async () => {
+    if (!pendingPurchase || saving) return;
+    setSaving(true);
+    setSaveError('');
+    try {
+      await api(`/expenses/${pendingPurchase.expenseId}/purchase`, {
+        method: 'POST',
+        body: pendingPurchase.body,
+      });
+      setPendingPurchase(null);
+      setPurchaseName('');
+      setSelectedIngredient(null);
+      setPackageCount('1');
+      setPackSize('');
+      setSaved(true);
+      await loadData();
+    } catch (err) {
+      setSaveError(`Detail bahan masih belum tersimpan: ${err.message}`);
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const changePurchaseName = (value) => {
+    setPurchaseName(value);
+    setSelectedIngredient(null);
+  };
+
+  const selectIngredient = (ingredient) => {
+    setSelectedIngredient(ingredient);
+    if (ingredient) {
+      setPurchaseName(ingredient.name);
+      setUnit(ingredient.unit);
+      setPackSize(ingredient.pack_size == null ? '' : String(ingredient.pack_size));
     }
   };
 
@@ -257,31 +274,18 @@ export default function AdminPengeluaran() {
             </div>
 
             {activeCategory?.in_hpp && (
-              <div className="mb-6 rounded-2xl border-2 border-brand-maroon bg-[#FDF8E8] p-4">
-                <h3 className="mb-3 text-sm font-bold text-brand-maroon">Detail bahan yang dibeli</h3>
-                <label htmlFor="admin-purchase-name" className="block text-[10px] md:text-xs font-bold text-gray-500 mb-2 uppercase tracking-wide">Nama bahan / kemasan</label>
-                <input
-                  id="admin-purchase-name"
-                  value={purchaseName}
-                  onChange={(event) => setPurchaseName(event.target.value)}
-                  placeholder="Contoh: Susu UHT"
-                  className="w-full border-2 border-brand-maroon rounded-xl px-4 py-2.5 text-sm mb-4"
-                />
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                  <label className="text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-wide">Jumlah kemasan
-                    <input type="number" min="1" step="1" value={packageCount} onChange={(event) => setPackageCount(event.target.value)} className="mt-2 w-full border-2 border-brand-maroon rounded-xl px-3 py-2.5 text-sm font-mono" />
-                  </label>
-                  <label className="text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-wide">Isi per kemasan
-                    <input type="number" min="0.001" step="any" value={packSize} onChange={(event) => setPackSize(event.target.value)} placeholder="1000" className="mt-2 w-full border-2 border-brand-maroon rounded-xl px-3 py-2.5 text-sm font-mono" />
-                  </label>
-                  <label className="text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-wide">Satuan
-                    <select value={unit} onChange={(event) => setUnit(event.target.value)} className="mt-2 w-full border-2 border-brand-maroon rounded-xl px-3 py-2.5 text-sm">
-                      {UNITS.map((item) => <option key={item.value} value={item.value}>{item.label}</option>)}
-                    </select>
-                  </label>
-                </div>
-                <p className="mt-3 text-xs text-gray-600">Harga per kemasan dihitung dari nominal ÷ jumlah kemasan, lalu bahan dibuat atau diperbarui melalui API bahan.</p>
-              </div>
+              <IngredientPurchaseFields
+                name={purchaseName}
+                onNameChange={changePurchaseName}
+                onSelectIngredient={selectIngredient}
+                selectedIngredient={selectedIngredient}
+                packageCount={packageCount}
+                onPackageCountChange={setPackageCount}
+                packSize={packSize}
+                onPackSizeChange={setPackSize}
+                unit={unit}
+                onUnitChange={setUnit}
+              />
             )}
 
             <div className="mb-6">
@@ -314,12 +318,17 @@ export default function AdminPengeluaran() {
             <button
               type="button"
               onClick={saveExpense}
-              disabled={saving || loading}
+              disabled={saving || loading || Boolean(pendingPurchase)}
               className="w-full bg-brand-orange text-white font-bold text-base md:text-lg py-3 md:py-4 rounded-xl border-2 border-brand-maroon shadow-[2px_2px_0px_#3E1A2B] hover:bg-opacity-90 flex items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <CheckCircle2 size={20} /> {saving ? 'Menyimpan…' : 'Simpan pengeluaran'}
             </button>
             {saveError && <p role="alert" className="mt-3 text-center text-sm font-bold text-red-600">{saveError}</p>}
+            {pendingPurchase && (
+              <button type="button" onClick={retryPendingPurchase} disabled={saving} className="mt-3 w-full rounded-xl border-2 border-brand-maroon bg-white py-2.5 text-sm font-bold text-brand-maroon disabled:opacity-50">
+                {saving ? 'Menyimpan detail…' : 'Coba simpan detail bahan'}
+              </button>
+            )}
             {saved && !saveError && <p role="status" className="mt-3 text-center text-sm font-bold text-green-700">Pengeluaran berhasil dicatat.</p>}
           </div>
         </div>

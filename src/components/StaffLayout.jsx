@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { 
   Home, ShoppingCart, History, Gamepad2, Wallet, 
-  BookOpen, Coffee, LogOut, Menu, X
+  BookOpen, Coffee, LogOut, Menu, X, Package
 } from 'lucide-react';
 import { getUser, logout } from '../utils/api';
 
@@ -18,6 +18,8 @@ export default function StaffLayout() {
       { to: '/staff/riwayat', icon: <History size={18}/>, label: 'Riwayat Saya' },
       { to: '/staff/sewa', icon: <Gamepad2 size={18}/>, label: 'Sewa PlayBox' },
       { to: '/staff/pengeluaran', icon: <Wallet size={18}/>, label: 'Pengeluaran' },
+      { to: '/staff/riwayat-pengeluaran', icon: <History size={18}/>, label: 'Riwayat Pengeluaran' },
+      { to: '/staff/stok-bahan', icon: <Package size={18}/>, label: 'Stok Bahan' },
     ]},
     { section: 'BANTUAN', items: [
       { to: '/staff/panduan', icon: <BookOpen size={18}/>, label: 'Panduan' },

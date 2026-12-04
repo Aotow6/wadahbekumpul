@@ -38,6 +38,8 @@ tags:
   description: Kelola staff
 - name: Bahan
   description: Data bahan baku
+- name: Stok
+  description: Stok bahan dan saldo awal
 - name: Menu
   description: Menu dan resep
 - name: Tambahan
@@ -421,6 +423,53 @@ paths:
           $ref: '#/components/responses/Forbidden'
         '409':
           $ref: '#/components/responses/Conflict'
+  /ingredients/suggestions:
+    get:
+      tags:
+      - Bahan
+      summary: Cari rekomendasi nama bahan
+      description: '**Akses:** Perlu login (staff atau admin). Hanya mengembalikan bahan aktif tanpa data harga. Hasil dibatasi 10 nama yang paling cocok.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: q
+        in: query
+        required: true
+        schema:
+          type: string
+          minLength: 1
+          maxLength: 100
+        example: susu
+      responses:
+        '200':
+          description: Daftar bahan yang cocok
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                        name:
+                          type: string
+                        unit:
+                          type: string
+                          enum: [gram, ml, pcs]
+                        pack_size:
+                          type: number
+                          nullable: true
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
   /ingredients/{id}:
     patch:
       tags:
@@ -1189,6 +1238,174 @@ paths:
           $ref: '#/components/responses/BadRequest'
         '401':
           $ref: '#/components/responses/Unauthorized'
+  /expenses/history:
+    get:
+      tags:
+      - Pengeluaran
+      summary: Riwayat pengeluaran
+      description: '**Akses:** Perlu login. Admin dapat melihat pengeluaran semua staff dan nama pencatat; staff hanya melihat pengeluaran miliknya sendiri. Filter tanggal memakai WITA.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: from
+        in: query
+        description: Tanggal awal inklusif (WITA)
+        schema:
+          type: string
+          pattern: ^\d{4}-\d{2}-\d{2}$
+      - name: to
+        in: query
+        description: Tanggal akhir inklusif (WITA)
+        schema:
+          type: string
+          pattern: ^\d{4}-\d{2}-\d{2}$
+      - name: category_id
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+      - name: staff_id
+        in: query
+        description: Hanya digunakan untuk admin; diabaikan untuk staff.
+        schema:
+          type: integer
+          minimum: 1
+      responses:
+        '200':
+          description: Riwayat pengeluaran beserta detail pembelian bahan jika ada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: string
+                        code:
+                          type: string
+                        spent_at:
+                          type: string
+                          format: date-time
+                        description:
+                          type: string
+                        amount:
+                          type: integer
+                        status:
+                          type: string
+                          enum: [AKTIF, BATAL]
+                        category:
+                          type: string
+                        staff_name:
+                          type: string
+                        ingredient_name_snapshot:
+                          type: string
+                          nullable: true
+                        package_count:
+                          type: integer
+                          nullable: true
+                        pack_size:
+                          type: number
+                          nullable: true
+                        unit:
+                          type: string
+                          nullable: true
+                        purchase_price:
+                          type: integer
+                          nullable: true
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+  /expenses/{id}/purchase:
+    post:
+      tags:
+      - Pengeluaran
+      summary: Tambahkan detail pembelian bahan ke pengeluaran
+      description: '**Akses:** Perlu login. Staff hanya dapat menambahkan detail ke pengeluaran miliknya. Endpoint ini terpisah dari `POST /expenses`; body `purchase` tidak boleh dikirim ke endpoint pengeluaran utama. Hanya untuk pengeluaran aktif kategori bahan baku/kemasan. Pengulangan dengan detail sama bersifat idempoten.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^\d+$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                ingredient_id:
+                  type: integer
+                  minimum: 1
+                  description: Gunakan ID bahan yang dipilih, atau kirim name untuk bahan baru.
+                name:
+                  type: string
+                  minLength: 2
+                  maxLength: 100
+                  description: Wajib jika ingredient_id tidak dikirim.
+                unit:
+                  type: string
+                  enum: [gram, ml, pcs]
+                package_count:
+                  type: integer
+                  minimum: 1
+                pack_size:
+                  type: number
+                  exclusiveMinimum: true
+                  minimum: 0
+              required: [unit, package_count, pack_size]
+            example:
+              ingredient_id: 3
+              unit: ml
+              package_count: 2
+              pack_size: 1000
+      responses:
+        '201':
+          description: Detail pembelian disimpan dan bahan diperbarui
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: object
+                    properties:
+                      expense_id:
+                        type: string
+                      ingredient_id:
+                        type: integer
+                      name:
+                        type: string
+                      package_count:
+                        type: integer
+                      pack_size:
+                        type: number
+                      unit:
+                        type: string
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
   /expenses/{id}/cancel:
     post:
       tags:
@@ -1224,6 +1441,119 @@ paths:
                     example: success
                   data:
                     $ref: '#/components/schemas/CancelResult'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /inventory:
+    get:
+      tags:
+      - Stok
+      summary: Daftar stok bahan aktif
+      description: '**Akses:** Perlu login (staff atau admin). Perhitungan dimulai dari saldo awal admin, lalu menambahkan pembelian aktif dan mengurangi pemakaian dari transaksi berstatus SELESAI sejak saldo awal ditetapkan. Bahan yang belum punya saldo awal ditandai SALDO_AWAL_DIBUTUHKAN.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Ringkasan stok bahan
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        ingredient_id:
+                          type: integer
+                        name:
+                          type: string
+                        unit:
+                          type: string
+                        tracking_status:
+                          type: string
+                          enum: [TERCATAT, SALDO_AWAL_DIBUTUHKAN]
+                        stock_quantity:
+                          type: number
+                          nullable: true
+                        stock_deficit:
+                          type: number
+                          nullable: true
+                        unopened_packages:
+                          type: number
+                          nullable: true
+                        empty_packages:
+                          type: number
+                          nullable: true
+                        open_package_size:
+                          type: number
+                          nullable: true
+                        open_package_used:
+                          type: number
+                          nullable: true
+                        open_package_remaining:
+                          type: number
+                          nullable: true
+                        tracked_from:
+                          type: string
+                          format: date-time
+                          nullable: true
+  /inventory/{ingredientId}/opening:
+    put:
+      tags:
+      - Stok
+      summary: Atur atau reset saldo awal bahan
+      description: '**Akses:** Khusus admin. Nilai ini menjadi dasar penghitungan; pembelian dan pemakaian sebelum waktu pencatatan saldo awal tidak dihitung.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: ingredientId
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^\d+$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                full_packages:
+                  type: integer
+                  minimum: 0
+                open_pack_remaining:
+                  type: number
+                  minimum: 0
+                  description: Harus lebih kecil dari pack_size.
+                pack_size:
+                  type: number
+                  exclusiveMinimum: true
+                  minimum: 0
+                unit:
+                  type: string
+                  enum: [gram, ml, pcs]
+              required: [full_packages, pack_size, unit]
+            example:
+              full_packages: 4
+              open_pack_remaining: 250
+              pack_size: 1000
+              unit: ml
+      responses:
+        '200':
+          description: Saldo awal tersimpan
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':

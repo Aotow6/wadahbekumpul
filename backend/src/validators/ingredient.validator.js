@@ -14,4 +14,12 @@ const updateIngredientSchema = Joi.object({
   is_active: Joi.boolean(),
 }).min(1).required();
 
-module.exports = { createIngredientSchema, updateIngredientSchema };
+const ingredientSuggestionQuerySchema = Joi.object({
+  q: Joi.string().trim().min(1).max(100).required(),
+}).required();
+
+module.exports = {
+  createIngredientSchema,
+  updateIngredientSchema,
+  ingredientSuggestionQuerySchema,
+};

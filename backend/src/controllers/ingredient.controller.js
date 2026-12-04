@@ -1,12 +1,22 @@
 const service = require('../services/ingredient.service');
 const {
-  createIngredientSchema, updateIngredientSchema,
+  createIngredientSchema, updateIngredientSchema, ingredientSuggestionQuerySchema,
 } = require('../validators/ingredient.validator');
 const { handleError, validate, isId } = require('../utils/http');
 
 async function list(req, res, next) {
   try {
     res.json({ status: 'success', data: await service.list() });
+  } catch (err) {
+    next(err);
+  }
+}
+
+async function suggestions(req, res, next) {
+  try {
+    const v = validate(ingredientSuggestionQuerySchema, req.query, res);
+    if (!v) return;
+    res.json({ status: 'success', data: await service.suggestions(v.q) });
   } catch (err) {
     next(err);
   }
@@ -45,4 +55,4 @@ async function update(req, res, next) {
   }
 }
 
-module.exports = { list, create, update };
+module.exports = { list, suggestions, create, update };

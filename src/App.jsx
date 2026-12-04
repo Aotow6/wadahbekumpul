@@ -15,6 +15,8 @@ import StaffRiwayat from './pages/staff/StaffRiwayat';
 import StaffSewa from './pages/staff/StaffSewa';
 import StaffPengeluaran from './pages/staff/StaffPengeluaran';
 import StaffPanduan from './pages/staff/StaffPanduan';
+import ExpenseHistory from './pages/ExpenseHistory';
+import Inventory from './pages/Inventory';
 
 // --- HALAMAN ADMIN ---
 import AdminBeranda from './pages/admin/AdminBeranda';
@@ -55,6 +57,8 @@ export default function App() {
         <Route path="riwayat-playbox" element={<AdminRiwayatPlayBox />} />
         <Route path="sewa" element={<AdminSewa />} />
         <Route path="pengeluaran" element={<AdminPengeluaran />} />
+        <Route path="riwayat-pengeluaran" element={<ExpenseHistory />} />
+        <Route path="stok-bahan" element={<Inventory />} />
         
         {/* Halaman yang udah selesai */}
         <Route path="daftar-menu" element={<AdminDaftarMenu />} />
@@ -76,6 +80,8 @@ export default function App() {
         <Route path="riwayat" element={<StaffRiwayat />} />
         <Route path="sewa" element={<StaffSewa />} />
         <Route path="pengeluaran" element={<StaffPengeluaran />} />
+        <Route path="riwayat-pengeluaran" element={<ExpenseHistory />} />
+        <Route path="stok-bahan" element={<Inventory />} />
         <Route path="panduan" element={<StaffPanduan />} />
       </Route>
       
