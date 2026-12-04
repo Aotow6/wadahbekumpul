@@ -1,15 +1,20 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import PageHeader from './PageHeader';
 import { Banknote, CheckCircle2, Coffee, Minus, Plus, QrCode, Search, ShoppingCart, Split, X } from 'lucide-react';
 import { createTransaction } from '../utils/transactions';
 import { readMenuItems } from '../utils/menuCatalog';
+import { api } from '../utils/api';
 
-const categories = ['Semua', 'Kopi', 'Non-kopi', 'Makanan'];
-const modifiers = [
+const categories = ['Semua', 'Kopi', 'Non-kopi', 'Makanan', 'Camilan'];
+const adminModifiers = [
   { id: 'shot', label: 'Extra shot', price: 5000, repeatable: true },
   { id: 'syrup', label: 'Sirup', price: 4000, repeatable: true },
   { id: 'less-ice', label: 'Less ice', price: 0 },
   { id: 'more-sugar', label: 'More sugar', price: 0 },
+];
+const noteModifiers = [
+  { id: 'less-ice', label: 'Less ice', price: 0, kind: 'note' },
+  { id: 'more-sugar', label: 'More sugar', price: 0, kind: 'note' },
 ];
 const money = (value) => `Rp${value.toLocaleString('id-ID')}`;
 
@@ -21,8 +26,30 @@ function getLineUnitPrice(line) {
   return line.price + line.modifiers.reduce((sum, modifier) => sum + modifier.price * modifier.quantity, 0);
 }
 
+function toApiTransactionItem(line) {
+  const note = line.modifiers
+    .filter((modifier) => modifier.kind === 'note')
+    .map((modifier) => modifier.label)
+    .join(', ');
+  return {
+    menu_id: line.menuId,
+    qty: line.qty,
+    note: note || undefined,
+    addons: line.modifiers
+      .filter((modifier) => modifier.kind === 'addon')
+      .map((modifier) => ({
+        addon_id: modifier.addonId,
+        qty: modifier.quantity * line.qty,
+      })),
+  };
+}
+
 export default function CashierRegister({ isAdmin = false }) {
-  const [menuItems] = useState(readMenuItems);
+  const [menuItems, setMenuItems] = useState(() => isAdmin ? readMenuItems() : []);
+  const [addons, setAddons] = useState([]);
+  const [loadingMenu, setLoadingMenu] = useState(!isAdmin);
+  const [menuError, setMenuError] = useState('');
+  const [menuRefreshKey, setMenuRefreshKey] = useState(0);
   const [category, setCategory] = useState('Semua');
   const [search, setSearch] = useState('');
   const [cart, setCart] = useState([]);
@@ -32,7 +59,45 @@ export default function CashierRegister({ isAdmin = false }) {
   const [nextLineId, setNextLineId] = useState(1);
   const [paymentMethod, setPaymentMethod] = useState('QRIS');
   const [savedId, setSavedId] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [transactionError, setTransactionError] = useState('');
+  const [cartError, setCartError] = useState('');
   const staffName = isAdmin ? 'Owner' : (sessionStorage.getItem('wadah.staffName') || 'Rani');
+  const modifiers = isAdmin
+    ? adminModifiers
+    : [
+      ...addons.map((addon) => ({
+        id: `addon-${addon.id}`,
+        addonId: addon.id,
+        label: addon.name,
+        price: Number(addon.price),
+        repeatable: true,
+        kind: 'addon',
+      })),
+      ...noteModifiers,
+    ];
+
+  useEffect(() => {
+    if (isAdmin) return undefined;
+    let active = true;
+
+    Promise.all([api('/menus'), api('/addons')])
+      .then(([menus, menuAddons]) => {
+        if (!active) return;
+        setMenuItems(menus);
+        setAddons(menuAddons);
+      })
+      .catch((err) => {
+        if (active) setMenuError(err.message);
+      })
+      .finally(() => {
+        if (active) setLoadingMenu(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [isAdmin, menuRefreshKey]);
 
   const visibleItems = useMemo(() => menuItems.filter((item) =>
     (category === 'Semua' || item.category === category)
@@ -42,12 +107,29 @@ export default function CashierRegister({ isAdmin = false }) {
   const itemCount = cart.reduce((sum, line) => sum + line.qty, 0);
   const total = cart.reduce((sum, line) => sum + getLineUnitPrice(line) * line.qty, 0);
 
+  const retryMenuLoad = () => {
+    setLoadingMenu(true);
+    setMenuError('');
+    setMenuRefreshKey((current) => current + 1);
+  };
+
   const addMenuItem = (menu) => {
+    if (saving) return;
     setSavedId('');
+    setTransactionError('');
+    setCartError('');
     const defaultLine = cart.find((line) => line.menuId === menu.id && line.modifiers.length === 0);
     if (defaultLine) {
+      if (!isAdmin && defaultLine.qty >= 99) {
+        setCartError('Jumlah per baris maksimal 99 item.');
+        return;
+      }
       setCart((current) => current.map((line) => line.lineId === defaultLine.lineId ? { ...line, qty: line.qty + 1 } : line));
       setSelectedLineId(defaultLine.lineId);
+      return;
+    }
+    if (!isAdmin && cart.length >= 50) {
+      setCartError('Pesanan maksimal terdiri dari 50 baris item.');
       return;
     }
 
@@ -75,7 +157,22 @@ export default function CashierRegister({ isAdmin = false }) {
   };
 
   const updateQuantity = (lineId, amount) => {
+    if (saving) return;
     setSavedId('');
+    setTransactionError('');
+    setCartError('');
+    const currentLine = cart.find((line) => line.lineId === lineId);
+    if (!currentLine) return;
+    if (!isAdmin && amount > 0) {
+      const addonLimits = currentLine.modifiers
+        .filter((modifier) => modifier.kind === 'addon')
+        .map((modifier) => Math.floor(99 / modifier.quantity));
+      const maxQuantity = Math.min(99, ...addonLimits);
+      if (currentLine.qty + amount > maxQuantity) {
+        setCartError('Jumlah item atau tambahannya maksimal 99 per baris.');
+        return;
+      }
+    }
     const updatedCart = cart
       .map((line) => line.lineId === lineId ? { ...line, qty: line.qty + amount } : line)
       .filter((line) => line.qty > 0);
@@ -95,18 +192,33 @@ export default function CashierRegister({ isAdmin = false }) {
   };
 
   const updateModifier = (modifier) => {
-    if (!selectedLine) return;
+    if (!selectedLine || saving) return;
     setSavedId('');
+    setTransactionError('');
+    setCartError('');
+    const currentModifier = selectedLine.modifiers.find((item) => item.id === modifier.id);
+    if (!isAdmin && modifier.kind === 'addon'
+      && ((currentModifier?.quantity || 0) + 1) * selectedLine.qty > 99) {
+      setCartError('Jumlah tambahan maksimal 99 per baris.');
+      return;
+    }
     setCart((current) => current.map((line) => {
       if (line.lineId !== selectedLine.lineId) return line;
-      const currentModifier = line.modifiers.find((item) => item.id === modifier.id);
+      const lineModifier = line.modifiers.find((item) => item.id === modifier.id);
       if (modifier.repeatable) {
-        const updatedModifier = currentModifier
-          ? { ...currentModifier, quantity: currentModifier.quantity + 1 }
-          : { id: modifier.id, label: modifier.label, price: modifier.price, quantity: 1 };
+        const updatedModifier = lineModifier
+          ? { ...lineModifier, quantity: lineModifier.quantity + 1 }
+          : {
+            id: modifier.id,
+            addonId: modifier.addonId,
+            kind: modifier.kind,
+            label: modifier.label,
+            price: modifier.price,
+            quantity: 1,
+          };
         return {
           ...line,
-          modifiers: currentModifier
+          modifiers: lineModifier
             ? line.modifiers.map((item) => item.id === modifier.id ? updatedModifier : item)
             : [...line.modifiers, updatedModifier],
         };
@@ -114,21 +226,33 @@ export default function CashierRegister({ isAdmin = false }) {
 
       return {
         ...line,
-        modifiers: currentModifier
+        modifiers: lineModifier
           ? line.modifiers.filter((item) => item.id !== modifier.id)
-          : [...line.modifiers, { id: modifier.id, label: modifier.label, price: modifier.price, quantity: 1 }],
+          : [...line.modifiers, {
+            id: modifier.id,
+            addonId: modifier.addonId,
+            kind: modifier.kind,
+            label: modifier.label,
+            price: modifier.price,
+            quantity: 1,
+          }],
       };
     }));
   };
 
   const beginSplit = (line) => {
-    if (line.qty < 2) return;
+    if (line.qty < 2 || saving) return;
     setSelectedLineId(line.lineId);
     setSplitQuantity(1);
     setSplittingLineId(line.lineId);
   };
 
   const splitItems = (line) => {
+    if (saving) return;
+    if (!isAdmin && cart.length >= 50) {
+      setCartError('Pesanan maksimal terdiri dari 50 baris item.');
+      return;
+    }
     const quantityToSplit = Math.min(splitQuantity, line.qty - 1);
     if (quantityToSplit < 1) return;
     const splitLine = { ...line, lineId: nextLineId, qty: quantityToSplit, modifiers: [] };
@@ -143,20 +267,42 @@ export default function CashierRegister({ isAdmin = false }) {
   };
 
   const removeModifier = (lineId, modifierId) => {
+    if (saving) return;
     setSavedId('');
+    setTransactionError('');
     setCart((current) => current.map((line) => line.lineId === lineId
       ? { ...line, modifiers: line.modifiers.filter((modifier) => modifier.id !== modifierId) }
       : line));
   };
 
-  const saveTransaction = () => {
-    if (!cart.length) return;
-    const transaction = createTransaction({ staff: staffName, lines: cart, method: paymentMethod, total });
-    setSavedId(transaction.id);
-    setCart([]);
-    setSelectedLineId(null);
-    setSplittingLineId(null);
-    setSplitQuantity(1);
+  const saveTransaction = async () => {
+    if (!cart.length || saving) return;
+    setSaving(true);
+    setSavedId('');
+    setTransactionError('');
+    try {
+      let transaction;
+      if (isAdmin) {
+        transaction = createTransaction({ staff: staffName, lines: cart, method: paymentMethod, total });
+      } else {
+        transaction = await api('/transactions', {
+          method: 'POST',
+          body: {
+            payment_method: paymentMethod,
+            items: cart.map(toApiTransactionItem),
+          },
+        });
+      }
+      setSavedId(transaction.code || transaction.id);
+      setCart([]);
+      setSelectedLineId(null);
+      setSplittingLineId(null);
+      setSplitQuantity(1);
+    } catch (err) {
+      setTransactionError(err.message);
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -182,6 +328,14 @@ export default function CashierRegister({ isAdmin = false }) {
             </div>
           </div>
 
+          {!isAdmin && loadingMenu && <p className="mb-4 text-sm text-gray-500">Memuat menu dan tambahan...</p>}
+          {!isAdmin && menuError && (
+            <div role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+              <p>{menuError}</p>
+              <button type="button" onClick={retryMenuLoad} className="mt-2 font-bold underline">Coba lagi</button>
+            </div>
+          )}
+
           <div className="grid grid-cols-2 gap-3 md:grid-cols-3">
             {visibleItems.map((item) => {
               const quantity = cart.filter((line) => line.menuId === item.id).reduce((sum, line) => sum + line.qty, 0);
@@ -189,24 +343,24 @@ export default function CashierRegister({ isAdmin = false }) {
               return (
                 <article key={item.id} className={`relative flex flex-col rounded-2xl border-2 p-3 transition-all md:p-4 ${isSelected ? 'border-brand-orange bg-[#FFF6F4] shadow-[3px_3px_0px_#EE5836]' : 'border-brand-maroon bg-white shadow-[2px_2px_0px_#3E1A2B]'}`}>
                   {quantity > 0 && <span className="absolute -left-2 -top-2 z-10 flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-brand-maroon bg-brand-orange px-1 text-xs font-bold text-white">{quantity}</span>}
-                  <button type="button" onClick={() => addMenuItem(item)} className="flex w-full flex-1 flex-col text-left">
+                  <button type="button" disabled={saving} onClick={() => addMenuItem(item)} className="flex w-full flex-1 flex-col text-left disabled:opacity-60">
                     <span className="mb-3 flex h-20 w-full items-center justify-center rounded-xl border-2 border-brand-maroon bg-[#EBDCA4] md:h-24"><Coffee size={28} className="text-brand-maroon opacity-60" /></span>
                     <span className="flex-1 text-sm font-bold leading-tight text-brand-maroon">{item.name}</span>
                     <span className="my-2 font-mono text-xs text-gray-600">{money(item.price)}</span>
                   </button>
                   {quantity > 0 ? (
                     <div className="flex items-center justify-between overflow-hidden rounded-lg border-2 border-brand-maroon bg-white">
-                      <button type="button" aria-label={`Kurangi ${item.name}`} onClick={() => adjustProductQuantity(item, -1)} className="px-3 py-1.5 text-brand-maroon hover:bg-[#FCEAE8]"><Minus size={16} /></button>
+                      <button type="button" disabled={saving} aria-label={`Kurangi ${item.name}`} onClick={() => adjustProductQuantity(item, -1)} className="px-3 py-1.5 text-brand-maroon hover:bg-[#FCEAE8] disabled:opacity-50"><Minus size={16} /></button>
                       <span className="flex-1 border-x-2 border-brand-maroon py-1.5 text-center text-sm font-bold text-brand-maroon">{quantity}</span>
-                      <button type="button" aria-label={`Tambah ${item.name}`} onClick={() => adjustProductQuantity(item, 1)} className="px-3 py-1.5 text-brand-maroon hover:bg-[#FCEAE8]"><Plus size={16} /></button>
+                      <button type="button" disabled={saving} aria-label={`Tambah ${item.name}`} onClick={() => adjustProductQuantity(item, 1)} className="px-3 py-1.5 text-brand-maroon hover:bg-[#FCEAE8] disabled:opacity-50"><Plus size={16} /></button>
                     </div>
                   ) : (
-                    <button type="button" onClick={() => addMenuItem(item)} className="flex w-full items-center justify-center gap-1 rounded-lg border-2 border-brand-maroon bg-brand-orange py-1.5 text-sm font-bold text-white"><Plus size={16} /> Tambah</button>
+                    <button type="button" disabled={saving} onClick={() => addMenuItem(item)} className="flex w-full items-center justify-center gap-1 rounded-lg border-2 border-brand-maroon bg-brand-orange py-1.5 text-sm font-bold text-white disabled:opacity-50"><Plus size={16} /> Tambah</button>
                   )}
                 </article>
               );
             })}
-            {!visibleItems.length && <p className="col-span-full rounded-2xl bg-white p-6 text-center text-sm text-gray-500">Menu tidak ditemukan.</p>}
+            {!visibleItems.length && !loadingMenu && !menuError && <p className="col-span-full rounded-2xl bg-white p-6 text-center text-sm text-gray-500">Menu tidak ditemukan.</p>}
           </div>
         </section>
 
@@ -225,7 +379,7 @@ export default function CashierRegister({ isAdmin = false }) {
               const lineModifiers = line.modifiers.map((modifier) => `${modifier.label}${modifier.quantity > 1 ? ` ×${modifier.quantity}` : ''}`).join(', ');
               return (
                 <article key={line.lineId} className={`rounded-xl border p-3 ${selectedLineId === line.lineId ? 'border-brand-orange bg-[#FFF6F4]' : 'border-gray-200'}`}>
-                  <button type="button" onClick={() => setSelectedLineId(line.lineId)} className="mb-2 flex w-full items-start justify-between gap-2 text-left">
+                  <button type="button" disabled={saving} onClick={() => setSelectedLineId(line.lineId)} className="mb-2 flex w-full items-start justify-between gap-2 text-left disabled:opacity-60">
                     <span className="min-w-0">
                       <span className="block truncate text-sm font-bold text-brand-maroon">{line.name}</span>
                       <span className="block text-xs text-gray-500">{lineModifiers || 'Tanpa modifier'} · {money(getLineUnitPrice(line))}/item</span>
@@ -235,9 +389,9 @@ export default function CashierRegister({ isAdmin = false }) {
                   <div className="flex items-center justify-between gap-2">
                     <span className="text-[10px] font-bold uppercase text-gray-400">{selectedLineId === line.lineId ? 'Dipilih' : 'Pilih modifier'}</span>
                     <div className="flex items-center rounded-lg border border-brand-maroon">
-                      <button type="button" aria-label={`Kurangi ${line.name}`} onClick={() => updateQuantity(line.lineId, -1)} className="p-1.5 text-brand-maroon"><Minus size={13} /></button>
+                      <button type="button" disabled={saving} aria-label={`Kurangi ${line.name}`} onClick={() => updateQuantity(line.lineId, -1)} className="p-1.5 text-brand-maroon disabled:opacity-50"><Minus size={13} /></button>
                       <span className="border-x border-brand-maroon px-2 text-xs font-bold">{line.qty}</span>
-                      <button type="button" aria-label={`Tambah ${line.name}`} onClick={() => updateQuantity(line.lineId, 1)} className="p-1.5 text-brand-maroon"><Plus size={13} /></button>
+                      <button type="button" disabled={saving} aria-label={`Tambah ${line.name}`} onClick={() => updateQuantity(line.lineId, 1)} className="p-1.5 text-brand-maroon disabled:opacity-50"><Plus size={13} /></button>
                     </div>
                   </div>
                   {line.modifiers.length > 0 && (
@@ -247,10 +401,11 @@ export default function CashierRegister({ isAdmin = false }) {
                           {modifier.label}{modifier.quantity > 1 ? ` ×${modifier.quantity}` : ''}
                           <button
                             type="button"
+                            disabled={saving}
                             onClick={() => removeModifier(line.lineId, modifier.id)}
                             aria-label={`Hapus modifier ${modifier.label} dari ${line.name}`}
                             title={`Hapus ${modifier.label}`}
-                            className="ml-1 rounded-full p-1 text-brand-maroon hover:bg-[#FCEAE8]"
+                            className="ml-1 rounded-full p-1 text-brand-maroon hover:bg-[#FCEAE8] disabled:opacity-50"
                           >
                             <X size={13} />
                           </button>
@@ -266,7 +421,7 @@ export default function CashierRegister({ isAdmin = false }) {
                           <button
                             type="button"
                             aria-label="Kurangi jumlah item yang dipisah"
-                            disabled={splitQuantity <= 1}
+                            disabled={saving || splitQuantity <= 1}
                             onClick={() => setSplitQuantity((current) => Math.max(1, current - 1))}
                             className="min-h-11 min-w-11 text-brand-maroon disabled:opacity-40"
                           ><Minus size={16} className="mx-auto" /></button>
@@ -274,7 +429,7 @@ export default function CashierRegister({ isAdmin = false }) {
                           <button
                             type="button"
                             aria-label="Tambah jumlah item yang dipisah"
-                            disabled={splitQuantity >= line.qty - 1}
+                            disabled={saving || splitQuantity >= line.qty - 1}
                             onClick={() => setSplitQuantity((current) => Math.min(line.qty - 1, current + 1))}
                             className="min-h-11 min-w-11 text-brand-maroon disabled:opacity-40"
                           ><Plus size={16} className="mx-auto" /></button>
@@ -284,21 +439,24 @@ export default function CashierRegister({ isAdmin = false }) {
                       <div className="mt-3 flex gap-2">
                         <button
                           type="button"
+                          disabled={saving}
                           onClick={() => { setSplittingLineId(null); setSplitQuantity(1); }}
-                          className="min-h-11 flex-1 rounded-lg border-2 border-brand-maroon bg-white px-3 text-sm font-bold text-brand-maroon"
+                          className="min-h-11 flex-1 rounded-lg border-2 border-brand-maroon bg-white px-3 text-sm font-bold text-brand-maroon disabled:opacity-50"
                         >Batal</button>
                         <button
                           type="button"
+                          disabled={saving}
                           onClick={() => splitItems(line)}
-                          className="min-h-11 flex-1 rounded-lg border-2 border-brand-maroon bg-brand-orange px-3 text-sm font-bold text-white"
+                          className="min-h-11 flex-1 rounded-lg border-2 border-brand-maroon bg-brand-orange px-3 text-sm font-bold text-white disabled:opacity-50"
                         >Pisahkan {splitQuantity}</button>
                       </div>
                     </div>
                   ) : (
                     <button
                       type="button"
+                      disabled={saving}
                       onClick={() => beginSplit(line)}
-                      className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-brand-maroon bg-[#FDF8E8] px-3 text-sm font-bold text-brand-maroon hover:bg-[#F6EDCF]"
+                      className="mt-3 flex min-h-11 w-full items-center justify-center gap-2 rounded-xl border-2 border-brand-maroon bg-[#FDF8E8] px-3 text-sm font-bold text-brand-maroon hover:bg-[#F6EDCF] disabled:opacity-50"
                     >
                       <Split size={17} /> Pisahkan item
                     </button>
@@ -307,6 +465,8 @@ export default function CashierRegister({ isAdmin = false }) {
               );
             }) : <p className="py-6 text-center text-sm text-gray-400">Klik kartu menu untuk menambahkannya.</p>}
           </div>
+
+          {cartError && <p role="alert" className="mb-4 text-sm font-bold text-red-700">{cartError}</p>}
 
           <div className="mb-5 rounded-xl bg-[#FDF8E8] p-3">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -323,7 +483,7 @@ export default function CashierRegister({ isAdmin = false }) {
                   <button
                     key={modifier.id}
                     type="button"
-                    disabled={!selectedLine}
+                    disabled={!selectedLine || saving}
                     onClick={() => updateModifier(modifier)}
                     className={`rounded-full border px-3 py-1.5 text-xs font-bold disabled:cursor-not-allowed disabled:opacity-40 ${count ? 'border-brand-orange bg-brand-maroon text-white' : 'border-brand-maroon bg-white text-brand-maroon'}`}
                   >
@@ -337,7 +497,7 @@ export default function CashierRegister({ isAdmin = false }) {
           <p className="mb-2 text-xs font-bold uppercase tracking-wide text-gray-500">Metode pembayaran</p>
           <div className="mb-5 flex overflow-hidden rounded-xl border-2 border-brand-maroon">
             {['QRIS', 'Tunai'].map((method) => (
-              <button key={method} type="button" onClick={() => setPaymentMethod(method)} className={`flex flex-1 items-center justify-center gap-2 py-2 text-sm font-bold ${paymentMethod === method ? 'bg-brand-maroon text-white' : 'bg-white text-brand-maroon'}`}>
+              <button key={method} type="button" disabled={saving} onClick={() => setPaymentMethod(method)} className={`flex flex-1 items-center justify-center gap-2 py-2 text-sm font-bold disabled:opacity-50 ${paymentMethod === method ? 'bg-brand-maroon text-white' : 'bg-white text-brand-maroon'}`}>
                 {method === 'QRIS' ? <QrCode size={16} /> : <Banknote size={16} />}{method}
               </button>
             ))}
@@ -347,9 +507,10 @@ export default function CashierRegister({ isAdmin = false }) {
             <span className="font-bold text-brand-maroon">Total</span>
             <span className="font-mono text-2xl font-extrabold text-brand-maroon">{money(total)}</span>
           </div>
-          <button type="button" disabled={!cart.length} onClick={saveTransaction} className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-brand-maroon bg-brand-orange py-3 font-bold text-white shadow-[2px_2px_0px_#3E1A2B] disabled:opacity-50">
-            <CheckCircle2 size={18} /> Simpan transaksi
+          <button type="button" disabled={!cart.length || saving} onClick={saveTransaction} className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-brand-maroon bg-brand-orange py-3 font-bold text-white shadow-[2px_2px_0px_#3E1A2B] disabled:opacity-50">
+            <CheckCircle2 size={18} /> {saving ? 'Menyimpan...' : 'Simpan transaksi'}
           </button>
+          {transactionError && <p role="alert" className="mt-3 text-center text-sm font-bold text-red-700">{transactionError}</p>}
           {savedId && <p role="status" className="mt-3 text-center text-sm font-bold text-green-700">Transaksi {savedId} berhasil disimpan.</p>}
         </aside>
       </div>

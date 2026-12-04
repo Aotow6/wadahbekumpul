@@ -1,45 +1,122 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Ban, Search } from 'lucide-react';
 import CancellationDialog from '../../components/CancellationDialog';
 import DateNavigator from '../../components/DateNavigator';
 import PageHeader from '../../components/PageHeader';
 import { formatDate, getTodayDate } from '../../utils/dates';
-import { readTransactions, saveTransactions } from '../../utils/transactions';
+import { api } from '../../utils/api';
 
 const money = (value) => `Rp${value.toLocaleString('id-ID')}`;
 
+const mapTransaction = (transaction) => ({
+  id: transaction.id,
+  code: transaction.code,
+  time: new Date(transaction.occurred_at).toLocaleTimeString('id-ID', {
+    hour: '2-digit',
+    minute: '2-digit',
+    timeZone: 'Asia/Makassar',
+  }),
+  staff: transaction.staff_name,
+  items: transaction.items_summary || 'Tidak ada rincian menu',
+  method: transaction.payment_method,
+  total: Number(transaction.total_amount),
+  status: transaction.status === 'BATAL' ? 'Dibatalkan' : 'Berhasil',
+  cancelReason: transaction.cancel_reason,
+  cancelledBy: transaction.canceled_by_name,
+  cancelledAt: transaction.canceled_at,
+});
+
 export default function StaffRiwayat() {
   const staffName = sessionStorage.getItem('wadah.staffName') || 'Rani';
-  const [transactions, setTransactions] = useState(readTransactions);
+  const [transactions, setTransactions] = useState([]);
   const [date, setDate] = useState(getTodayDate);
   const [filter, setFilter] = useState('Semua');
   const [search, setSearch] = useState('');
   const [pendingCancellation, setPendingCancellation] = useState(null);
-  const staffTransactions = useMemo(
-    () => transactions.filter((item) => item.staff === staffName && item.date === date),
-    [date, staffName, transactions]
-  );
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const [cancelError, setCancelError] = useState('');
+  const [savingCancellation, setSavingCancellation] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
+  const staffTransactions = transactions;
+
+  useEffect(() => {
+    let active = true;
+
+    api(`/transactions?date=${encodeURIComponent(date)}`)
+      .then((rows) => {
+        if (active) setTransactions(rows.map(mapTransaction));
+      })
+      .catch((err) => {
+        if (active) setLoadError(err.message);
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [date, refreshKey]);
+
+  const loadTransactionsAgain = () => {
+    setLoading(true);
+    setLoadError('');
+    setRefreshKey((current) => current + 1);
+  };
+
+  const changeDate = (nextDate) => {
+    setLoading(true);
+    setLoadError('');
+    setDate(nextDate);
+  };
+
   const filteredTransactions = useMemo(() => staffTransactions.filter((item) => {
     const matchesStatus = filter === 'Semua' || item.status === filter;
     const query = search.trim().toLowerCase();
-    const matchesSearch = `${item.id} ${staffName} ${item.items} ${item.method} ${item.status} ${item.cancelReason || ''}`.toLowerCase().includes(query);
+    const matchesSearch = `${item.code} ${staffName} ${item.items} ${item.method} ${item.status} ${item.cancelReason || ''}`.toLowerCase().includes(query);
     return matchesStatus && matchesSearch;
   }), [filter, search, staffName, staffTransactions]);
   const successfulTotal = staffTransactions.filter((item) => item.status === 'Berhasil').reduce((sum, item) => sum + item.total, 0);
 
-  const cancelTransaction = (reason) => {
-    if (!pendingCancellation) return;
-    const updatedTransactions = transactions.map((item) => item.id === pendingCancellation.id
-      ? { ...item, status: 'Dibatalkan', cancelReason: reason, cancelledBy: staffName, cancelledAt: new Date().toISOString() }
-      : item);
-    saveTransactions(updatedTransactions);
-    setTransactions(updatedTransactions);
-    setPendingCancellation(null);
+  const cancelTransaction = async (reason) => {
+    if (!pendingCancellation || savingCancellation) return;
+    setSavingCancellation(true);
+    setCancelError('');
+    try {
+      const result = await api(`/transactions/${pendingCancellation.id}/cancel`, {
+        method: 'POST',
+        body: { reason },
+      });
+      setTransactions((current) => current.map((item) => item.id === pendingCancellation.id
+        ? {
+          ...item,
+          status: 'Dibatalkan',
+          cancelReason: result.cancel_reason,
+          cancelledBy: staffName,
+          cancelledAt: new Date().toISOString(),
+        }
+        : item));
+      setPendingCancellation(null);
+      setLoading(true);
+      setLoadError('');
+      setRefreshKey((current) => current + 1);
+    } catch (err) {
+      setCancelError(err.message);
+    } finally {
+      setSavingCancellation(false);
+    }
   };
 
   return (
     <div className="p-4 md:p-8 max-w-7xl mx-auto">
       <PageHeader title="Riwayat Saya" subtitle={`Transaksi ${staffName} yang tercatat pada tanggal terpilih.`} />
+      {loadError && (
+        <div role="alert" className="mb-6 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          <p>{loadError}</p>
+          <button type="button" onClick={loadTransactionsAgain} className="mt-2 font-bold underline">Coba lagi</button>
+        </div>
+      )}
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="rounded-2xl border-2 border-brand-maroon bg-brand-orange p-5 text-brand-maroon shadow-[4px_4px_0px_#3E1A2B]">
           <p className="text-xs font-bold uppercase tracking-wide">Penjualan berhasil</p><p className="mt-1 font-display text-2xl font-extrabold">{money(successfulTotal)}</p>
@@ -56,7 +133,7 @@ export default function StaffRiwayat() {
               <h2 className="font-display text-xl font-bold text-brand-maroon">Transaksi · {formatDate(date)}</h2>
               <p className="mt-1 text-xs text-gray-500">{staffTransactions.length} transaksi pada tanggal ini</p>
             </div>
-            <div className="w-full md:w-[360px]"><DateNavigator value={date} onChange={setDate} /></div>
+            <div className="w-full md:w-[360px]"><DateNavigator value={date} onChange={changeDate} /></div>
           </div>
           <label className="flex items-center gap-2 rounded-xl border-2 border-brand-maroon px-3 py-2 md:max-w-sm">
             <Search size={16} className="text-gray-400" />
@@ -76,7 +153,7 @@ export default function StaffRiwayat() {
             </tr></thead>
             <tbody>{filteredTransactions.map((item) => (
               <tr key={item.id} className="border-b border-gray-100 last:border-0 hover:bg-gray-50">
-                <td className="p-3"><p className="text-sm font-bold text-brand-maroon">{item.id}</p><p className="font-mono text-xs text-gray-500">{item.time}</p></td>
+                <td className="p-3"><p className="text-sm font-bold text-brand-maroon">{item.code}</p><p className="font-mono text-xs text-gray-500">{item.time}</p></td>
                 <td className="max-w-sm p-3 text-sm text-brand-maroon">{item.items}</td>
                 <td className="p-3 text-xs font-bold text-brand-maroon">{item.method}</td>
                 <td className="p-3 text-right font-mono text-sm text-brand-maroon">{money(item.total)}</td>
@@ -87,13 +164,14 @@ export default function StaffRiwayat() {
                 </td>
                 <td className="p-3 text-center">
                   {item.status === 'Berhasil' ? (
-                    <button type="button" onClick={() => setPendingCancellation(item)} aria-label={`Batalkan ${item.id}`} title="Batalkan transaksi" className="rounded-lg border border-brand-maroon p-2 text-brand-maroon hover:bg-[#FCEAE8]"><Ban size={15} /></button>
+                    <button type="button" onClick={() => { setCancelError(''); setPendingCancellation(item); }} aria-label={`Batalkan ${item.code}`} title="Batalkan transaksi" className="rounded-lg border border-brand-maroon p-2 text-brand-maroon hover:bg-[#FCEAE8]"><Ban size={15} /></button>
                   ) : <span className="text-[10px] font-bold text-gray-400">Tercatat</span>}
                 </td>
               </tr>
             ))}</tbody>
           </table>
-          {!filteredTransactions.length && <p className="py-8 text-center text-sm text-gray-500">Tidak ada transaksi yang cocok dengan tanggal dan pencarian.</p>}
+          {loading && <p className="py-8 text-center text-sm text-gray-500">Memuat transaksi...</p>}
+          {!loading && !loadError && !filteredTransactions.length && <p className="py-8 text-center text-sm text-gray-500">Tidak ada transaksi yang cocok dengan tanggal dan pencarian.</p>}
         </div>
       </section>
 
@@ -101,8 +179,10 @@ export default function StaffRiwayat() {
         <CancellationDialog
           transaction={pendingCancellation}
           cancelledBy={staffName}
-          onClose={() => setPendingCancellation(null)}
+          onClose={() => { if (!savingCancellation) setPendingCancellation(null); }}
           onConfirm={cancelTransaction}
+          saving={savingCancellation}
+          error={cancelError}
         />
       )}
     </div>
