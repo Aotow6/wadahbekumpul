@@ -125,8 +125,12 @@ export default function AdminDaftarBahan() {
           {message && <p role="status" className="mb-3 text-sm text-green-700">{message}</p>}
           <div className="flex gap-2">
             {editing && <button type="button" onClick={resetForm} className="flex-1 border-2 border-brand-maroon rounded-xl py-3 font-bold text-brand-maroon">Batal</button>}
-            <button type="submit" disabled={saving} className="flex-1 bg-brand-orange text-white font-bold py-3 rounded-xl border-2 border-brand-maroon shadow-[2px_2px_0px_#3E1A2B] flex items-center justify-center gap-2 disabled:opacity-50">
-              <Plus size={18} /> {saving ? 'Menyimpan...' : editing ? 'Simpan perubahan' : 'Tambah bahan'}
+            <button
+              type="submit"
+              disabled={saving}
+              className={`${editing ? 'flex-[1.4] text-sm' : 'flex-1'} min-w-0 bg-brand-orange text-white font-bold py-3 px-2 rounded-xl border-2 border-brand-maroon shadow-[2px_2px_0px_#3E1A2B] flex items-center justify-center gap-2 whitespace-nowrap disabled:opacity-50`}
+            >
+              {!editing && <Plus size={18} />} {saving ? 'Menyimpan...' : editing ? 'Simpan perubahan' : 'Tambah bahan'}
             </button>
           </div>
         </form>

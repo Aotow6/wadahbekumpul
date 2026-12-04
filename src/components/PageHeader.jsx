@@ -1,5 +1,6 @@
 import React from 'react';
 import { Calendar } from 'lucide-react';
+import CurrentDate from './CurrentDate';
 
 export default function PageHeader({ title, subtitle }) {
   return (
@@ -15,7 +16,7 @@ export default function PageHeader({ title, subtitle }) {
       {/* Tombol Tanggal */}
       <div className="flex items-center gap-2 border-2 border-brand-maroon bg-[#FDF8E8] px-4 py-2 rounded-full w-fit">
         <Calendar size={16} className="text-brand-maroon" />
-        <span className="text-sm font-bold text-brand-maroon font-sans">Sel, 24 Nov 2026</span>
+        <CurrentDate className="text-sm font-bold text-brand-maroon font-sans" />
       </div>
     </div>
   );

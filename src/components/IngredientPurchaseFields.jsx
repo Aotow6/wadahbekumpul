@@ -53,9 +53,10 @@ export default function IngredientPurchaseFields({
             min="0.001"
             step="any"
             value={packSize}
+            disabled={Boolean(selectedIngredient)}
             onChange={(event) => onPackSizeChange(event.target.value)}
             placeholder="1000"
-            className="mt-2 w-full rounded-xl border-2 border-brand-maroon bg-white px-3 py-2.5 text-sm font-mono"
+            className="mt-2 w-full rounded-xl border-2 border-brand-maroon bg-white px-3 py-2.5 text-sm font-mono disabled:bg-gray-100 disabled:text-gray-500"
           />
         </label>
         <label className="text-[10px] font-bold uppercase tracking-wide text-gray-500 md:text-xs">

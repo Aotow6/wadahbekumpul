@@ -1,19 +1,29 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Calendar, Coffee, Pencil, Plus, Trash2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import Modal from '../../components/Modal';
-import { readMenuItems, saveMenuItems } from '../../utils/menuCatalog';
+import { api } from '../../utils/api';
 import { formatDate, getTodayDate } from '../../utils/dates';
 
-const money = (value) => `Rp${value.toLocaleString('id-ID')}`;
+const money = (value) => `Rp${Number(value).toLocaleString('id-ID')}`;
 const filters = ['Semua menu', 'Kopi', 'Non-kopi', 'Makanan', 'Belum lengkap'];
 
 export default function AdminDaftarMenu() {
   const [activeFilter, setActiveFilter] = useState('Semua menu');
-  const [menuData, setMenuData] = useState(readMenuItems);
+  const [menuData, setMenuData] = useState([]);
   const [editingMenu, setEditingMenu] = useState(null);
   const [deletingMenu, setDeletingMenu] = useState(null);
   const [form, setForm] = useState({ name: '', price: '', hpp: '', category: 'Kopi' });
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState('');
+
+  useEffect(() => {
+    api('/menus')
+      .then(setMenuData)
+      .catch((err) => setError(err.message))
+      .finally(() => setLoading(false));
+  }, []);
 
   const filteredMenu = useMemo(() => menuData.filter((menu) => {
     if (activeFilter === 'Semua menu') return true;
@@ -26,26 +36,42 @@ export default function AdminDaftarMenu() {
     setForm({ name: menu.name, price: String(menu.price), hpp: menu.hpp === null ? '' : String(menu.hpp), category: menu.category });
   };
 
-  const saveEdit = (event) => {
+  const saveEdit = async (event) => {
     event.preventDefault();
     const updatedMenu = {
       ...editingMenu,
       name: form.name.trim(),
       price: Number(form.price),
-      hpp: form.hpp === '' ? null : Number(form.hpp),
       category: form.category,
     };
-    const updatedMenuData = menuData.map((menu) => menu.id === editingMenu.id ? updatedMenu : menu);
-    saveMenuItems(updatedMenuData);
-    setMenuData(updatedMenuData);
-    setEditingMenu(null);
+    setSaving(true);
+    setError('');
+    try {
+      await api(`/menus/${editingMenu.id}`, {
+        method: 'PATCH',
+        body: { name: updatedMenu.name, price: updatedMenu.price, category: updatedMenu.category },
+      });
+      setMenuData((menus) => menus.map((menu) => menu.id === editingMenu.id ? updatedMenu : menu));
+      setEditingMenu(null);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
+    }
   };
 
-  const deleteMenu = () => {
-    const updatedMenuData = menuData.filter((menu) => menu.id !== deletingMenu.id);
-    saveMenuItems(updatedMenuData);
-    setMenuData(updatedMenuData);
-    setDeletingMenu(null);
+  const deleteMenu = async () => {
+    setSaving(true);
+    setError('');
+    try {
+      await api(`/menus/${deletingMenu.id}`, { method: 'PATCH', body: { is_active: false } });
+      setMenuData((menus) => menus.filter((menu) => menu.id !== deletingMenu.id));
+      setDeletingMenu(null);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -64,6 +90,8 @@ export default function AdminDaftarMenu() {
           </div>
         </div>
       </header>
+
+      {error && <p role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">{error}</p>}
 
       <div className="mb-3 flex gap-2 overflow-x-auto pb-3">
         {filters.map((filter) => (
@@ -120,7 +148,8 @@ export default function AdminDaftarMenu() {
               })}
             </tbody>
           </table>
-          {!filteredMenu.length && <p className="py-8 text-center text-sm text-gray-500">Tidak ada menu pada filter ini.</p>}
+          {loading && <p className="py-8 text-center text-sm text-gray-500">Memuat daftar menu...</p>}
+          {!loading && !filteredMenu.length && <p className="py-8 text-center text-sm text-gray-500">Tidak ada menu pada filter ini.</p>}
         </div>
       </section>
 
@@ -134,18 +163,18 @@ export default function AdminDaftarMenu() {
               <label className="block text-xs font-bold uppercase tracking-wide text-gray-500">Harga jual
                 <input required type="number" min="1" step="1" value={form.price} onChange={(event) => setForm({ ...form, price: event.target.value })} className="mt-2 w-full rounded-xl border-2 border-brand-maroon bg-white px-3 py-2.5 font-mono text-sm text-brand-maroon outline-none focus:ring-2 focus:ring-brand-orange" />
               </label>
-              <label className="block text-xs font-bold uppercase tracking-wide text-gray-500">HPP
-                <input type="number" min="0" step="1" value={form.hpp} onChange={(event) => setForm({ ...form, hpp: event.target.value })} placeholder="Belum ada" className="mt-2 w-full rounded-xl border-2 border-brand-maroon bg-white px-3 py-2.5 font-mono text-sm text-brand-maroon outline-none focus:ring-2 focus:ring-brand-orange" />
+              <label className="block text-xs font-bold uppercase tracking-wide text-gray-500">HPP otomatis
+                <input readOnly value={form.hpp} placeholder="Belum ada" className="mt-2 w-full rounded-xl border-2 border-brand-maroon bg-gray-100 px-3 py-2.5 font-mono text-sm text-brand-maroon" />
               </label>
             </div>
             <label className="block text-xs font-bold uppercase tracking-wide text-gray-500">Kategori
               <select value={form.category} onChange={(event) => setForm({ ...form, category: event.target.value })} className="mt-2 w-full rounded-xl border-2 border-brand-maroon bg-white px-3 py-2.5 text-sm text-brand-maroon outline-none focus:ring-2 focus:ring-brand-orange">
-                {['Kopi', 'Non-kopi', 'Makanan'].map((category) => <option key={category}>{category}</option>)}
+                {['Kopi', 'Non-kopi', 'Makanan', 'Camilan'].map((category) => <option key={category}>{category}</option>)}
               </select>
             </label>
             <div className="flex justify-end gap-3 pt-2">
               <button type="button" onClick={() => setEditingMenu(null)} className="rounded-xl border-2 border-brand-maroon bg-white px-4 py-2.5 text-sm font-bold text-brand-maroon">Batal</button>
-              <button type="submit" className="rounded-xl border-2 border-brand-maroon bg-brand-orange px-4 py-2.5 text-sm font-bold text-white">Simpan perubahan</button>
+              <button type="submit" disabled={saving} className="rounded-xl border-2 border-brand-maroon bg-brand-orange px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50">{saving ? 'Menyimpan...' : 'Simpan perubahan'}</button>
             </div>
           </form>
         </Modal>
@@ -155,7 +184,7 @@ export default function AdminDaftarMenu() {
         <Modal title="Hapus menu?" description={`${deletingMenu.name} akan dihapus dari daftar dan kasir.`} onClose={() => setDeletingMenu(null)}>
           <div className="flex justify-end gap-3">
             <button type="button" onClick={() => setDeletingMenu(null)} className="rounded-xl border-2 border-brand-maroon bg-white px-4 py-2.5 text-sm font-bold text-brand-maroon">Batal</button>
-            <button type="button" onClick={deleteMenu} className="rounded-xl border-2 border-red-700 bg-red-600 px-4 py-2.5 text-sm font-bold text-white">Hapus menu</button>
+            <button type="button" disabled={saving} onClick={deleteMenu} className="rounded-xl border-2 border-red-700 bg-red-600 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50">Hapus menu</button>
           </div>
         </Modal>
       )}

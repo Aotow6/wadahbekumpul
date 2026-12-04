@@ -1,7 +1,10 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { AlertTriangle, ChevronLeft, ChevronRight, Search } from 'lucide-react';
+import Modal from '../components/Modal';
 import PageHeader from '../components/PageHeader';
 import { api, getUser } from '../utils/api';
 
+const PAGE_SIZE = 6;
 const quantity = (value) => Number(value || 0).toLocaleString('id-ID', { maximumFractionDigits: 3 });
 const trackedDate = (value) => new Date(value).toLocaleString('id-ID', {
   timeZone: 'Asia/Makassar',
@@ -20,6 +23,10 @@ export default function Inventory() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const [resetError, setResetError] = useState('');
+  const [pendingReset, setPendingReset] = useState(null);
+  const [search, setSearch] = useState('');
+  const [currentPage, setCurrentPage] = useState(1);
   const [reloadKey, setReloadKey] = useState(0);
 
   useEffect(() => {
@@ -40,10 +47,27 @@ export default function Inventory() {
     return () => { active = false; };
   }, [reloadKey]);
 
+  useEffect(() => {
+    const refresh = () => setReloadKey((key) => key + 1);
+    const interval = window.setInterval(refresh, 15000);
+    window.addEventListener('focus', refresh);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener('focus', refresh);
+    };
+  }, []);
+
   const selectedItem = useMemo(
     () => items.find((item) => String(item.ingredient_id) === selectedId),
     [items, selectedId]
   );
+  const filteredItems = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return items.filter((item) => item.name.toLowerCase().includes(query));
+  }, [items, search]);
+  const pageCount = Math.max(1, Math.ceil(filteredItems.length / PAGE_SIZE));
+  const visiblePage = Math.min(currentPage, pageCount);
+  const pageItems = filteredItems.slice((visiblePage - 1) * PAGE_SIZE, visiblePage * PAGE_SIZE);
 
   const selectIngredient = (id) => {
     setSelectedId(id);
@@ -55,39 +79,58 @@ export default function Inventory() {
     setMessage('');
   };
 
-  const saveOpeningStock = async (event) => {
-    event.preventDefault();
-    if (!selectedItem || saving) return;
-    const body = {
-      full_packages: Number(fullPackages),
-      open_pack_remaining: Number(openPackRemaining),
-      pack_size: Number(packSize),
-      unit: selectedItem.unit,
-    };
-    if (!Number.isInteger(body.full_packages) || body.full_packages < 0
-      || !Number.isFinite(body.open_pack_remaining) || body.open_pack_remaining < 0
-      || !Number.isFinite(body.pack_size) || body.pack_size <= 0
-      || body.open_pack_remaining >= body.pack_size) {
-      setError('Masukkan saldo awal yang valid. Sisa kemasan terbuka harus kurang dari isi satu kemasan.');
-      return;
-    }
-    if (selectedItem.tracked_from && !window.confirm(
-      'Mengatur saldo awal kembali akan memulai ulang tracking dari sekarang. Pembelian dan pemakaian sebelum waktu ini tidak lagi dihitung. Lanjutkan?'
-    )) return;
-
+  const persistOpeningStock = async (reset) => {
     setSaving(true);
     setError('');
     setMessage('');
+    setResetError('');
     try {
-      await api(`/inventory/${selectedItem.ingredient_id}/opening`, { method: 'PUT', body });
-      setMessage(`Saldo awal ${selectedItem.name} berhasil disimpan.`);
+      await api(`/inventory/${reset.ingredientId}/opening`, { method: 'PUT', body: reset.body });
+      setPendingReset(null);
+      setMessage(`Saldo awal ${reset.name} berhasil disimpan.`);
       setLoading(true);
       setReloadKey((key) => key + 1);
     } catch (err) {
-      setError(err.message);
+      if (pendingReset) setResetError(err.message);
+      else setError(err.message);
     } finally {
       setSaving(false);
     }
+  };
+
+  const saveOpeningStock = async (event) => {
+    event.preventDefault();
+    if (!selectedItem || saving) return;
+    const reset = {
+      ingredientId: selectedItem.ingredient_id,
+      name: selectedItem.name,
+      body: {
+        full_packages: Number(fullPackages),
+        open_pack_remaining: Number(openPackRemaining),
+        pack_size: Number(packSize),
+        unit: selectedItem.unit,
+      },
+    };
+    if (!Number.isInteger(reset.body.full_packages) || reset.body.full_packages < 0
+      || !Number.isFinite(reset.body.open_pack_remaining) || reset.body.open_pack_remaining < 0
+      || !Number.isFinite(reset.body.pack_size) || reset.body.pack_size <= 0
+      || reset.body.open_pack_remaining >= reset.body.pack_size) {
+      setError('Masukkan saldo awal yang valid. Sisa kemasan terbuka harus kurang dari isi satu kemasan.');
+      return;
+    }
+    setError('');
+    setMessage('');
+    if (selectedItem.tracked_from) {
+      setResetError('');
+      setPendingReset(reset);
+      return;
+    }
+    await persistOpeningStock(reset);
+  };
+
+  const confirmOpeningStockReset = () => {
+    if (!pendingReset || saving) return;
+    persistOpeningStock(pendingReset);
   };
 
   return (
@@ -172,17 +215,32 @@ export default function Inventory() {
       )}
 
       <section className="rounded-3xl border-2 border-brand-maroon bg-white p-4 shadow-[4px_4px_0px_#3E1A2B] md:p-6">
-        <div className="mb-4 flex items-center justify-between gap-3">
+        <div className="mb-4 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="font-display text-xl font-bold text-brand-maroon">Ringkasan stok</h2>
-          <span className="text-sm text-gray-500">{items.length} bahan</span>
+          <label className="flex w-full items-center gap-2 rounded-xl border-2 border-brand-maroon px-3 py-2 sm:max-w-xs">
+            <Search size={16} className="shrink-0 text-gray-400" />
+            <input
+              value={search}
+              onChange={(event) => {
+                setSearch(event.target.value);
+                setCurrentPage(1);
+              }}
+              placeholder="Cari nama bahan..."
+              aria-label="Cari nama bahan"
+              className="w-full bg-transparent text-sm outline-none"
+            />
+          </label>
         </div>
         {loading ? (
           <p className="py-10 text-center text-sm text-gray-500">Memuat stok…</p>
         ) : items.length === 0 ? (
           <p className="py-10 text-center text-sm text-gray-500">Belum ada bahan aktif di daftar bahan.</p>
+        ) : filteredItems.length === 0 ? (
+          <p className="py-10 text-center text-sm text-gray-500">Bahan tidak ditemukan.</p>
         ) : (
-          <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
-            {items.map((item) => (
+          <>
+            <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            {pageItems.map((item) => (
               <article key={item.ingredient_id} className="rounded-2xl border border-gray-200 p-4">
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div>
@@ -229,9 +287,79 @@ export default function Inventory() {
                 )}
               </article>
             ))}
-          </div>
+            </div>
+            <div className="mt-5 flex flex-col gap-3 border-t border-gray-100 pt-4 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-sm text-gray-500">
+                Menampilkan {(visiblePage - 1) * PAGE_SIZE + 1}–{Math.min(visiblePage * PAGE_SIZE, filteredItems.length)} dari {filteredItems.length} bahan
+              </p>
+              <div className="flex items-center justify-between gap-3 sm:justify-end">
+                <button
+                  type="button"
+                  onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+                  disabled={visiblePage === 1}
+                  className="inline-flex items-center gap-1 rounded-xl border-2 border-brand-maroon px-3 py-2 text-sm font-bold text-brand-maroon hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  <ChevronLeft size={16} /> Sebelumnya
+                </button>
+                <span className="whitespace-nowrap text-sm font-bold text-brand-maroon">
+                  {visiblePage} / {pageCount}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setCurrentPage((page) => Math.min(pageCount, page + 1))}
+                  disabled={visiblePage === pageCount}
+                  className="inline-flex items-center gap-1 rounded-xl border-2 border-brand-maroon px-3 py-2 text-sm font-bold text-brand-maroon hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40"
+                >
+                  Berikutnya <ChevronRight size={16} />
+                </button>
+              </div>
+            </div>
+          </>
         )}
       </section>
+
+      {pendingReset && (
+        <Modal
+          title="Reset tracking stok?"
+          onClose={() => {
+            if (!saving) {
+              setPendingReset(null);
+              setResetError('');
+            }
+          }}
+        >
+          <div className="mb-5 flex gap-3 rounded-2xl border-2 border-amber-300 bg-amber-50 p-4 text-amber-950">
+            <AlertTriangle size={22} className="mt-0.5 shrink-0 text-amber-600" />
+            <p className="text-sm leading-relaxed">
+              Menyimpan saldo baru untuk <strong>{pendingReset.name}</strong> akan mereset tracking mulai sekarang.
+              Nilai yang Anda masukkan akan menjadi saldo awal baru. Pembelian dan pemakaian sebelum waktu penyimpanan
+              tidak lagi dihitung dalam ringkasan stok.
+            </p>
+          </div>
+          {resetError && <p role="alert" className="mb-4 text-sm font-bold text-red-700">{resetError}</p>}
+          <div className="flex flex-col-reverse justify-end gap-3 sm:flex-row">
+            <button
+              type="button"
+              disabled={saving}
+              onClick={() => {
+                setPendingReset(null);
+                setResetError('');
+              }}
+              className="rounded-xl border-2 border-brand-maroon bg-white px-4 py-2.5 text-sm font-bold text-brand-maroon disabled:opacity-50"
+            >
+              Kembali
+            </button>
+            <button
+              type="button"
+              disabled={saving}
+              onClick={confirmOpeningStockReset}
+              className="rounded-xl border-2 border-brand-maroon bg-brand-orange px-4 py-2.5 text-sm font-bold text-white disabled:opacity-50"
+            >
+              {saving ? 'Menyimpan...' : 'Reset tracking & simpan'}
+            </button>
+          </div>
+        </Modal>
+      )}
     </div>
   );
 }

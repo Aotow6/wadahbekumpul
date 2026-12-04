@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Plus, CheckCircle2, Check, Trash2, Search } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { readMenuItems, saveMenuItems } from '../../utils/menuCatalog';
 import { api } from '../../utils/api';
+import CurrentDate from '../../components/CurrentDate';
 
 const formatRupiah = (value) => `Rp${Math.round(value || 0).toLocaleString('id-ID')}`;
 
@@ -22,6 +22,8 @@ export default function AdminTambahMenu() {
   const [ingredients, setIngredients] = useState([]);
   const [search, setSearch] = useState('');
   const [loadError, setLoadError] = useState('');
+  const [saveError, setSaveError] = useState('');
+  const [saving, setSaving] = useState(false);
   const categories = ['Kopi', 'Non-kopi', 'Makanan'];
   const totalHpp = useMemo(() => resepData.reduce((total, item) => total + getCost(item), 0), [resepData]);
   const price = Number(sellingPrice) || 0;
@@ -66,20 +68,31 @@ export default function AdminTambahMenu() {
     setSearch('');
   };
 
-  const saveMenu = () => {
-    if (!completeName || price <= 0 || !completeRecipe) return;
-    const items = readMenuItems();
-    const id = items.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0) + 1;
-    const newMenu = {
-      id,
-      name: menuName.trim(),
-      price,
-      hpp: Math.round(totalHpp),
-      category: activeCategory,
-      recipe: resepData.map(({ ingredient_id, usage }) => ({ ingredient_id, qty: Number(usage) })),
-    };
-    saveMenuItems([...items, newMenu]);
-    navigate('/admin/daftar-menu');
+  const saveMenu = async () => {
+    if (!completeName || price <= 0 || !completeRecipe || saving) return;
+    setSaving(true);
+    setSaveError('');
+    try {
+      await api('/menus', {
+        method: 'POST',
+        body: {
+          name: menuName.trim(),
+          price,
+          category: activeCategory,
+          is_cup: true,
+          recipe: resepData.map(({ ingredient_id, usage }) => ({
+            ingredient_id,
+            qty: Number(usage),
+            role: 'utama',
+          })),
+        },
+      });
+      navigate('/admin/daftar-menu');
+    } catch (error) {
+      setSaveError(error.message);
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -92,7 +105,7 @@ export default function AdminTambahMenu() {
           <p className="text-gray-500 mt-1 font-sans">Cari bahan yang sudah terdaftar, atur takarannya, lalu HPP dan margin akan dihitung otomatis.</p>
         </div>
         <div className="flex items-center gap-2 border-2 border-brand-maroon bg-white px-4 py-2 rounded-full w-fit">
-          <span className="text-sm font-bold text-brand-maroon">Sel, 24 Nov 2026</span>
+          <CurrentDate className="text-sm font-bold text-brand-maroon" />
         </div>
       </div>
 
@@ -287,11 +300,12 @@ export default function AdminTambahMenu() {
             <button
               type="button"
               onClick={saveMenu}
-              disabled={!completeName || price <= 0 || !completeRecipe}
+              disabled={!completeName || price <= 0 || !completeRecipe || saving}
               className="w-full bg-brand-orange text-white font-bold text-lg py-3.5 rounded-xl border-2 border-brand-maroon shadow-[2px_2px_0px_#3E1A2B] hover:bg-opacity-90 flex items-center justify-center gap-2 disabled:cursor-not-allowed disabled:opacity-50"
             >
-              <CheckCircle2 size={20} /> Simpan menu
+              <CheckCircle2 size={20} /> {saving ? 'Menyimpan...' : 'Simpan menu'}
             </button>
+            {saveError && <p role="alert" className="text-center text-sm text-red-700">{saveError}</p>}
             <button type="button" onClick={resetForm} className="w-full text-sm font-bold text-gray-500 hover:text-brand-maroon transition-colors">
               Batal
             </button>
