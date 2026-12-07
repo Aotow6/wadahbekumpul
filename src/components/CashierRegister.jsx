@@ -5,13 +5,6 @@ import { createTransaction } from '../utils/transactions';
 import { readMenuItems } from '../utils/menuCatalog';
 import { api } from '../utils/api';
 
-const categories = ['Semua', 'Kopi', 'Non-kopi', 'Makanan', 'Camilan'];
-const adminModifiers = [
-  { id: 'shot', label: 'Extra shot', price: 5000, repeatable: true },
-  { id: 'syrup', label: 'Sirup', price: 4000, repeatable: true },
-  { id: 'less-ice', label: 'Less ice', price: 0 },
-  { id: 'more-sugar', label: 'More sugar', price: 0 },
-];
 const noteModifiers = [
   { id: 'less-ice', label: 'Less ice', price: 0, kind: 'note' },
   { id: 'more-sugar', label: 'More sugar', price: 0, kind: 'note' },
@@ -64,23 +57,22 @@ export default function CashierRegister({ isAdmin = false }) {
   const [cartError, setCartError] = useState('');
   const [availability, setAvailability] = useState(null);
   const staffName = isAdmin ? 'Owner' : (sessionStorage.getItem('wadah.staffName') || 'Rani');
-  const modifiers = isAdmin
-    ? adminModifiers
-    : [
-      ...addons.map((addon) => ({
-        id: `addon-${addon.id}`,
-        addonId: addon.id,
-        label: addon.name,
-        price: Number(addon.price),
-        repeatable: true,
-        kind: 'addon',
-      })),
-      ...noteModifiers,
-    ];
 
   useEffect(() => {
-    if (isAdmin) return undefined;
     let active = true;
+
+    if (isAdmin) {
+      api('/addons')
+        .then((menuAddons) => {
+          if (active) setAddons(menuAddons);
+        })
+        .catch((err) => {
+          if (active) setMenuError(err.message);
+        });
+      return () => {
+        active = false;
+      };
+    }
 
     Promise.all([api('/menus'), api('/addons')])
       .then(([menus, menuAddons]) => {
@@ -181,6 +173,23 @@ export default function CashierRegister({ isAdmin = false }) {
       && item.name.toLowerCase().includes(search.toLowerCase())
   ), [category, menuItems, search]);
   const selectedLine = cart.find((line) => line.lineId === selectedLineId);
+  const categories = useMemo(() => [
+    'Semua',
+    ...new Set(menuItems.map((item) => item.category).filter(Boolean)),
+  ], [menuItems]);
+  const modifiers = [
+    ...addons
+      .filter((addon) => selectedLine && addon.menu_category === selectedLine.category)
+      .map((addon) => ({
+        id: `addon-${addon.id}`,
+        addonId: addon.id,
+        label: addon.name,
+        price: Number(addon.price),
+        repeatable: true,
+        kind: 'addon',
+      })),
+    ...noteModifiers,
+  ];
   const itemCount = cart.reduce((sum, line) => sum + line.qty, 0);
   const total = cart.reduce((sum, line) => sum + getLineUnitPrice(line) * line.qty, 0);
 
@@ -219,6 +228,7 @@ export default function CashierRegister({ isAdmin = false }) {
       menuId: menu.id,
       name: menu.name,
       price: menu.price,
+      category: menu.category,
       qty: 1,
       modifiers: [],
     };

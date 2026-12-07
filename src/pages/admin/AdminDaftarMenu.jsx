@@ -6,11 +6,11 @@ import { api } from '../../utils/api';
 import { formatDate, getTodayDate } from '../../utils/dates';
 
 const money = (value) => `Rp${Number(value).toLocaleString('id-ID')}`;
-const filters = ['Semua menu', 'Kopi', 'Non-kopi', 'Makanan', 'Belum lengkap'];
 
 export default function AdminDaftarMenu() {
   const [activeFilter, setActiveFilter] = useState('Semua menu');
   const [menuData, setMenuData] = useState([]);
+  const [addonData, setAddonData] = useState([]);
   const [editingMenu, setEditingMenu] = useState(null);
   const [deletingMenu, setDeletingMenu] = useState(null);
   const [form, setForm] = useState({ name: '', price: '', hpp: '', category: 'Kopi' });
@@ -19,17 +19,31 @@ export default function AdminDaftarMenu() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-    api('/menus')
-      .then(setMenuData)
+    Promise.all([api('/menus'), api('/addons')])
+      .then(([menus, addons]) => {
+        setMenuData(menus);
+        setAddonData(addons);
+      })
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, []);
 
-  const filteredMenu = useMemo(() => menuData.filter((menu) => {
+  const items = useMemo(() => [
+    ...menuData.map((item) => ({ ...item, itemType: 'menu' })),
+    ...addonData.map((item) => ({ ...item, itemType: 'addon' })),
+  ], [addonData, menuData]);
+  const filters = useMemo(() => [
+    'Semua menu',
+    ...new Set(menuData.map((menu) => menu.category).filter(Boolean)),
+    'Add-on',
+    'Belum lengkap',
+  ], [menuData]);
+  const filteredMenu = useMemo(() => items.filter((item) => {
     if (activeFilter === 'Semua menu') return true;
-    if (activeFilter === 'Belum lengkap') return menu.hpp === null;
-    return menu.category === activeFilter;
-  }), [activeFilter, menuData]);
+    if (activeFilter === 'Belum lengkap') return item.hpp === null;
+    if (activeFilter === 'Add-on') return item.itemType === 'addon';
+    return item.itemType === 'menu' && item.category === activeFilter;
+  }), [activeFilter, items]);
 
   const editMenu = (menu) => {
     setEditingMenu(menu);
@@ -85,6 +99,9 @@ export default function AdminDaftarMenu() {
           <Link to="/admin/tambah-menu" className="flex items-center gap-2 rounded-xl border-2 border-brand-maroon bg-brand-orange px-5 py-2.5 font-bold text-white shadow-[2px_2px_0px_#3E1A2B]">
             <Plus size={18} /> Tambah menu
           </Link>
+          <Link to="/admin/tambah-menu?type=addon" className="flex items-center gap-2 rounded-xl border-2 border-brand-maroon bg-white px-5 py-2.5 font-bold text-brand-maroon shadow-[2px_2px_0px_#3E1A2B]">
+            <Plus size={18} /> Tambah Add-on
+          </Link>
           <div className="hidden items-center gap-2 rounded-xl border-2 border-brand-maroon bg-white px-4 py-2.5 md:flex">
             <Calendar size={16} className="text-brand-maroon" /><span className="text-sm font-bold text-brand-maroon">{formatDate(getTodayDate())}</span>
           </div>
@@ -112,12 +129,20 @@ export default function AdminDaftarMenu() {
             <tbody>
               {filteredMenu.map((menu) => {
                 const margin = menu.hpp === null || !menu.price ? null : ((menu.price - menu.hpp) / menu.price) * 100;
+                const recipeUrl = menu.itemType === 'addon'
+                  ? `/admin/tambah-menu?addonId=${menu.id}`
+                  : `/admin/tambah-menu?menuId=${menu.id}`;
                 return (
-                  <tr key={menu.id} className={`border-b border-gray-100 last:border-0 ${margin === null ? 'bg-[#FDF8E8]' : 'hover:bg-gray-50'}`}>
+                  <tr key={`${menu.itemType}-${menu.id}`} className={`border-b border-gray-100 last:border-0 ${margin === null ? 'bg-[#FDF8E8]' : 'hover:bg-gray-50'}`}>
                     <td className="p-4 pl-6">
                       <div className="flex items-center gap-4">
                         <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-brand-maroon bg-[#EBDCA4]"><Coffee size={18} className="text-brand-maroon opacity-70" /></div>
-                        <div><p className="text-sm font-bold text-brand-maroon">{menu.name}</p><p className="text-[10px] font-medium text-gray-500">{menu.category}</p></div>
+                        <div>
+                          <p className="text-sm font-bold text-brand-maroon">{menu.name}</p>
+                          <p className="text-[10px] font-medium text-gray-500">
+                            {menu.itemType === 'addon' ? `Add-on · ${menu.menu_category || 'Kategori belum dipilih'}` : menu.category}
+                          </p>
+                        </div>
                       </div>
                     </td>
                     <td className="p-4 font-mono text-sm text-brand-maroon">{money(menu.price)}</td>
@@ -133,14 +158,25 @@ export default function AdminDaftarMenu() {
                       )}
                     </td>
                     <td className="p-4 text-center">
-                      <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border-2 px-3 py-1.5 text-[9px] font-bold ${menu.hpp !== null ? 'border-brand-maroon bg-white text-brand-maroon' : 'border-brand-orange bg-white text-brand-orange'}`}>
+                      <Link
+                        to={recipeUrl}
+                        aria-label={`Lengkapi resep ${menu.name}`}
+                        title="Buka resep dan HPP"
+                        className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border-2 px-3 py-1.5 text-[9px] font-bold hover:shadow-[2px_2px_0px_#3E1A2B] ${menu.hpp !== null ? 'border-brand-maroon bg-white text-brand-maroon' : 'border-brand-orange bg-white text-brand-orange'}`}
+                      >
                         <span className={`h-1.5 w-1.5 rounded-full ${menu.hpp !== null ? 'bg-brand-maroon' : 'bg-brand-orange'}`} />{menu.hpp !== null ? 'LENGKAP' : 'BELUM LENGKAP'}
-                      </span>
+                      </Link>
                     </td>
                     <td className="p-4 pr-6">
                       <div className="flex justify-end gap-2">
-                        <button type="button" onClick={() => editMenu(menu)} aria-label={`Edit ${menu.name}`} title="Edit menu" className="rounded-lg p-2 text-gray-500 hover:bg-[#FCEAE8] hover:text-brand-orange"><Pencil size={16} /></button>
-                        <button type="button" onClick={() => setDeletingMenu(menu)} aria-label={`Hapus ${menu.name}`} title="Hapus menu" className="rounded-lg p-2 text-gray-500 hover:bg-red-50 hover:text-red-600"><Trash2 size={16} /></button>
+                        {menu.itemType === 'addon' ? (
+                          <Link to={recipeUrl} aria-label={`Edit ${menu.name}`} title="Edit Add-on" className="rounded-lg p-2 text-gray-500 hover:bg-[#FCEAE8] hover:text-brand-orange"><Pencil size={16} /></Link>
+                        ) : (
+                          <>
+                            <button type="button" onClick={() => editMenu(menu)} aria-label={`Edit ${menu.name}`} title="Edit menu" className="rounded-lg p-2 text-gray-500 hover:bg-[#FCEAE8] hover:text-brand-orange"><Pencil size={16} /></button>
+                            <button type="button" onClick={() => setDeletingMenu(menu)} aria-label={`Hapus ${menu.name}`} title="Hapus menu" className="rounded-lg p-2 text-gray-500 hover:bg-red-50 hover:text-red-600"><Trash2 size={16} /></button>
+                          </>
+                        )}
                       </div>
                     </td>
                   </tr>
@@ -168,9 +204,7 @@ export default function AdminDaftarMenu() {
               </label>
             </div>
             <label className="block text-xs font-bold uppercase tracking-wide text-gray-500">Kategori
-              <select value={form.category} onChange={(event) => setForm({ ...form, category: event.target.value })} className="mt-2 w-full rounded-xl border-2 border-brand-maroon bg-white px-3 py-2.5 text-sm text-brand-maroon outline-none focus:ring-2 focus:ring-brand-orange">
-                {['Kopi', 'Non-kopi', 'Makanan', 'Camilan'].map((category) => <option key={category}>{category}</option>)}
-              </select>
+              <input required maxLength={50} value={form.category} onChange={(event) => setForm({ ...form, category: event.target.value })} className="mt-2 w-full rounded-xl border-2 border-brand-maroon bg-white px-3 py-2.5 text-sm text-brand-maroon outline-none focus:ring-2 focus:ring-brand-orange" />
             </label>
             <div className="flex justify-end gap-3 pt-2">
               <button type="button" onClick={() => setEditingMenu(null)} className="rounded-xl border-2 border-brand-maroon bg-white px-4 py-2.5 text-sm font-bold text-brand-maroon">Batal</button>
