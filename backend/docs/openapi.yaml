@@ -843,7 +843,7 @@ paths:
       tags:
       - Transaksi
       summary: Catat transaksi penjualan
-      description: '**Akses:** Perlu login (staff atau admin). Wajib punya shift berjalan (409 bila belum). `staff_id` dan `shift_id` diambil server dari token. Harga menu, harga tambahan, dan harga bahan di-snapshot saat dicatat, jadi riwayat tidak berubah bila harga diubah. Semua langkah dalam satu transaksi database.
+      description: '**Akses:** Perlu login (staff atau admin). Wajib punya shift berjalan, dan stok bahan yang sudah dilacak harus cukup untuk seluruh pesanan (409 bila belum mulai shift atau stok tidak cukup). `staff_id` dan `shift_id` diambil server dari token. Harga menu, harga tambahan, dan harga bahan di-snapshot saat dicatat, jadi riwayat tidak berubah bila harga diubah. Semua langkah dalam satu transaksi database.
 
 
         Respons untuk staff TIDAK memuat `hpp`, `gross_profit`, dan `hpp_incomplete`.
@@ -1456,7 +1456,7 @@ paths:
       tags:
       - Stok
       summary: Daftar stok bahan aktif
-      description: '**Akses:** Perlu login (staff atau admin). Perhitungan dimulai dari saldo awal fisik jika ditetapkan admin. Jika belum ada, pembelian aktif pertama otomatis memulai tracking dari nol. Pembelian aktif ditambahkan dan pemakaian transaksi berstatus SELESAI dikurangi sejak tracking dimulai. Bahan yang belum punya saldo awal atau pembelian aktif ditandai SALDO_AWAL_DIBUTUHKAN.'
+      description: '**Akses:** Perlu login (staff atau admin). Perhitungan dimulai dari saldo awal admin, lalu menambahkan pembelian aktif dan mengurangi pemakaian dari transaksi berstatus SELESAI sejak saldo awal ditetapkan. Bahan yang belum punya saldo awal ditandai SALDO_AWAL_DIBUTUHKAN.'
       security:
       - bearerAuth: []
       responses:
@@ -1509,6 +1509,75 @@ paths:
                           type: string
                           format: date-time
                           nullable: true
+  /inventory/availability:
+    get:
+      tags:
+      - Stok
+      summary: Ketersediaan stok untuk kasir
+      description: '**Akses:** Perlu login (staff atau admin). Dipakai kasir untuk menonaktifkan menu dan tambahan yang stoknya tidak cukup. Hanya memuat bahan yang sudah dilacak (TERCATAT); menu atau tambahan tanpa bahan terlacak tidak muncul dan dianggap tanpa batas stok. Server tetap memeriksa ulang saat POST /transactions.'
+      security:
+      - bearerAuth: []
+      responses:
+        '200':
+          description: Stok terlacak beserta kebutuhan bahan per menu dan tambahan
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: object
+                    properties:
+                      stock:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            ingredient_id:
+                              type: integer
+                            name:
+                              type: string
+                            unit:
+                              type: string
+                            quantity:
+                              type: number
+                      menus:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            menu_id:
+                              type: integer
+                            requires:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  ingredient_id:
+                                    type: integer
+                                  qty:
+                                    type: number
+                      addons:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            addon_id:
+                              type: integer
+                            requires:
+                              type: array
+                              items:
+                                type: object
+                                properties:
+                                  ingredient_id:
+                                    type: integer
+                                  qty:
+                                    type: number
+        '401':
+          $ref: '#/components/responses/Unauthorized'
   /inventory/{ingredientId}/opening:
     put:
       tags:

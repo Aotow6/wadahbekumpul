@@ -1,9 +1,20 @@
 const pool = require('../db/pool');
+const inventoryService = require('./inventory.service');
 
 function fail(status, message) {
   const err = new Error(message);
   err.status = status;
   return err;
+}
+
+function stockMessage(shortages) {
+  const fmt = (n) => Number(n.toFixed(2)).toLocaleString('id-ID');
+  const detail = shortages
+    .slice(0, 3)
+    .map((s) => `${s.name} (butuh ${fmt(s.needed)} ${s.unit}, tersedia ${fmt(s.available)} ${s.unit})`)
+    .join('; ');
+  const more = shortages.length > 3 ? `; dan ${shortages.length - 3} bahan lain` : '';
+  return `Stok tidak cukup: ${detail}${more}`;
 }
 
 function hideCosts(user, data) {
@@ -59,27 +70,8 @@ async function create(user, input) {
       map.get(key).push(r);
     }
 
-    await client.query("SELECT pg_advisory_xact_lock(hashtext('transaction_code'))");
-    const dayRes = await client.query(
-      "SELECT to_char(now() AT TIME ZONE 'Asia/Makassar', 'YYYYMMDD') AS d"
-    );
-    const day = dayRes.rows[0].d;
-    const cntRes = await client.query(
-      'SELECT COUNT(*)::int AS n FROM transactions WHERE code LIKE $1',
-      [`WB-${day}-%`]
-    );
-    const code = `WB-${day}-${String(cntRes.rows[0].n + 1).padStart(3, '0')}`;
-
-    const trxRes = await client.query(
-      `INSERT INTO transactions (code, staff_id, shift_id, payment_method, occurred_at, note)
-       VALUES ($1, $2, $3, $4, COALESCE($5, now()), $6)
-       RETURNING id`,
-      [code, user.id, shiftId, payment_method, occurred_at, note || null]
-    );
-    const trxId = trxRes.rows[0].id;
-
-    for (let idx = 0; idx < items.length; idx++) {
-      const item = items[idx];
+    // Hitung kebutuhan bahan tiap baris (dipakai untuk cek stok dan pencatatan pemakaian)
+    const plans = items.map((item) => {
       const usages = [];
       let incomplete = false;
 
@@ -108,7 +100,41 @@ async function create(user, input) {
           });
         }
       }
+      return { item, usages, incomplete };
+    });
 
+    await client.query("SELECT pg_advisory_xact_lock(hashtext('transaction_code'))");
+
+    // Cek stok setelah lock, supaya dua transaksi bersamaan tidak sama-sama lolos.
+    // Bahan yang belum dilacak stoknya tidak dibatasi.
+    const required = new Map();
+    for (const plan of plans) {
+      for (const u of plan.usages) {
+        required.set(u.ingredient_id, (required.get(u.ingredient_id) || 0) + u.qty_used);
+      }
+    }
+    const shortages = await inventoryService.findShortages(client, required);
+    if (shortages.length) throw fail(409, stockMessage(shortages));
+    const dayRes = await client.query(
+      "SELECT to_char(now() AT TIME ZONE 'Asia/Makassar', 'YYYYMMDD') AS d"
+    );
+    const day = dayRes.rows[0].d;
+    const cntRes = await client.query(
+      'SELECT COUNT(*)::int AS n FROM transactions WHERE code LIKE $1',
+      [`WB-${day}-%`]
+    );
+    const code = `WB-${day}-${String(cntRes.rows[0].n + 1).padStart(3, '0')}`;
+
+    const trxRes = await client.query(
+      `INSERT INTO transactions (code, staff_id, shift_id, payment_method, occurred_at, note)
+       VALUES ($1, $2, $3, $4, COALESCE($5, now()), $6)
+       RETURNING id`,
+      [code, user.id, shiftId, payment_method, occurred_at, note || null]
+    );
+    const trxId = trxRes.rows[0].id;
+
+    for (let idx = 0; idx < plans.length; idx++) {
+      const { item, usages, incomplete } = plans[idx];
       const itemRes = await client.query(
         `INSERT INTO transaction_items
            (transaction_id, line_no, menu_id, qty, unit_price, note, hpp_status)

@@ -10,6 +10,14 @@ async function list(req, res, next) {
   }
 }
 
+async function availability(req, res, next) {
+  try {
+    res.json({ status: 'success', data: await service.availability() });
+  } catch (err) {
+    next(err);
+  }
+}
+
 async function setOpeningStock(req, res, next) {
   try {
     if (!isId(req.params.ingredientId)) {
@@ -26,4 +34,4 @@ async function setOpeningStock(req, res, next) {
   }
 }
 
-module.exports = { list, setOpeningStock };
+module.exports = { list, availability, setOpeningStock };

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import PageHeader from './PageHeader';
 import { Banknote, CheckCircle2, Coffee, Minus, Plus, QrCode, Search, ShoppingCart, Split, X } from 'lucide-react';
 import { createTransaction } from '../utils/transactions';
@@ -62,6 +62,7 @@ export default function CashierRegister({ isAdmin = false }) {
   const [saving, setSaving] = useState(false);
   const [transactionError, setTransactionError] = useState('');
   const [cartError, setCartError] = useState('');
+  const [availability, setAvailability] = useState(null);
   const staffName = isAdmin ? 'Owner' : (sessionStorage.getItem('wadah.staffName') || 'Rani');
   const modifiers = isAdmin
     ? adminModifiers
@@ -99,6 +100,82 @@ export default function CashierRegister({ isAdmin = false }) {
     };
   }, [isAdmin, menuRefreshKey]);
 
+  // Ketersediaan stok (hanya mode staff). Kalau gagal dimuat, pembatasan di layar tidak aktif,
+  // tetapi server tetap menolak pesanan yang melebihi stok.
+  const refreshAvailability = useCallback(async () => {
+    if (isAdmin) return;
+    try {
+      setAvailability(await api('/inventory/availability'));
+    } catch {
+      /* diabaikan */
+    }
+  }, [isAdmin]);
+
+  useEffect(() => {
+    refreshAvailability();
+  }, [refreshAvailability, menuRefreshKey]);
+
+  const stockById = useMemo(
+    () => new Map((availability?.stock || []).map((row) => [row.ingredient_id, row])),
+    [availability]
+  );
+  const menuNeeds = useMemo(
+    () => new Map((availability?.menus || []).map((row) => [row.menu_id, row.requires])),
+    [availability]
+  );
+  const addonNeeds = useMemo(
+    () => new Map((availability?.addons || []).map((row) => [row.addon_id, row.requires])),
+    [availability]
+  );
+
+  // Total bahan yang dipakai isi keranjang saat ini
+  const cartUsage = useMemo(() => {
+    const usage = new Map();
+    const add = (requires, times) => {
+      (requires || []).forEach((need) => {
+        usage.set(need.ingredient_id, (usage.get(need.ingredient_id) || 0) + need.qty * times);
+      });
+    };
+    cart.forEach((line) => {
+      add(menuNeeds.get(line.menuId), line.qty);
+      line.modifiers
+        .filter((modifier) => modifier.kind === 'addon')
+        .forEach((modifier) => add(addonNeeds.get(modifier.addonId), modifier.quantity * line.qty));
+    });
+    return usage;
+  }, [cart, menuNeeds, addonNeeds]);
+
+  // Berapa kali lagi kebutuhan ini bisa dipenuhi (stok dikurangi isi keranjang). Infinity = tanpa batas.
+  const timesAvailable = (requires, usage = cartUsage) => {
+    let max = Infinity;
+    (requires || []).forEach((need) => {
+      const stock = stockById.get(need.ingredient_id);
+      if (!stock || need.qty <= 0) return;
+      const left = stock.quantity - (usage.get(need.ingredient_id) || 0);
+      max = Math.min(max, Math.max(0, Math.floor((left + 1e-6) / need.qty)));
+    });
+    return max;
+  };
+  const noUsage = new Map();
+  const menuStockTotal = (menuId) => (isAdmin ? Infinity : timesAvailable(menuNeeds.get(menuId), noUsage));
+  const menuStockLeft = (menuId) => (isAdmin ? Infinity : timesAvailable(menuNeeds.get(menuId)));
+  const lineNeeds = (line) => [
+    ...(menuNeeds.get(line.menuId) || []),
+    ...line.modifiers
+      .filter((modifier) => modifier.kind === 'addon')
+      .flatMap((modifier) => (addonNeeds.get(modifier.addonId) || [])
+        .map((need) => ({ ...need, qty: need.qty * modifier.quantity }))),
+  ];
+  const canAddToLine = (line) => isAdmin || timesAvailable(lineNeeds(line)) >= 1;
+  const canAddModifier = (modifier, line) => isAdmin || modifier.kind !== 'addon'
+    || timesAvailable((addonNeeds.get(modifier.addonId) || [])
+      .map((need) => ({ ...need, qty: need.qty * line.qty }))) >= 1;
+
+  // Bahan yang kebutuhan keranjangnya melebihi stok (mis. stok berkurang karena transaksi lain)
+  const overStock = [...cartUsage]
+    .filter(([id, used]) => stockById.get(id) && used > stockById.get(id).quantity + 1e-6)
+    .map(([id]) => stockById.get(id).name);
+
   const visibleItems = useMemo(() => menuItems.filter((item) =>
     (category === 'Semua' || item.category === category)
       && item.name.toLowerCase().includes(search.toLowerCase())
@@ -115,6 +192,10 @@ export default function CashierRegister({ isAdmin = false }) {
 
   const addMenuItem = (menu) => {
     if (saving) return;
+    if (menuStockLeft(menu.id) < 1) {
+      setCartError(`Stok ${menu.name} tidak cukup untuk ditambah lagi.`);
+      return;
+    }
     setSavedId('');
     setTransactionError('');
     setCartError('');
@@ -163,6 +244,10 @@ export default function CashierRegister({ isAdmin = false }) {
     setCartError('');
     const currentLine = cart.find((line) => line.lineId === lineId);
     if (!currentLine) return;
+    if (amount > 0 && !canAddToLine(currentLine)) {
+      setCartError(`Stok tidak cukup untuk menambah ${currentLine.name}.`);
+      return;
+    }
     if (!isAdmin && amount > 0) {
       const addonLimits = currentLine.modifiers
         .filter((modifier) => modifier.kind === 'addon')
@@ -197,6 +282,10 @@ export default function CashierRegister({ isAdmin = false }) {
     setTransactionError('');
     setCartError('');
     const currentModifier = selectedLine.modifiers.find((item) => item.id === modifier.id);
+    if (!canAddModifier(modifier, selectedLine)) {
+      setCartError(`Stok ${modifier.label} tidak cukup untuk ${selectedLine.qty} item di baris ini.`);
+      return;
+    }
     if (!isAdmin && modifier.kind === 'addon'
       && ((currentModifier?.quantity || 0) + 1) * selectedLine.qty > 99) {
       setCartError('Jumlah tambahan maksimal 99 per baris.');
@@ -294,12 +383,14 @@ export default function CashierRegister({ isAdmin = false }) {
         });
       }
       setSavedId(transaction.code || transaction.id);
+      refreshAvailability();
       setCart([]);
       setSelectedLineId(null);
       setSplittingLineId(null);
       setSplitQuantity(1);
     } catch (err) {
       setTransactionError(err.message);
+      refreshAvailability();
     } finally {
       setSaving(false);
     }
@@ -340,22 +431,32 @@ export default function CashierRegister({ isAdmin = false }) {
             {visibleItems.map((item) => {
               const quantity = cart.filter((line) => line.menuId === item.id).reduce((sum, line) => sum + line.qty, 0);
               const isSelected = selectedLine?.menuId === item.id;
+              const stockTotal = menuStockTotal(item.id);
+              const stockLeft = menuStockLeft(item.id);
+              const noMore = stockLeft < 1;
               return (
                 <article key={item.id} className={`relative flex flex-col rounded-2xl border-2 p-3 transition-all md:p-4 ${isSelected ? 'border-brand-orange bg-[#FFF6F4] shadow-[3px_3px_0px_#EE5836]' : 'border-brand-maroon bg-white shadow-[2px_2px_0px_#3E1A2B]'}`}>
                   {quantity > 0 && <span className="absolute -left-2 -top-2 z-10 flex h-6 min-w-6 items-center justify-center rounded-full border-2 border-brand-maroon bg-brand-orange px-1 text-xs font-bold text-white">{quantity}</span>}
-                  <button type="button" disabled={saving} onClick={() => addMenuItem(item)} className="flex w-full flex-1 flex-col text-left disabled:opacity-60">
+                  <button type="button" disabled={saving || noMore} onClick={() => addMenuItem(item)} className="flex w-full flex-1 flex-col text-left disabled:opacity-60">
                     <span className="mb-3 flex h-20 w-full items-center justify-center rounded-xl border-2 border-brand-maroon bg-[#EBDCA4] md:h-24"><Coffee size={28} className="text-brand-maroon opacity-60" /></span>
                     <span className="flex-1 text-sm font-bold leading-tight text-brand-maroon">{item.name}</span>
                     <span className="my-2 font-mono text-xs text-gray-600">{money(item.price)}</span>
+                    {stockTotal < 1 ? (
+                      <span className="mb-2 w-fit rounded-full border border-red-300 bg-red-50 px-2 py-0.5 text-[10px] font-bold text-red-700">Stok habis</span>
+                    ) : noMore ? (
+                      <span className="mb-2 w-fit rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700">Sesuai batas stok</span>
+                    ) : stockLeft <= 5 ? (
+                      <span className="mb-2 w-fit rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 text-[10px] font-bold text-amber-700">Sisa {stockLeft}</span>
+                    ) : null}
                   </button>
                   {quantity > 0 ? (
                     <div className="flex items-center justify-between overflow-hidden rounded-lg border-2 border-brand-maroon bg-white">
                       <button type="button" disabled={saving} aria-label={`Kurangi ${item.name}`} onClick={() => adjustProductQuantity(item, -1)} className="px-3 py-1.5 text-brand-maroon hover:bg-[#FCEAE8] disabled:opacity-50"><Minus size={16} /></button>
                       <span className="flex-1 border-x-2 border-brand-maroon py-1.5 text-center text-sm font-bold text-brand-maroon">{quantity}</span>
-                      <button type="button" disabled={saving} aria-label={`Tambah ${item.name}`} onClick={() => adjustProductQuantity(item, 1)} className="px-3 py-1.5 text-brand-maroon hover:bg-[#FCEAE8] disabled:opacity-50"><Plus size={16} /></button>
+                      <button type="button" disabled={saving || noMore} aria-label={`Tambah ${item.name}`} onClick={() => adjustProductQuantity(item, 1)} className="px-3 py-1.5 text-brand-maroon hover:bg-[#FCEAE8] disabled:opacity-50"><Plus size={16} /></button>
                     </div>
                   ) : (
-                    <button type="button" disabled={saving} onClick={() => addMenuItem(item)} className="flex w-full items-center justify-center gap-1 rounded-lg border-2 border-brand-maroon bg-brand-orange py-1.5 text-sm font-bold text-white disabled:opacity-50"><Plus size={16} /> Tambah</button>
+                    <button type="button" disabled={saving || noMore} onClick={() => addMenuItem(item)} className="flex w-full items-center justify-center gap-1 rounded-lg border-2 border-brand-maroon bg-brand-orange py-1.5 text-sm font-bold text-white disabled:opacity-50"><Plus size={16} /> Tambah</button>
                   )}
                 </article>
               );
@@ -391,7 +492,7 @@ export default function CashierRegister({ isAdmin = false }) {
                     <div className="flex items-center rounded-lg border border-brand-maroon">
                       <button type="button" disabled={saving} aria-label={`Kurangi ${line.name}`} onClick={() => updateQuantity(line.lineId, -1)} className="p-1.5 text-brand-maroon disabled:opacity-50"><Minus size={13} /></button>
                       <span className="border-x border-brand-maroon px-2 text-xs font-bold">{line.qty}</span>
-                      <button type="button" disabled={saving} aria-label={`Tambah ${line.name}`} onClick={() => updateQuantity(line.lineId, 1)} className="p-1.5 text-brand-maroon disabled:opacity-50"><Plus size={13} /></button>
+                      <button type="button" disabled={saving || !canAddToLine(line)} title={canAddToLine(line) ? undefined : 'Stok tidak cukup'} aria-label={`Tambah ${line.name}`} onClick={() => updateQuantity(line.lineId, 1)} className="p-1.5 text-brand-maroon disabled:opacity-50"><Plus size={13} /></button>
                     </div>
                   </div>
                   {line.modifiers.length > 0 && (
@@ -467,6 +568,11 @@ export default function CashierRegister({ isAdmin = false }) {
           </div>
 
           {cartError && <p role="alert" className="mb-4 text-sm font-bold text-red-700">{cartError}</p>}
+          {overStock.length > 0 && (
+            <p role="alert" className="mb-4 text-sm font-bold text-red-700">
+              Stok tidak cukup untuk: {overStock.join(', ')}. Kurangi pesanan sebelum menyimpan.
+            </p>
+          )}
 
           <div className="mb-5 rounded-xl bg-[#FDF8E8] p-3">
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
@@ -483,7 +589,7 @@ export default function CashierRegister({ isAdmin = false }) {
                   <button
                     key={modifier.id}
                     type="button"
-                    disabled={!selectedLine || saving}
+                    disabled={!selectedLine || saving || !canAddModifier(modifier, selectedLine)}
                     onClick={() => updateModifier(modifier)}
                     className={`rounded-full border px-3 py-1.5 text-xs font-bold disabled:cursor-not-allowed disabled:opacity-40 ${count ? 'border-brand-orange bg-brand-maroon text-white' : 'border-brand-maroon bg-white text-brand-maroon'}`}
                   >
@@ -507,7 +613,7 @@ export default function CashierRegister({ isAdmin = false }) {
             <span className="font-bold text-brand-maroon">Total</span>
             <span className="font-mono text-2xl font-extrabold text-brand-maroon">{money(total)}</span>
           </div>
-          <button type="button" disabled={!cart.length || saving} onClick={saveTransaction} className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-brand-maroon bg-brand-orange py-3 font-bold text-white shadow-[2px_2px_0px_#3E1A2B] disabled:opacity-50">
+          <button type="button" disabled={!cart.length || saving || overStock.length > 0} onClick={saveTransaction} className="flex w-full items-center justify-center gap-2 rounded-xl border-2 border-brand-maroon bg-brand-orange py-3 font-bold text-white shadow-[2px_2px_0px_#3E1A2B] disabled:opacity-50">
             <CheckCircle2 size={18} /> {saving ? 'Menyimpan...' : 'Simpan transaksi'}
           </button>
           {transactionError && <p role="alert" className="mt-3 text-center text-sm font-bold text-red-700">{transactionError}</p>}

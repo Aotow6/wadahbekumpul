@@ -90,8 +90,8 @@ function calculateStock(opening, purchases, usedQuantity) {
   };
 }
 
-async function list() {
-  const { rows: ingredients } = await pool.query(
+async function list(db = pool) {
+  const { rows: ingredients } = await db.query(
     `WITH first_purchases AS (
        SELECT DISTINCT ON (p.ingredient_id)
               p.ingredient_id, p.recorded_at, p.pack_size, p.unit
@@ -110,13 +110,13 @@ async function list() {
      WHERE i.is_active = TRUE
      ORDER BY i.name`
   );
-  const { rows: purchases } = await pool.query(
+  const { rows: purchases } = await db.query(
     `SELECT p.ingredient_id, p.package_count, p.pack_size, p.recorded_at
      FROM ingredient_purchase_records p
      JOIN expenses e ON e.id = p.expense_id AND e.status = 'AKTIF'
      ORDER BY p.recorded_at, p.expense_id`
   );
-  const { rows: usageRows } = await pool.query(
+  const { rows: usageRows } = await db.query(
     `WITH first_purchases AS (
        SELECT DISTINCT ON (p.ingredient_id) p.ingredient_id, p.recorded_at
        FROM ingredient_purchase_records p
@@ -242,4 +242,58 @@ async function setOpeningStock(user, ingredientId, data) {
   }
 }
 
-module.exports = { list, setOpeningStock };
+// Ketersediaan untuk kasir: stok terlacak + kebutuhan bahan per menu/tambahan.
+// Menu atau tambahan tanpa bahan terlacak tidak dimuat (dianggap tanpa batas stok).
+async function availability() {
+  const stockRows = await list();
+  const tracked = stockRows.filter((row) => row.tracking_status === 'TERCATAT');
+  const trackedIds = new Set(tracked.map((row) => row.ingredient_id));
+
+  const { rows: recipes } = await pool.query(
+    `SELECT r.menu_id, r.addon_id, r.ingredient_id, r.qty
+     FROM recipe_items r
+     LEFT JOIN menus m ON m.id = r.menu_id
+     LEFT JOIN addons a ON a.id = r.addon_id
+     WHERE (m.id IS NOT NULL AND m.is_active = TRUE)
+        OR (a.id IS NOT NULL AND a.is_active = TRUE)`
+  );
+  const menus = new Map();
+  const addons = new Map();
+  for (const r of recipes) {
+    if (!trackedIds.has(r.ingredient_id)) continue;
+    const target = r.menu_id ? menus : addons;
+    const key = r.menu_id || r.addon_id;
+    if (!target.has(key)) target.set(key, []);
+    target.get(key).push({ ingredient_id: r.ingredient_id, qty: Number(r.qty) });
+  }
+
+  return {
+    stock: tracked.map((row) => ({
+      ingredient_id: row.ingredient_id,
+      name: row.name,
+      unit: row.unit,
+      quantity: Number(row.stock_quantity),
+    })),
+    menus: [...menus].map(([menu_id, requires]) => ({ menu_id, requires })),
+    addons: [...addons].map(([addon_id, requires]) => ({ addon_id, requires })),
+  };
+}
+
+// required: Map(ingredient_id -> jumlah dibutuhkan). Mengembalikan bahan terlacak yang stoknya kurang.
+async function findShortages(db, required) {
+  if (!required.size) return [];
+  const rows = await list(db);
+  const shortages = [];
+  for (const row of rows) {
+    if (row.tracking_status !== 'TERCATAT') continue;
+    const needed = required.get(row.ingredient_id);
+    if (!needed) continue;
+    const available = Number(row.stock_quantity);
+    if (needed > available + EPSILON) {
+      shortages.push({ name: row.name, unit: row.unit, needed, available: Math.max(0, available) });
+    }
+  }
+  return shortages;
+}
+
+module.exports = { list, setOpeningStock, availability, findShortages };
