@@ -1456,7 +1456,7 @@ paths:
       tags:
       - Stok
       summary: Daftar stok bahan aktif
-      description: '**Akses:** Perlu login (staff atau admin). Perhitungan dimulai dari saldo awal admin, lalu menambahkan pembelian aktif dan mengurangi pemakaian dari transaksi berstatus SELESAI sejak saldo awal ditetapkan. Bahan yang belum punya saldo awal ditandai SALDO_AWAL_DIBUTUHKAN.'
+      description: '**Akses:** Perlu login (staff atau admin). Perhitungan dimulai dari saldo awal fisik jika ditetapkan admin. Jika belum ada, pembelian aktif pertama otomatis memulai tracking dari nol. Pembelian aktif ditambahkan dan pemakaian transaksi berstatus SELESAI dikurangi sejak tracking dimulai. Bahan yang belum punya saldo awal atau pembelian aktif ditandai SALDO_AWAL_DIBUTUHKAN.'
       security:
       - bearerAuth: []
       responses:
