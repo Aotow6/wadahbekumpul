@@ -14,8 +14,14 @@ async function getActiveStaff() {
 }
 
 async function listAll() {
+  // tx_count = jumlah transaksi SELESAI atas nama staff (untuk kolom "Transaksi" di Kelola Staff)
   const { rows } = await pool.query(
-    `SELECT ${COLS} FROM staff ORDER BY is_active DESC, role ASC, name`
+    `SELECT s.id, s.name, s.role, s.shift_label, s.is_active,
+            COUNT(t.id) FILTER (WHERE t.status = 'SELESAI')::int AS tx_count
+     FROM staff s
+     LEFT JOIN transactions t ON t.staff_id = s.id
+     GROUP BY s.id
+     ORDER BY s.is_active DESC, s.role ASC, s.name`
   );
   return rows;
 }

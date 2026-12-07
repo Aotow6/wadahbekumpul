@@ -2124,6 +2124,9 @@ components:
           nullable: true
         is_active:
           type: boolean
+        tx_count:
+          type: integer
+          description: Jumlah transaksi SELESAI atas nama staff
     LoginRequest:
       type: object
       properties:
