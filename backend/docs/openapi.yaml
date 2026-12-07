@@ -43,7 +43,7 @@ tags:
 - name: Menu
   description: Menu dan resep
 - name: Tambahan
-  description: Shot dan Sirup
+  description: Add-on dengan HPP, resep bahan, dan kategori menu terkait
 - name: Shift
   description: Mulai dan akhiri shift
 - name: Transaksi
@@ -674,8 +674,8 @@ paths:
     get:
       tags:
       - Tambahan
-      summary: Daftar tambahan (Shot, Sirup)
-      description: '**Akses:** Perlu login (staff atau admin). Harga diambil dari sini, jangan di-hardcode di front end. Staff tidak menerima HPP.'
+      summary: Daftar Add-on aktif
+      description: '**Akses:** Perlu login (staff atau admin). Add-on hanya ditampilkan untuk menu dengan `menu_category` yang sama. Staff tidak menerima HPP.'
       security:
       - bearerAuth: []
       responses:
@@ -699,6 +699,116 @@ paths:
                         $ref: '#/components/schemas/AddonAdmin'
         '401':
           $ref: '#/components/responses/Unauthorized'
+    post:
+      tags:
+      - Tambahan
+      summary: Tambah Add-on beserta resep dan kategori menu
+      description: '**Akses:** Khusus admin. `menu_category` harus dipakai setidaknya satu menu aktif. Add-on dan komposisi resep disimpan dalam satu transaksi.'
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddonSaveRequest'
+            example:
+              name: Extra shot
+              price: 5000
+              menu_category: Kopi
+              recipe:
+              - ingredient_id: 1
+                qty: 18
+      responses:
+        '201':
+          description: Dibuat
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/AddonDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+  /addons/{id}:
+    get:
+      tags:
+      - Tambahan
+      summary: Detail Add-on beserta resep
+      description: '**Akses:** Khusus admin.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^\d+$
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/AddonDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    put:
+      tags:
+      - Tambahan
+      summary: Ubah Add-on, kategori menu, harga, dan resep
+      description: '**Akses:** Khusus admin. Resep lama diganti seluruhnya.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: ^\d+$
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AddonSaveRequest'
+      responses:
+        '200':
+          description: Diperbarui
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/AddonDetail'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
   /addons/{id}/recipe:
     put:
       tags:
@@ -2211,11 +2321,8 @@ components:
           type: string
         category:
           type: string
-          enum:
-          - Kopi
-          - Non-kopi
-          - Makanan
-          - Camilan
+          minLength: 2
+          maxLength: 50
         price:
           type: integer
         is_cup:
@@ -2229,11 +2336,8 @@ components:
           type: string
         category:
           type: string
-          enum:
-          - Kopi
-          - Non-kopi
-          - Makanan
-          - Camilan
+          minLength: 2
+          maxLength: 50
         price:
           type: integer
         is_cup:
@@ -2287,11 +2391,8 @@ components:
           maxLength: 100
         category:
           type: string
-          enum:
-          - Kopi
-          - Non-kopi
-          - Makanan
-          - Camilan
+          minLength: 2
+          maxLength: 50
         price:
           type: integer
           minimum: 1
@@ -2315,11 +2416,8 @@ components:
           maxLength: 100
         category:
           type: string
-          enum:
-          - Kopi
-          - Non-kopi
-          - Makanan
-          - Camilan
+          minLength: 2
+          maxLength: 50
         price:
           type: integer
           minimum: 1
@@ -2342,6 +2440,9 @@ components:
           type: string
         price:
           type: integer
+        menu_category:
+          type: string
+          nullable: true
     AddonAdmin:
       type: object
       properties:
@@ -2351,6 +2452,12 @@ components:
           type: string
         price:
           type: integer
+        category:
+          type: string
+          example: Add-on
+        menu_category:
+          type: string
+          nullable: true
         recipe_status:
           type: string
           enum:
@@ -2359,6 +2466,72 @@ components:
         hpp:
           type: number
           nullable: true
+    AddonDetail:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        price:
+          type: integer
+        category:
+          type: string
+          example: Add-on
+        menu_category:
+          type: string
+          nullable: true
+        recipe:
+          type: array
+          items:
+            type: object
+            properties:
+              ingredient_id:
+                type: integer
+              name:
+                type: string
+              unit:
+                type: string
+              qty:
+                type: number
+              unit_price:
+                type: number
+                nullable: true
+    AddonSaveRequest:
+      type: object
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 100
+        price:
+          type: integer
+          minimum: 0
+        menu_category:
+          type: string
+          minLength: 2
+          maxLength: 50
+          description: Kategori harus dipakai setidaknya satu menu aktif.
+        recipe:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            properties:
+              ingredient_id:
+                type: integer
+              qty:
+                type: number
+                exclusiveMinimum: true
+                minimum: 0
+            required:
+            - ingredient_id
+            - qty
+      required:
+      - name
+      - price
+      - menu_category
+      - recipe
     AddonRecipeRequest:
       type: object
       properties:
