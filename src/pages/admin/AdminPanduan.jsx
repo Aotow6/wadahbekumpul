@@ -5,7 +5,7 @@ import { Link } from 'react-router-dom';
 
 const guides = [
   { title: 'Mulai hari operasional', icon: CheckCircle2, content: ['Pastikan daftar menu dan resep sudah lengkap sebelum kasir dibuka.', 'Periksa staff aktif dan pembagian shift di halaman Kelola Staff.', 'Gunakan Beranda untuk melihat ringkasan penjualan dan peringatan data.'] },
-  { title: 'Catat transaksi kasir', icon: Coffee, content: ['Buka Kasir Admin, pilih menu sesuai pesanan, lalu cek jumlah dan total.', 'Pilih metode pembayaran yang diterima.', 'Simpan transaksi dan pastikan pesanan tercatat di Riwayat Transaksi.'] },
+  { title: 'Catat transaksi kasir', icon: Coffee, content: ['Di Kasir Admin, mulai shift admin terlebih dahulu. Setelah shift aktif, pilih menu sesuai pesanan lalu cek jumlah dan total.', 'Pilih metode pembayaran yang diterima.', 'Simpan transaksi dan pastikan pesanan tercatat di Riwayat Transaksi. Akhiri shift admin setelah selesai bertugas dan keranjang kosong.'] },
   { title: 'Catat sewa PlayBox', icon: Gamepad2, content: ['Pilih durasi sewa dan metode pembayaran.', 'Total dihitung otomatis berdasarkan tarif per jam.', 'Tandai sesi selesai saat masa sewa sudah berakhir.'] },
   { title: 'Pantau pengeluaran', icon: CircleDollarSign, content: ['Masukkan deskripsi, nominal, tanggal, dan kategori biaya.', 'Bahan baku dan kemasan sudah masuk perhitungan HPP, sehingga jangan dihitung dua kali.', 'Tinjau ringkasan kategori sebelum membaca laba rugi.'] },
   { title: 'Kelola data dan staff', icon: Users, content: ['Lengkapi harga bahan, isi kemasan, serta takaran resep di menu.', 'Cek margin menu dan tindak lanjuti menu yang belum mempunyai resep.', 'Nonaktifkan staff yang sudah tidak bertugas agar tidak muncul pada pilihan peran.'] },
