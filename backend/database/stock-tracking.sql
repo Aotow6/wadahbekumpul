@@ -1,5 +1,5 @@
 -- Run once in the Neon SQL editor before deploying the stock API.
--- Existing physical stock is entered by an admin through the inventory page.
+-- Existing physical stock can be entered by an admin; otherwise the first purchase starts tracking from zero.
 
 CREATE TABLE IF NOT EXISTS ingredient_purchase_records (
   expense_id BIGINT PRIMARY KEY REFERENCES expenses(id) ON DELETE CASCADE,

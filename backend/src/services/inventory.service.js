@@ -92,11 +92,21 @@ function calculateStock(opening, purchases, usedQuantity) {
 
 async function list() {
   const { rows: ingredients } = await pool.query(
-    `SELECT i.id, i.name, i.unit, i.pack_size AS current_pack_size,
+    `WITH first_purchases AS (
+       SELECT DISTINCT ON (p.ingredient_id)
+              p.ingredient_id, p.recorded_at, p.pack_size, p.unit
+       FROM ingredient_purchase_records p
+       JOIN expenses e ON e.id = p.expense_id AND e.status = 'AKTIF'
+       ORDER BY p.ingredient_id, p.recorded_at, p.expense_id
+     )
+     SELECT i.id, i.name, i.unit, i.pack_size AS current_pack_size,
             o.full_packages, o.open_pack_remaining, o.pack_size AS opening_pack_size,
-            o.unit AS opening_unit, o.tracked_from
+            o.unit AS opening_unit, o.tracked_from,
+            fp.recorded_at AS first_purchase_at, fp.pack_size AS first_purchase_pack_size,
+            fp.unit AS first_purchase_unit
      FROM ingredients i
      LEFT JOIN ingredient_opening_stocks o ON o.ingredient_id = i.id
+     LEFT JOIN first_purchases fp ON fp.ingredient_id = i.id
      WHERE i.is_active = TRUE
      ORDER BY i.name`
   );
@@ -104,17 +114,29 @@ async function list() {
     `SELECT p.ingredient_id, p.package_count, p.pack_size, p.recorded_at
      FROM ingredient_purchase_records p
      JOIN expenses e ON e.id = p.expense_id AND e.status = 'AKTIF'
-     JOIN ingredient_opening_stocks o ON o.ingredient_id = p.ingredient_id
-     WHERE p.recorded_at >= o.tracked_from
      ORDER BY p.recorded_at, p.expense_id`
   );
   const { rows: usageRows } = await pool.query(
-    `SELECT u.ingredient_id, SUM(u.qty_used)::numeric AS qty_used
+    `WITH first_purchases AS (
+       SELECT DISTINCT ON (p.ingredient_id) p.ingredient_id, p.recorded_at
+       FROM ingredient_purchase_records p
+       JOIN expenses e ON e.id = p.expense_id AND e.status = 'AKTIF'
+       ORDER BY p.ingredient_id, p.recorded_at, p.expense_id
+     ),
+     tracking_starts AS (
+       SELECT i.id AS ingredient_id, COALESCE(o.tracked_from, fp.recorded_at) AS tracked_from
+       FROM ingredients i
+       LEFT JOIN ingredient_opening_stocks o ON o.ingredient_id = i.id
+       LEFT JOIN first_purchases fp ON fp.ingredient_id = i.id
+     )
+     SELECT u.ingredient_id, SUM(u.qty_used)::numeric AS qty_used
      FROM transaction_usages u
      JOIN transaction_items ti ON ti.id = u.transaction_item_id
      JOIN transactions t ON t.id = ti.transaction_id
-     JOIN ingredient_opening_stocks o ON o.ingredient_id = u.ingredient_id
-     WHERE t.status = 'SELESAI' AND t.occurred_at >= o.tracked_from
+     JOIN tracking_starts ts ON ts.ingredient_id = u.ingredient_id
+     WHERE t.status = 'SELESAI'
+       AND ts.tracked_from IS NOT NULL
+       AND t.occurred_at >= ts.tracked_from
      GROUP BY u.ingredient_id`
   );
 
@@ -129,6 +151,8 @@ async function list() {
   );
 
   return ingredients.map((ingredient) => {
+    const ingredientPurchases = purchasesByIngredient.get(ingredient.id) || [];
+    const trackedFrom = ingredient.tracked_from || ingredient.first_purchase_at;
     const common = {
       ingredient_id: ingredient.id,
       name: ingredient.name,
@@ -136,9 +160,9 @@ async function list() {
       current_pack_size: ingredient.current_pack_size === null
         ? null
         : Number(ingredient.current_pack_size),
-      tracked_from: ingredient.tracked_from,
+      tracked_from: trackedFrom,
     };
-    if (!ingredient.tracked_from) {
+    if (!trackedFrom) {
       return {
         ...common,
         tracking_status: 'SALDO_AWAL_DIBUTUHKAN',
@@ -146,26 +170,31 @@ async function list() {
       };
     }
 
+    const packSize = ingredient.opening_pack_size ?? ingredient.first_purchase_pack_size;
+    const unit = ingredient.opening_unit || ingredient.first_purchase_unit;
+    const trackedFromTime = new Date(trackedFrom).getTime();
     const result = calculateStock(
       {
-        full_packages: ingredient.full_packages,
-        open_pack_remaining: ingredient.open_pack_remaining,
-        pack_size: ingredient.opening_pack_size,
+        full_packages: ingredient.full_packages ?? 0,
+        open_pack_remaining: ingredient.open_pack_remaining ?? 0,
+        pack_size: packSize,
       },
-      purchasesByIngredient.get(ingredient.id) || [],
+      ingredientPurchases.filter(
+        (purchase) => new Date(purchase.recorded_at).getTime() >= trackedFromTime
+      ),
       usageByIngredient.get(ingredient.id) || 0
     );
     return {
       ...common,
       ...result,
       tracking_status: 'TERCATAT',
-      pack_size: Number(ingredient.opening_pack_size),
-      unit: ingredient.opening_unit,
+      pack_size: Number(packSize),
+      unit,
       opening_stock: {
-        full_packages: Number(ingredient.full_packages),
-        open_pack_remaining: Number(ingredient.open_pack_remaining),
-        pack_size: Number(ingredient.opening_pack_size),
-        unit: ingredient.opening_unit,
+        full_packages: Number(ingredient.full_packages ?? 0),
+        open_pack_remaining: Number(ingredient.open_pack_remaining ?? 0),
+        pack_size: Number(packSize),
+        unit,
       },
     };
   });

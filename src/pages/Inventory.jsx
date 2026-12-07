@@ -137,7 +137,7 @@ export default function Inventory() {
     <div className="mx-auto w-full max-w-7xl p-4 md:p-8">
       <PageHeader
         title="Stok bahan"
-        subtitle="Pantau sisa isi, kemasan utuh, kemasan yang sudah habis, dan pemakaian bahan dari transaksi."
+        subtitle="Pembelian bahan mulai dilacak otomatis. Catat saldo awal fisik jika ingin memasukkan stok yang sudah tersedia."
       />
 
       {error && (
@@ -151,7 +151,7 @@ export default function Inventory() {
       {isAdmin && (
         <form onSubmit={saveOpeningStock} className="mb-6 rounded-3xl border-2 border-brand-maroon bg-white p-5 shadow-[4px_4px_0px_#3E1A2B] md:p-6">
           <h2 className="mb-1 font-display text-xl font-bold text-brand-maroon">Saldo awal fisik</h2>
-          <p className="mb-4 text-sm text-gray-600">Masukkan jumlah kemasan utuh dan sisa isi dari satu kemasan yang sedang terbuka.</p>
+          <p className="mb-4 text-sm text-gray-600">Masukkan jumlah kemasan utuh dan sisa isi dari satu kemasan yang sedang terbuka. Ini menjadi dasar tracking untuk stok yang sudah tersedia.</p>
           <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
             <label className="text-xs font-bold uppercase tracking-wide text-gray-500 md:col-span-1">
               Bahan
@@ -248,7 +248,7 @@ export default function Inventory() {
                     <p className="text-xs text-gray-500">
                       {item.tracking_status === 'TERCATAT'
                         ? `Tracking sejak ${trackedDate(item.tracked_from)}`
-                        : 'Saldo awal belum dicatat'}
+                        : 'Tracking belum dimulai'}
                     </p>
                   </div>
                   {item.stock_deficit > 0 && (
@@ -281,8 +281,8 @@ export default function Inventory() {
                 ) : (
                   <p className="mt-4 rounded-xl bg-[#FDF8E8] p-3 text-sm text-gray-700">
                     {isAdmin
-                      ? 'Tetapkan saldo awal di atas agar pembelian dan pemakaian berikutnya mulai dilacak.'
-                      : 'Minta admin mencatat saldo awal fisik untuk mulai melacak bahan ini.'}
+                      ? 'Catat pembelian bahan lewat Pengeluaran agar tracking dimulai otomatis, atau tetapkan saldo awal fisik di atas.'
+                      : 'Catat pembelian bahan lewat Pengeluaran untuk mulai tracking. Stok yang tersedia sebelum pembelian pertama tidak ikut dihitung.'}
                   </p>
                 )}
               </article>
