@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import PageHeader from './PageHeader';
 import { Banknote, CheckCircle2, Coffee, Minus, Plus, QrCode, Search, ShoppingCart, Split, X } from 'lucide-react';
 import { api } from '../utils/api';
+import TransactionReceipt from './TransactionReceipt';
 
 const noteModifiers = [
   { id: 'less-ice', label: 'Less ice', price: 0, kind: 'note' },
@@ -50,6 +51,8 @@ export default function CashierRegister({ isAdmin = false }) {
   const [nextLineId, setNextLineId] = useState(1);
   const [paymentMethod, setPaymentMethod] = useState('QRIS');
   const [savedId, setSavedId] = useState('');
+  const [receipt, setReceipt] = useState(null);
+  const [receiptOpen, setReceiptOpen] = useState(false);
   const [saving, setSaving] = useState(false);
   const [transactionError, setTransactionError] = useState('');
   const [cartError, setCartError] = useState('');
@@ -460,6 +463,25 @@ export default function CashierRegister({ isAdmin = false }) {
         },
       });
       setSavedId(transaction.code || transaction.id);
+      setReceipt({
+        code: transaction.code || transaction.id,
+        occurredAt: transaction.occurred_at || new Date().toISOString(),
+        staff: staffName,
+        paymentMethod,
+        status: 'Berhasil',
+        items: cart.map((line) => ({
+          name: line.name,
+          qty: line.qty,
+          modifiers: line.modifiers.map((modifier) => ({
+            label: modifier.label,
+            quantity: modifier.quantity,
+          })),
+          unitPrice: getLineUnitPrice(line),
+          total: getLineUnitPrice(line) * line.qty,
+        })),
+        total: Number(transaction.total_amount),
+      });
+      setReceiptOpen(true);
       setAvailabilityLoading(true);
       setAvailabilityError('');
       refreshAvailability();
@@ -749,7 +771,12 @@ export default function CashierRegister({ isAdmin = false }) {
             <CheckCircle2 size={18} /> {saving ? 'Menyimpan...' : 'Simpan transaksi'}
           </button>
           {transactionError && <p role="alert" className="mt-3 text-center text-sm font-bold text-red-700">{transactionError}</p>}
-          {savedId && <p role="status" className="mt-3 text-center text-sm font-bold text-green-700">Transaksi {savedId} berhasil disimpan.</p>}
+          {savedId && (
+            <div role="status" className="mt-3 text-center text-sm font-bold text-green-700">
+              <p>Transaksi {savedId} berhasil disimpan.</p>
+              <button type="button" onClick={() => setReceiptOpen(true)} className="mt-1 underline">Lihat / cetak nota</button>
+            </div>
+          )}
         </aside>
       </div>
 
@@ -766,6 +793,10 @@ export default function CashierRegister({ isAdmin = false }) {
           <span className="shrink-0 font-mono text-sm font-extrabold">{money(total)}</span>
         </button>
       </div>
+
+      {receipt && receiptOpen && (
+        <TransactionReceipt receipt={receipt} onClose={() => setReceiptOpen(false)} />
+      )}
     </div>
   );
 }

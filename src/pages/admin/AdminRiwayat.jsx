@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Ban, Search, Trash2 } from 'lucide-react';
+import { Ban, FileText, Search, Trash2 } from 'lucide-react';
 import CancellationDialog from '../../components/CancellationDialog';
 import DateNavigator from '../../components/DateNavigator';
 import PageHeader from '../../components/PageHeader';
+import TransactionReceipt from '../../components/TransactionReceipt';
 import { formatDate, getTodayDate } from '../../utils/dates';
 import { api } from '../../utils/api';
+import { mapTransactionReceipt } from '../../utils/transactionReceipt';
 
 const money = (value) => `Rp${value.toLocaleString('id-ID')}`;
 
@@ -33,6 +35,9 @@ export default function AdminRiwayat() {
   const [filter, setFilter] = useState('Semua');
   const [search, setSearch] = useState('');
   const [pendingAction, setPendingAction] = useState(null);
+  const [selectedReceipt, setSelectedReceipt] = useState(null);
+  const [receiptLoadingId, setReceiptLoadingId] = useState(null);
+  const [receiptError, setReceiptError] = useState(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [cancelError, setCancelError] = useState('');
@@ -67,6 +72,19 @@ export default function AdminRiwayat() {
     setLoading(true);
     setLoadError('');
     setDate(value);
+  };
+
+  const showReceipt = async (transaction) => {
+    setReceiptError(null);
+    setReceiptLoadingId(transaction.id);
+    try {
+      const detail = await api(`/transactions/${transaction.id}`);
+      setSelectedReceipt(mapTransactionReceipt(detail));
+    } catch (err) {
+      setReceiptError({ message: err.message, transaction });
+    } finally {
+      setReceiptLoadingId(null);
+    }
   };
 
   const filteredTransactions = useMemo(() => dateTransactions.filter((item) => {
@@ -104,6 +122,12 @@ export default function AdminRiwayat() {
         <div role="alert" className="mb-6 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
           <p>{loadError}</p>
           <button type="button" onClick={retryLoad} className="mt-2 font-bold underline">Coba lagi</button>
+        </div>
+      )}
+      {receiptError && (
+        <div role="alert" className="mb-6 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          <p>Nota tidak dapat dimuat: {receiptError.message}</p>
+          <button type="button" onClick={() => showReceipt(receiptError.transaction)} className="mt-2 font-bold underline">Coba lagi</button>
         </div>
       )}
 
@@ -159,6 +183,7 @@ export default function AdminRiwayat() {
                 </td>
                 <td className="p-3">
                   <div className="flex justify-center gap-2">
+                    <button type="button" disabled={receiptLoadingId !== null} onClick={() => showReceipt(item)} aria-label={`Lihat nota ${item.code}`} title={receiptLoadingId === item.id ? 'Memuat nota...' : 'Lihat nota'} className="flex items-center gap-1 rounded-lg border border-brand-maroon px-2 py-2 text-brand-maroon hover:bg-gray-100 disabled:opacity-50"><FileText size={15} /><span className="text-xs font-bold">Nota</span></button>
                     <button type="button" disabled={item.status === 'Dibatalkan'} onClick={() => { setCancelError(''); setPendingAction({ type: 'cancel', transaction: item }); }} aria-label={`Batalkan ${item.code}`} title="Batalkan transaksi" className="rounded-lg border border-brand-maroon p-2 text-brand-maroon hover:bg-[#FCEAE8] disabled:cursor-not-allowed disabled:opacity-40"><Ban size={15} /></button>
                     <button type="button" disabled={item.status === 'Dibatalkan'} onClick={() => { setCancelError(''); setPendingAction({ type: 'delete', transaction: item }); }} aria-label={`Hapus ${item.code}`} title="Hapus transaksi" className="rounded-lg border border-red-300 p-2 text-red-600 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40"><Trash2 size={15} /></button>
                   </div>
@@ -180,6 +205,9 @@ export default function AdminRiwayat() {
           saving={savingCancellation}
           error={cancelError}
         />
+      )}
+      {selectedReceipt && (
+        <TransactionReceipt receipt={selectedReceipt} onClose={() => setSelectedReceipt(null)} />
       )}
     </div>
   );

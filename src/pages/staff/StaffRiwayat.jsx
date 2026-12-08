@@ -1,10 +1,12 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Ban, Search } from 'lucide-react';
+import { Ban, FileText, Search } from 'lucide-react';
 import CancellationDialog from '../../components/CancellationDialog';
 import DateNavigator from '../../components/DateNavigator';
 import PageHeader from '../../components/PageHeader';
+import TransactionReceipt from '../../components/TransactionReceipt';
 import { formatDate, getTodayDate } from '../../utils/dates';
 import { api } from '../../utils/api';
+import { mapTransactionReceipt } from '../../utils/transactionReceipt';
 
 const money = (value) => `Rp${value.toLocaleString('id-ID')}`;
 
@@ -33,6 +35,9 @@ export default function StaffRiwayat() {
   const [filter, setFilter] = useState('Semua');
   const [search, setSearch] = useState('');
   const [pendingCancellation, setPendingCancellation] = useState(null);
+  const [selectedReceipt, setSelectedReceipt] = useState(null);
+  const [receiptLoadingId, setReceiptLoadingId] = useState(null);
+  const [receiptError, setReceiptError] = useState(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
   const [cancelError, setCancelError] = useState('');
@@ -69,6 +74,19 @@ export default function StaffRiwayat() {
     setLoading(true);
     setLoadError('');
     setDate(nextDate);
+  };
+
+  const showReceipt = async (transaction) => {
+    setReceiptError(null);
+    setReceiptLoadingId(transaction.id);
+    try {
+      const detail = await api(`/transactions/${transaction.id}`);
+      setSelectedReceipt(mapTransactionReceipt(detail));
+    } catch (err) {
+      setReceiptError({ message: err.message, transaction });
+    } finally {
+      setReceiptLoadingId(null);
+    }
   };
 
   const filteredTransactions = useMemo(() => staffTransactions.filter((item) => {
@@ -117,6 +135,12 @@ export default function StaffRiwayat() {
           <button type="button" onClick={loadTransactionsAgain} className="mt-2 font-bold underline">Coba lagi</button>
         </div>
       )}
+      {receiptError && (
+        <div role="alert" className="mb-6 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+          <p>Nota tidak dapat dimuat: {receiptError.message}</p>
+          <button type="button" onClick={() => showReceipt(receiptError.transaction)} className="mt-2 font-bold underline">Coba lagi</button>
+        </div>
+      )}
       <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="rounded-2xl border-2 border-brand-maroon bg-brand-orange p-5 text-brand-maroon shadow-[4px_4px_0px_#3E1A2B]">
           <p className="text-xs font-bold uppercase tracking-wide">Penjualan berhasil</p><p className="mt-1 font-display text-2xl font-extrabold">{money(successfulTotal)}</p>
@@ -163,9 +187,12 @@ export default function StaffRiwayat() {
                   {item.cancelledAt && <p className="mt-1 text-[10px] text-gray-400">{new Date(item.cancelledAt).toLocaleString('id-ID')}</p>}
                 </td>
                 <td className="p-3 text-center">
-                  {item.status === 'Berhasil' ? (
-                    <button type="button" onClick={() => { setCancelError(''); setPendingCancellation(item); }} aria-label={`Batalkan ${item.code}`} title="Batalkan transaksi" className="rounded-lg border border-brand-maroon p-2 text-brand-maroon hover:bg-[#FCEAE8]"><Ban size={15} /></button>
-                  ) : <span className="text-[10px] font-bold text-gray-400">Tercatat</span>}
+                  <div className="flex items-center justify-center gap-2">
+                    <button type="button" disabled={receiptLoadingId !== null} onClick={() => showReceipt(item)} aria-label={`Lihat nota ${item.code}`} title={receiptLoadingId === item.id ? 'Memuat nota...' : 'Lihat nota'} className="flex items-center gap-1 rounded-lg border border-brand-maroon px-2 py-2 text-brand-maroon hover:bg-gray-100 disabled:opacity-50"><FileText size={15} /><span className="text-xs font-bold">Nota</span></button>
+                    {item.status === 'Berhasil' ? (
+                      <button type="button" onClick={() => { setCancelError(''); setPendingCancellation(item); }} aria-label={`Batalkan ${item.code}`} title="Batalkan transaksi" className="rounded-lg border border-brand-maroon p-2 text-brand-maroon hover:bg-[#FCEAE8]"><Ban size={15} /></button>
+                    ) : <span className="text-[10px] font-bold text-gray-400">Tercatat</span>}
+                  </div>
                 </td>
               </tr>
             ))}</tbody>
@@ -184,6 +211,9 @@ export default function StaffRiwayat() {
           saving={savingCancellation}
           error={cancelError}
         />
+      )}
+      {selectedReceipt && (
+        <TransactionReceipt receipt={selectedReceipt} onClose={() => setSelectedReceipt(null)} />
       )}
     </div>
   );
