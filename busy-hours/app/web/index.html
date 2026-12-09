@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f7f7f4"><title>Busy Hours — Forecast Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+  <aside class="rail"><a class="brand" href="/" aria-label="Busy Hours"><span class="brand-mark">b.</span><span>busy<span class="brand-light">hours</span></span></a><div class="rail-label">WORKSPACE</div><a class="nav active" href="#studio"><span class="nav-icon">◷</span>Forecast studio</a><a class="nav" href="#response"><span class="nav-icon">⌘</span>API response</a><div class="rail-bottom"><span class="live-dot"></span><span>Local API</span><span class="rail-version">v1.0</span></div></aside>
+  <main class="main" id="studio">
+    <header class="topbar"><div><span class="crumb">WADAH BERKUMPUL <span>/</span> PREDIKSI</span><h1>Busy hours <span>studio</span></h1></div><div class="top-right"><span class="today" id="today"></span><span class="health-pill"><i></i> API siap</span></div></header>
+    <section class="intro"><div class="intro-copy"><div class="eyebrow"><span class="spark">✳</span> FORECAST PLAYGROUND</div><h2>Ketahui ritme<br><em>hari esok.</em></h2><p>Uji model prediksi jam ramai berdasarkan pola historis kafe. Atur parameter, jalankan prediksi, lalu eksplorasi hasilnya.</p></div><div class="intro-art" aria-hidden="true"><div class="art-ring ring-one"></div><div class="art-ring ring-two"></div><div class="art-center"><span>20</span><small>PEAK HOUR</small></div><div class="art-chip chip-a">+18% <b>↗</b></div><div class="art-chip chip-b">WITA · 20:00</div><div class="art-orbit">✳</div></div></section>
+    <section class="workspace">
+      <div class="controls panel"><div class="panel-heading"><div><span class="section-index">01 / KONFIGURASI</span><h3>Atur prediksi</h3></div><span class="sliders">☷</span></div>
+        <form id="forecast-form">
+          <label class="field-label" for="api-key">API key <span class="optional">opsional jika server terbuka</span></label><div class="key-wrap"><input id="api-key" type="password" placeholder="Masukkan X-API-Key" autocomplete="off"><button id="toggle-key" type="button" aria-label="Tampilkan API key">◉</button></div>
+          <div class="field-row"><div><label class="field-label" for="mode">Mode</label><select id="mode"><option value="day">Satu hari</option><option value="week">Beberapa hari</option></select></div><div><label class="field-label" for="date">Tanggal <span class="required">*</span></label><input id="date" type="date" required></div></div>
+          <div class="field-row" id="days-row" hidden><div><label class="field-label" for="days">Jumlah hari</label><select id="days"><option>3</option><option selected>7</option><option>14</option><option>30</option></select></div><div class="field-hint">Maksimal 30 hari berurutan · WITA</div></div>
+          <div class="field-row"><div><label class="field-label" for="metric">Metrik ramai</label><select id="metric"><option value="transactions">Transaksi</option><option value="cups">Gelas terjual</option><option value="sales">Penjualan (Rp)</option></select></div><div><label class="field-label" for="weeks">Histori</label><select id="weeks"><option>4</option><option selected>8</option><option>12</option><option>26</option></select></div></div>
+          <div class="field-row"><div><label class="field-label" for="source">Sumber data</label><select id="source"><option value="hourly">Dashboard hourly</option><option value="transactions">Daftar transaksi</option></select></div><div><label class="field-label">Perataan jam</label><label class="switch-line"><input id="smooth" type="checkbox" checked><span class="switch"></span><span>Aktif</span></label></div></div>
+          <label class="gemini-option"><input id="use-gemini" type="checkbox"><span class="gemini-switch"></span><span class="gemini-copy"><strong>Insight Gemini + hari libur</strong><small>Opsional · mencari kalender libur resmi Indonesia</small></span></label>
+          <button class="run-button" id="run" type="submit"><span>Jalankan prediksi</span><span class="run-arrow">↗</span></button><div class="secure-note"><span>▣</span> API key hanya disimpan di sesi browser ini</div>
+        </form>
+      </div>
+      <div class="results"><div class="result-top"><div class="panel-heading result-heading"><div><span class="section-index">02 / HASIL MODEL</span><h3 id="result-title">Siap untuk diuji</h3></div><span class="result-badge" id="result-badge">MENUNGGU</span></div><div class="empty-state" id="empty"><div class="empty-graphic"><span>↗</span><i></i><i></i><i></i><i></i><i></i></div><h4>Hasil akan muncul di sini</h4><p>Pilih tanggal dan parameter, lalu jalankan prediksi untuk melihat jam sibuk kafe.</p></div><div id="error" class="error-box" hidden></div><div id="day-result" hidden></div><div id="week-result" hidden></div></div>
+      <details class="response panel" id="response"><summary><span><span class="section-index">03 / DEBUG</span><b>Respons API mentah</b></span><span class="chevron">＋</span></summary><div class="response-bar"><span id="response-meta">Belum ada request</span><button id="copy-json" type="button" disabled>Salin JSON ↗</button></div><pre id="json-output">// Jalankan prediksi untuk melihat payload dan respons API.</pre></details></div>
+    </section>
+    <footer><span>BUSY HOURS <b>·</b> MODEL PREDIKSI JAM RAMAI</span><span>Ditenagai seasonal weighted average <i>✳</i></span></footer>
+  </main><script src="/ui/app.js" defer></script>
+</body></html>

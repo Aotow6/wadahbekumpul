@@ -12,6 +12,14 @@ dist
 dist-ssr
 *.local
 .env
+.venv/
+**/.venv/
+**/.env
+__pycache__/
+**/__pycache__/
+.pytest_cache/
+**/.pytest_cache/
+promo-recommender.zip
 
 # Editor directories and files
 .vscode/*
