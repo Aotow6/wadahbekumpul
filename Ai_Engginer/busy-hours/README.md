@@ -113,27 +113,13 @@ docker build -t busy-hours-api .
 docker run -p 8000:8000 --env-file .env busy-hours-api
 ```
 
-### Deploy gratis bersama API promo di Render
-Blueprint di [render.yaml](../render.yaml) menyiapkan dua Docker Web Service paket
-Free di Singapore: `busy-hours-api` dan `promo-recommender-api`. Buat private
-GitHub repository dari root workspace agar kedua folder aplikasi dan Blueprint
-tersedia bersama. `.gitignore` root mengecualikan `.env`, virtualenv, cache, dan ZIP.
-
-Di Render, buat Blueprint dari repository dan isi `CAFE_ADMIN_ID` serta
-`CAFE_ADMIN_PIN` untuk tiap service; isi `GEMINI_API_KEY` untuk service Busy Hours.
-Render membuat `PROMO_API_KEY` secara terpisah untuk masing-masing service. Simpan
-kunci tersebut ke secret store backend pemanggil API, jangan ke frontend.
-
-Setelah deploy, gunakan URL yang Render berikan:
-- Busy Hours: `https://<service-busy-hours>.onrender.com/api/v1/forecast/busy-hours`
-- Rekomendasi promo: `https://<service-promo>.onrender.com/api/v1/promos/recommendations`
-
-Kedua API memerlukan header `X-API-Key` dengan kunci service masing-masing.
-Render Free menidurkan service setelah 15 menit tanpa request; request pertama
-sesudah tidur dapat memerlukan sekitar satu menit untuk bangun. Batas 750 jam
-instance berlaku per workspace dan dipakai bersama kedua service. Paket gratis
-cocok untuk testing/hobi, bukan production dengan SLA. Lihat
-[batasan Render Free](https://render.com/docs/free).
+### Deploy di Railway Free
+Ikuti [panduan deployment Railway di README utama](../../README.md#deploy-apis-di-railway-free-tanpa-kartu).
+Untuk service ini, atur Root Directory ke `/Ai_Engginer/busy-hours` dan isi
+`CAFE_ADMIN_ID`, `CAFE_ADMIN_PIN`, `PROMO_API_KEY`, serta `GEMINI_API_KEY` bila
+fitur insight Gemini akan digunakan. Atur `GEMINI_MODEL=gemini-3.5-flash-lite` dan
+`TIMEZONE=Asia/Makassar` sesuai kebutuhan. Simpan key hanya di Railway Variables
+dan backend pemanggil API; jangan taruh di frontend atau repository.
 
 ## Keterbatasan
 - Model hanya melihat pola mingguan. Event khusus (libur nasional, promo, hujan deras)
