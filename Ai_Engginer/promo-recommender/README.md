@@ -57,8 +57,8 @@ docker build -t promo-api .
 docker run -p 8000:8000 --env-file .env promo-api
 ```
 Render Free untuk service ini dan Busy Hours dikonfigurasi bersama di
-[`../render.yaml`](../render.yaml). Hubungkan private repository yang berisi kedua
-folder aplikasi dan isi kredensial cafe di environment variables Render. Render
+[`../../render.yaml`](../../render.yaml). Hubungkan private repository yang berisi
+folder `Ai_Engginer` dan isi kredensial cafe di environment variables Render. Render
 membuat `PROMO_API_KEY` terpisah untuk tiap service; kirim API key promo dari backend
 melalui header `X-API-Key`, bukan dari browser.
 

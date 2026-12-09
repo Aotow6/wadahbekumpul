@@ -17,7 +17,8 @@ If you are developing a production application, we recommend using TypeScript wi
 
 ## Free Render deployment for Python APIs
 
-The `busy-hours/` and `promo-recommender/` folders contain separate FastAPI services.
+The `Ai_Engginer/busy-hours/` and `Ai_Engginer/promo-recommender/` folders contain
+separate FastAPI services.
 The root [`render.yaml`](./render.yaml) deploys both as Docker Web Services in
 Singapore on Render's Free plan. Create a private GitHub repository from this
 workspace and create a Blueprint in Render from that repository.

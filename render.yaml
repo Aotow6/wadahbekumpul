@@ -4,7 +4,7 @@ services:
     runtime: docker
     plan: free
     region: singapore
-    rootDir: busy-hours
+    rootDir: Ai_Engginer/busy-hours
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /health
@@ -26,7 +26,7 @@ services:
     runtime: docker
     plan: free
     region: singapore
-    rootDir: promo-recommender
+    rootDir: Ai_Engginer/promo-recommender
     dockerfilePath: ./Dockerfile
     dockerContext: .
     healthCheckPath: /health

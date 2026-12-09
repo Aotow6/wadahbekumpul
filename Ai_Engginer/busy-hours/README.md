@@ -114,9 +114,9 @@ docker run -p 8000:8000 --env-file .env busy-hours-api
 ```
 
 ### Deploy gratis bersama API promo di Render
-Blueprint di [render.yaml](../render.yaml) menyiapkan dua Docker Web Service paket
+Blueprint di [render.yaml](../../render.yaml) menyiapkan dua Docker Web Service paket
 Free di Singapore: `busy-hours-api` dan `promo-recommender-api`. Buat private
-GitHub repository dari root workspace agar kedua folder aplikasi dan Blueprint
+GitHub repository dari root workspace agar folder `Ai_Engginer` dan Blueprint
 tersedia bersama. `.gitignore` root mengecualikan `.env`, virtualenv, cache, dan ZIP.
 
 Di Render, buat Blueprint dari repository dan isi `CAFE_ADMIN_ID` serta
