@@ -56,11 +56,12 @@ curl -H "X-API-Key: $KEY" "http://localhost:8000/api/v1/promos/recommendations?d
 docker build -t promo-api .
 docker run -p 8000:8000 --env-file .env promo-api
 ```
-Render Free untuk service ini dan Busy Hours dikonfigurasi bersama di
-[`../../render.yaml`](../../render.yaml). Hubungkan private repository yang berisi
-folder `Ai_Engginer` dan isi kredensial cafe di environment variables Render. Render
-membuat `PROMO_API_KEY` terpisah untuk tiap service; kirim API key promo dari backend
-melalui header `X-API-Key`, bukan dari browser.
+### Deploy di Railway Free
+Ikuti [panduan deployment Railway di README utama](../../README.md#deploy-apis-di-railway-free-tanpa-kartu).
+Atur Root Directory ke `/Ai_Engginer/promo-recommender` dan isi `CAFE_ADMIN_ID`,
+`CAFE_ADMIN_PIN`, `PROMO_API_KEY`, serta `TIMEZONE=Asia/Makassar` di Railway
+Variables. Buat `PROMO_API_KEY` berbeda dari key service Busy Hours. Simpan key di
+backend pemanggil API dan kirim melalui header `X-API-Key`, bukan dari browser.
 
 ## Catatan performa
 API kafe tidak punya endpoint "penjualan per menu", jadi mode `detail` memanggil
