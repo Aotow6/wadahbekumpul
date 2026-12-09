@@ -12,7 +12,8 @@ async function create(user, { duration_hours, payment_method, occurred_at = null
       'SELECT id FROM shifts WHERE staff_id = $1 AND ended_at IS NULL',
       [user.id]
     );
-    if (!sh.rows[0]) throw fail(409, 'Mulai shift dulu sebelum mencatat sewa PlayBox');
+    // Staff wajib punya shift berjalan; admin boleh mencatat tanpa shift (shift_id kosong)
+    if (user.role !== 'admin' && !sh.rows[0]) throw fail(409, 'Mulai shift dulu sebelum mencatat sewa PlayBox');
 
     const rate = await client.query(
       "SELECT value FROM settings WHERE key = 'playbox_rate_per_hour'"
@@ -28,7 +29,7 @@ async function create(user, { duration_hours, payment_method, occurred_at = null
          (code, staff_id, shift_id, occurred_at, duration_hours, rate_per_hour, payment_method)
        VALUES ($1, $2, $3, COALESCE($4, now()), $5, $6, $7)
        RETURNING ${COLS}`,
-      [code, user.id, sh.rows[0].id, occurred_at, duration_hours,
+      [code, user.id, sh.rows[0] ? sh.rows[0].id : null, occurred_at, duration_hours,
        Number(rate.rows[0].value), payment_method]
     );
     await client.query('COMMIT');
