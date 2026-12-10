@@ -86,6 +86,8 @@ def test_dashboard_and_assets_are_served():
 
     assert page.status_code == 200 and "Insight Gemini + hari libur" in page.text
     assert script.status_code == 200 and "params.set('ai','true')" in script.text
+    assert "function heatmap(forecasts,metric)" in script.text
+    assert "?v=heatmap-1" in page.text
     assert "Asia/Makassar" in script.text
     assert style.status_code == 200 and ".workspace" in style.text
 
