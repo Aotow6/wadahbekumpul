@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9e9">
+  <title>Klasifikasi Pengeluaran — Wadah Berkumpul</title>
+  <link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Wadah Berkumpul">
+        <span class="brand-mark" aria-hidden="true">☕</span>
+        <span>Wadah<br>Berkumpul</span>
+      </a>
+      <span class="service-label"><span class="online-dot"></span> AI expense assistant</span>
+    </header>
+
+    <section class="page-heading">
+      <div>
+        <p class="eyebrow">ADMIN / PENGELUARAN</p>
+        <h1>Catat pengeluaran</h1>
+        <p class="subtitle">Tulis catatan singkat. AI membantu mengisi kategori dan detail bahan untuk diperiksa sebelum dipakai.</p>
+      </div>
+      <div class="date-badge"><span aria-hidden="true">▦</span> <span id="today-label">Hari ini</span></div>
+    </section>
+
+    <div class="layout">
+      <section class="form-card" aria-label="Formulir saran pengeluaran">
+        <div class="api-key-field">
+          <label for="classifier-api-key">CLASSIFIER_API_KEY <span>UNTUK UJI API</span></label>
+          <input id="classifier-api-key" type="password" autocomplete="off"
+            placeholder="Tempel API key service di sini" spellcheck="false">
+          <p>Kunci hanya dipakai untuk request dari tab ini dan tidak disimpan.</p>
+        </div>
+        <div class="card-title-row">
+          <div>
+            <p class="eyebrow">DRAF PENGELUARAN</p>
+            <h2>Detail transaksi</h2>
+          </div>
+          <span id="ai-status" class="ai-status idle"><span class="status-spark">✳</span> Menunggu catatan</span>
+        </div>
+
+        <div class="field">
+          <div class="field-heading">
+            <label for="description">Deskripsi</label>
+            <span id="description-count">0/300</span>
+          </div>
+          <textarea id="description" rows="2" maxlength="300"
+            placeholder="Contoh: Beli matcha 1000ml Rp85.000 tunai" autocomplete="off"></textarea>
+          <p class="field-help">Klasifikasi berjalan otomatis setelah berhenti mengetik. Periksa semua saran AI sebelum digunakan.</p>
+        </div>
+
+        <div class="two-columns">
+          <div class="field">
+            <label for="amount">Nominal</label>
+            <div class="input-with-prefix"><span>Rp</span><input id="amount" type="number" min="0" step="1" placeholder="Diisi jika ada di catatan"></div>
+          </div>
+          <div class="field">
+            <label for="expense-date">Tanggal</label>
+            <input id="expense-date" type="date">
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-heading">
+            <span class="label-text">Kategori</span>
+            <span class="ai-tag"><span aria-hidden="true">✳</span> Saran Gemini</span>
+          </div>
+          <div id="categories" class="category-list" role="group" aria-label="Kategori pengeluaran">
+            <button type="button" class="category-chip" data-category="Bahan Baku" aria-pressed="false">Bahan Baku</button>
+            <button type="button" class="category-chip" data-category="Perlengkapan" aria-pressed="false">Perlengkapan</button>
+            <button type="button" class="category-chip" data-category="Operasional" aria-pressed="false">Operasional</button>
+            <button type="button" class="category-chip" data-category="Utilitas" aria-pressed="false">Utilitas</button>
+            <button type="button" class="category-chip" data-category="Transportasi" aria-pressed="false">Transportasi</button>
+            <button type="button" class="category-chip" data-category="Promosi" aria-pressed="false">Promosi</button>
+          </div>
+          <p id="category-reason" class="category-reason" hidden></p>
+        </div>
+
+        <section id="item-panel" class="item-panel" aria-labelledby="item-title" hidden>
+          <div class="item-heading">
+            <div>
+              <p class="eyebrow">BAHAN / KEMASAN</p>
+              <h3 id="item-title">Detail barang yang dibeli</h3>
+            </div>
+            <span class="item-icon" aria-hidden="true">▤</span>
+          </div>
+          <div class="field">
+            <label for="material-name">Nama bahan / kemasan</label>
+            <input id="material-name" type="text" maxlength="100" placeholder="Akan disarankan dari catatan">
+          </div>
+          <div class="three-columns">
+            <div class="field">
+              <label for="package-count">Jumlah kemasan</label>
+              <input id="package-count" type="number" min="1" step="1" placeholder="—">
+            </div>
+            <div class="field">
+              <label for="package-content">Isi per kemasan</label>
+              <input id="package-content" type="number" min="1" step="1" placeholder="—">
+            </div>
+            <div class="field">
+              <label for="unit">Satuan</label>
+              <select id="unit">
+                <option value="">Pilih</option>
+                <option value="g">gram (g)</option>
+                <option value="kg">kilogram (kg)</option>
+                <option value="ml">mililiter (ml)</option>
+                <option value="l">liter (l)</option>
+                <option value="pcs">buah (pcs)</option>
+                <option value="pack">pak (pack)</option>
+                <option value="other">lainnya</option>
+              </select>
+            </div>
+          </div>
+          <p class="field-help">Isi kemasan hanya disarankan bila ukurannya tertulis jelas, misalnya “1000ml”.</p>
+        </section>
+
+        <div class="field payment-field">
+          <span class="label-text">Dibayar dengan</span>
+          <div class="payment-options" role="group" aria-label="Metode pembayaran">
+            <button type="button" class="payment-chip" data-payment="Tunai" aria-pressed="false">Tunai</button>
+            <button type="button" class="payment-chip" data-payment="QRIS" aria-pressed="false">QRIS</button>
+            <button type="button" class="payment-chip selected" data-payment="Tidak dicatat" aria-pressed="true">Tidak dicatat</button>
+          </div>
+        </div>
+
+        <div id="hpp-warning" class="notice" hidden>
+          <span aria-hidden="true">△</span>
+          <p>Kategori bahan baku bisa sudah masuk ke HPP melalui resep. Periksa agar biaya tidak dihitung dua kali.</p>
+        </div>
+
+        <div class="form-footer">
+          <span class="review-note"><span aria-hidden="true">ⓘ</span> Saran AI belum disimpan ke database.</span>
+          <button id="copy-payload" class="copy-button" type="button">Salin data draf <span aria-hidden="true">↗</span></button>
+        </div>
+      </section>
+
+      <aside class="side-column">
+        <section class="summary-card">
+          <p class="eyebrow">KLASIFIKASI AI</p>
+          <div class="confidence-row">
+            <span id="confidence-value" class="confidence-value">—</span>
+            <span class="confidence-label">keyakinan kategori</span>
+          </div>
+          <div class="confidence-track"><span id="confidence-bar"></span></div>
+          <p id="summary-reason" class="summary-reason">Mulai mengetik untuk menerima saran kategori.</p>
+        </section>
+
+        <section class="summary-card payload-card">
+          <div class="payload-heading">
+            <div>
+              <p class="eyebrow">UNTUK INTEGRASI</p>
+              <h2>Payload draf</h2>
+            </div>
+            <span class="code-mark">{ }</span>
+          </div>
+          <pre id="payload-preview">{}</pre>
+          <p class="payload-help">Draf dapat dikirim ke API pencatatan pengeluaran setelah ditinjau.</p>
+        </section>
+
+        <section class="side-note">
+          <span class="note-mark" aria-hidden="true">✳</span>
+          <div>
+            <strong>AI hanya memberi saran</strong>
+            <p>Nominal, tanggal, dan metode bayar tidak ditebak bila tidak disebutkan. Selalu periksa sebelum menyimpan.</p>
+          </div>
+        </section>
+      </aside>
+    </div>
+
+    <footer>WADAH BERKUMPUL <span>·</span> EXPENSE CLASSIFIER API</footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/ui/app.js" defer></script>
+</body>
+</html>
