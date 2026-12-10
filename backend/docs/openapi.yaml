@@ -1857,6 +1857,50 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+  /reports/analytics:
+    get:
+      tags:
+      - Laporan
+      summary: Analitik langsung untuk dashboard Data Science
+      description: '**Akses:** Khusus admin. Menggunakan transaksi SELESAI di rentang tanggal WITA; menu dan heatmap diperbarui dari data transaksi aktif.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: from
+        in: query
+        required: false
+        description: Tanggal awal (default 30 hari terakhir)
+        schema:
+          type: string
+          pattern: ^\d{4}-\d{2}-\d{2}$
+          example: '2026-11-01'
+      - name: to
+        in: query
+        required: false
+        description: Tanggal akhir
+        schema:
+          type: string
+          pattern: ^\d{4}-\d{2}-\d{2}$
+          example: '2026-11-30'
+      responses:
+        '200':
+          description: Ringkasan, margin menu, dan rata-rata transaksi per jam pada hari operasi
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/AnalyticsReport'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
   /reports/summary:
     get:
       tags:
@@ -3080,6 +3124,8 @@ components:
               type: integer
             hpp:
               type: number
+            gross_profit:
+              type: number
             cups:
               type: integer
             playbox:
@@ -3088,6 +3134,50 @@ components:
               type: integer
             profit_loss:
               type: number
+    AnalyticsReport:
+      allOf:
+      - $ref: '#/components/schemas/SummaryReport'
+      - type: object
+        properties:
+          menu_margins:
+            type: array
+            items:
+              type: object
+              properties:
+                id:
+                  type: integer
+                name:
+                  type: string
+                category:
+                  type: string
+                quantity:
+                  type: integer
+                sales:
+                  type: number
+                price:
+                  type: number
+                hpp:
+                  type: number
+                margin_rp:
+                  type: number
+                margin_pct:
+                  type: number
+          hourly:
+            type: array
+            items:
+              type: object
+              properties:
+                weekday:
+                  type: integer
+                  description: Hari ISO (1 Senin sampai 7 Minggu)
+                hour:
+                  type: integer
+                transactions:
+                  type: integer
+                operating_days:
+                  type: integer
+                average_transactions:
+                  type: number
     IngredientUsage:
       type: object
       properties:
