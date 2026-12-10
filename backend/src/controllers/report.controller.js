@@ -12,6 +12,16 @@ async function summary(req, res, next) {
   }
 }
 
+async function analytics(req, res, next) {
+  try {
+    const v = validate(summaryQuerySchema, req.query, res);
+    if (!v) return;
+    res.json({ status: 'success', data: await service.analytics(v) });
+  } catch (err) {
+    handleError(err, res, next);
+  }
+}
+
 async function ingredientUsage(req, res, next) {
   try {
     const v = validate(usageQuerySchema, req.query, res);
@@ -22,4 +32,4 @@ async function ingredientUsage(req, res, next) {
   }
 }
 
-module.exports = { summary, ingredientUsage };
+module.exports = { summary, analytics, ingredientUsage };
