@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asisten Admin Lokal</title>
+  <link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="panel">
+      <h1>Asisten Admin Lokal</h1>
+      <p>Tanyakan informasi operasional dan dapatkan jawaban beserta intent yang fleksibel.</p>
+      <label for="api-key">API key (opsional)</label>
+      <input id="api-key" type="password" placeholder="Isi jika CHATBOT_LOCAL_API_KEY aktif">
+      <form id="chat-form">
+        <label for="question">Pertanyaan admin</label>
+        <textarea id="question" rows="3" required placeholder="Contoh: Cek harga produk atau status pesanan"></textarea>
+        <label for="days">Rentang data (hari, maksimal 180)</label>
+        <input id="days" type="number" min="1" max="180" value="180" required>
+        <label for="as-of">Tanggal akhir data (opsional)</label>
+        <input id="as-of" type="date">
+        <button type="submit">Minta bantuan</button>
+      </form>
+      <div id="status" role="status"></div>
+      <div id="chat-result" class="chat-result" aria-live="polite"></div>
+    </section>
+    <section class="panel">
+      <h2>Respons API</h2>
+      <pre id="output">{}</pre>
+    </section>
+  </main>
+  <script src="/ui/app.js?v=3"></script>
+</body>
+</html>

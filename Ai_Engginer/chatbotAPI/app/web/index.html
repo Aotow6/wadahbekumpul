@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f4ef">
+  <title>Asisten Admin — API Tester</title>
+  <link rel="stylesheet" href="/ui/style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Asisten Admin">
+        <span class="brand-mark" aria-hidden="true">wk</span>
+        <span>Wadah Berkumpul <span class="brand-divider">/</span> <span class="brand-light">AI assistant</span></span>
+      </a>
+      <span class="connection"><span class="connection-dot"></span> API tester</span>
+    </header>
+
+    <section class="workspace" aria-labelledby="page-title">
+      <div class="intro">
+        <p class="eyebrow">ASISTEN ADMIN, SIAP MEMBANTU</p>
+        <h1 id="page-title">Tanyakan<br>informasi <span>usaha</span></h1>
+        <p class="intro-copy">Gemini menjawab pertanyaan admin sekaligus memberi intent, confidence, alasan, dan rute.</p>
+      </div>
+
+      <section class="chat-card" aria-label="Chat dengan asisten">
+        <div class="chat-heading">
+          <div class="assistant-avatar" aria-hidden="true">✳</div>
+          <div>
+            <strong>Asisten admin</strong>
+            <span class="assistant-status"><span class="status-dot"></span> Siap membantu</span>
+          </div>
+          <button id="clear-chat" class="text-button" type="button">Hapus percakapan</button>
+        </div>
+
+        <div id="messages" class="messages" aria-live="polite">
+          <article class="message assistant-message">
+            <div class="message-avatar" aria-hidden="true">✳</div>
+            <div class="message-content">
+              <p>Masukkan pertanyaan admin untuk mendapatkan jawaban yang membantu.</p>
+              <span class="message-meta">Contoh: “Menu apa yang paling banyak terjual?”</span>
+            </div>
+          </article>
+        </div>
+
+        <form id="chat-form" class="composer">
+          <label class="sr-only" for="question">Pertanyaan</label>
+          <textarea id="question" name="question" rows="2" maxlength="2000"
+            placeholder="Tulis pertanyaan admin..." required></textarea>
+          <div class="composer-bottom">
+            <span id="question-count" class="helper-text">Jawaban disertai intent dan rute</span>
+            <button id="send-button" class="send-button" type="submit">
+              <span>Kirim</span><span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </form>
+      </section>
+
+      <details id="settings" class="settings">
+        <summary><span class="settings-icon" aria-hidden="true">⚙</span> Pengaturan API</summary>
+        <div class="settings-content">
+          <label for="api-key">CHATBOT_API_KEY</label>
+          <input id="api-key" name="api-key" type="password" autocomplete="off"
+            placeholder="Masukkan API key chatbot" spellcheck="false">
+          <p>Kunci hanya digunakan untuk request ke API ini dan tidak disimpan di browser.</p>
+          <label for="days">Rentang data</label>
+          <select id="days" name="days">
+            <option value="30">30 hari terakhir</option>
+            <option value="90">90 hari terakhir</option>
+            <option value="180" selected>6 bulan terakhir</option>
+          </select>
+        </div>
+      </details>
+
+      <p class="privacy-note"><span aria-hidden="true">◈</span> Pertanyaan admin dijawab menggunakan data usaha yang tersedia.</p>
+    </section>
+    <footer>Asisten Admin <span>·</span> API test interface</footer>
+  </main>
+  <script src="/ui/app.js?v=3" defer></script>
+</body>
+</html>

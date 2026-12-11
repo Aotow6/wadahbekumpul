@@ -1,0 +1,25 @@
+const service = require('../services/report.service');
+const { summaryQuerySchema, usageQuerySchema } = require('../validators/report.validator');
+const { handleError, validate } = require('../utils/http');
+
+async function summary(req, res, next) {
+  try {
+    const v = validate(summaryQuerySchema, req.query, res);
+    if (!v) return;
+    res.json({ status: 'success', data: await service.summary(v) });
+  } catch (err) {
+    handleError(err, res, next);
+  }
+}
+
+async function ingredientUsage(req, res, next) {
+  try {
+    const v = validate(usageQuerySchema, req.query, res);
+    if (!v) return;
+    res.json({ status: 'success', data: await service.ingredientUsage(v) });
+  } catch (err) {
+    handleError(err, res, next);
+  }
+}
+
+module.exports = { summary, ingredientUsage };
