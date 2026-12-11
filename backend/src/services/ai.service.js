@@ -8,6 +8,19 @@ const SERVICES = {
   chatbot: { url: 'CHATBOT_URL', key: 'CHATBOT_API_KEY', label: 'chatbot' },
 };
 
+const AI_LIMIT_PER_MINUTE = 10;
+
+// Batas per akun, dihitung dari ai_logs (tetap berlaku di Vercel yang tanpa memori bersama)
+async function assertRateLimit(user) {
+  const { rows } = await pool.query(
+    "SELECT COUNT(*)::int AS n FROM ai_logs WHERE created_by = $1 AND created_at > now() - interval '1 minute'",
+    [user.id]
+  );
+  if (rows[0].n >= AI_LIMIT_PER_MINUTE) {
+    throw fail(429, 'Terlalu banyak permintaan AI. Tunggu sebentar lalu coba lagi.');
+  }
+}
+
 async function callService(name, path, { method = 'GET', body, query = {}, timeoutMs = 25000 } = {}) {
   const svc = SERVICES[name];
   const baseUrl = process.env[svc.url];
@@ -69,6 +82,7 @@ async function logCall({ user, feature, input, output = null, error = null, late
 }
 
 async function classifyExpense(user, description) {
+  await assertRateLimit(user);
   const meta = { user, feature: 'KATEGORI_PENGELUARAN', input: description, provider: 'expense-classifier' };
   let result;
   try {
@@ -96,6 +110,7 @@ async function promoRecommendations(query) {
 }
 
 async function chat(user, { question, days }) {
+  await assertRateLimit(user);
   const meta = { user, feature: 'LAINNYA', input: question, provider: 'cafe-chatbot' };
   let result;
   try {

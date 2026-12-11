@@ -60,6 +60,8 @@ tags:
   description: Laporan admin
 - name: Kas akhir hari
   description: Pengecekan kas
+- name: AI
+  description: Saran dan analisis dari layanan AI (diteruskan lewat server)
 paths:
   /health:
     get:
@@ -2106,6 +2108,296 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+  /ai/expenses/classify:
+    post:
+      tags:
+      - AI
+      summary: Saran kategori pengeluaran dari AI
+      description: '**Akses:** Perlu login (staff atau admin). Diteruskan ke layanan klasifikasi lewat server, jadi kunci layanan tidak pernah sampai ke browser. Setiap panggilan (berhasil maupun gagal) dicatat di ai_logs. Hasilnya hanya usulan: kirim ai_log_id dan suggested_category_id pada POST /expenses agar keputusan pengguna (DIKONFIRMASI atau DIUBAH) ikut tercatat. Batas 10 permintaan per menit per akun.'
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - description
+              properties:
+                description:
+                  type: string
+                  minLength: 2
+                  maxLength: 300
+                  example: Beli susu UHT 12 liter 216 ribu qris
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    $ref: '#/components/schemas/AiExpenseSuggestion'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          description: Terlalu banyak permintaan atau kuota layanan AI habis
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: Layanan AI bermasalah atau tidak dapat dihubungi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Layanan AI belum dikonfigurasi di server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '504':
+          description: Layanan AI terlalu lama merespons
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /ai/forecast/busy-hours:
+    get:
+      tags:
+      - AI
+      summary: Prediksi jam ramai
+      description: '**Akses:** Khusus admin. Diteruskan ke layanan prediksi jam ramai. Menghitung dari riwayat beberapa minggu sebelum tanggal yang diminta, jadi pilih tanggal yang riwayatnya tersedia.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: date
+        in: query
+        schema:
+          type: string
+          pattern: ^\d{4}-\d{2}-\d{2}$
+        description: Tanggal prediksi (WITA). Bawaan layanan, hari ini.
+      - name: weeks
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 26
+        description: Jumlah minggu riwayat yang dipakai.
+      - name: metric
+        in: query
+        schema:
+          type: string
+          enum:
+          - transactions
+          - cups
+          - sales
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: object
+                    additionalProperties: true
+                    description: Diteruskan apa adanya dari layanan AI (lihat dokumentasi layanan).
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          description: Terlalu banyak permintaan atau kuota layanan AI habis
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: Layanan AI bermasalah atau tidak dapat dihubungi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Layanan AI belum dikonfigurasi di server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '504':
+          description: Layanan AI terlalu lama merespons
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /ai/promo/recommendations:
+    get:
+      tags:
+      - AI
+      summary: Rekomendasi promo untuk menu yang lambat laku
+      description: '**Akses:** Khusus admin. Diteruskan ke layanan rekomendasi promo. Periode dihitung mundur dari hari ini.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: days
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 60
+      - name: top_n
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 20
+      - name: mode
+        in: query
+        schema:
+          type: string
+          enum:
+          - auto
+          - nominal
+          - percent
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: object
+                    additionalProperties: true
+                    description: Diteruskan apa adanya dari layanan AI (lihat dokumentasi layanan).
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          description: Terlalu banyak permintaan atau kuota layanan AI habis
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: Layanan AI bermasalah atau tidak dapat dihubungi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Layanan AI belum dikonfigurasi di server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '504':
+          description: Layanan AI terlalu lama merespons
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+  /ai/chat:
+    post:
+      tags:
+      - AI
+      summary: Tanya chatbot berbasis data kafe
+      description: '**Akses:** Khusus admin. Chatbot hanya menjawab dari data yang dibacanya, tidak mengubah data apa pun. Dicatat di ai_logs. Batas 10 permintaan per menit per akun.'
+      security:
+      - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - question
+              properties:
+                question:
+                  type: string
+                  minLength: 2
+                  maxLength: 500
+                days:
+                  type: integer
+                  minimum: 1
+                  maximum: 60
+                  default: 14
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: object
+                    properties:
+                      answer:
+                        type: string
+                      data_period:
+                        type: object
+                        properties:
+                          start:
+                            type: string
+                            format: date
+                          end:
+                            type: string
+                            format: date
+                          days:
+                            type: integer
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '429':
+          description: Terlalu banyak permintaan atau kuota layanan AI habis
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '502':
+          description: Layanan AI bermasalah atau tidak dapat dihubungi
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Layanan AI belum dikonfigurasi di server
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '504':
+          description: Layanan AI terlalu lama merespons
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+
 components:
   securitySchemes:
     bearerAuth:
@@ -2941,6 +3233,47 @@ components:
         in_hpp:
           type: boolean
           description: true = sudah masuk HPP lewat resep, tidak dikurangkan lagi di laba rugi
+    AiExpenseSuggestion:
+      type: object
+      properties:
+        category:
+          type: string
+          example: Bahan Baku
+        category_id:
+          type: integer
+          nullable: true
+          description: ID kategori di database kita (null bila nama tidak cocok)
+        category_confidence:
+          type: number
+        reason:
+          type: string
+        amount:
+          type: integer
+          nullable: true
+        date:
+          type: string
+          format: date
+          nullable: true
+        material_name:
+          type: string
+          nullable: true
+        package_count:
+          type: number
+          nullable: true
+        content_per_package:
+          type: number
+          nullable: true
+        unit:
+          type: string
+          nullable: true
+          description: Satuan menurut layanan AI (mis. l, kg); front end mengonversi ke gram, ml, atau pcs
+        payment_method:
+          type: string
+          nullable: true
+        ai_log_id:
+          type: string
+          nullable: true
+          description: ID catatan di ai_logs; kirim kembali pada POST /expenses
     ExpenseCreate:
       type: object
       properties:
@@ -2963,6 +3296,14 @@ components:
           type: string
           format: date-time
           description: Opsional, tidak boleh di masa depan
+        ai_log_id:
+          type: integer
+          nullable: true
+          description: Opsional. ID dari POST /ai/expenses/classify
+        suggested_category_id:
+          type: integer
+          nullable: true
+          description: Opsional. Kategori yang disarankan AI; dibandingkan dengan category_id untuk mencatat DIKONFIRMASI atau DIUBAH
       required:
       - description
       - amount
