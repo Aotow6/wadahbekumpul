@@ -1,37 +1,26 @@
 const pool = require('../db/pool');
 
 const num = (v) => (v === null ? null : Number(v));
-const FORECAST_PATHS = {
-  ds: '/api/v1/forecast/ds-model/week',
-  'busy-hours': '/api/v1/forecast/week',
-};
 
-async function prediction({ model = 'ds', days = 7 }) {
-  const baseUrl = process.env.AI_FORECAST_API_URL;
-  const apiKey = process.env.AI_FORECAST_API_KEY;
+async function prediction({ days = 7 }) {
+  const baseUrl = process.env.DATA_SCIENCE_API_URL;
+  const apiKey = process.env.DATA_SCIENCE_API_KEY;
   if (!baseUrl || !apiKey) {
-    const error = new Error('Layanan prediksi belum dikonfigurasi di backend.');
+    const error = new Error('Layanan prediksi Data Science belum dikonfigurasi di backend.');
     error.status = 503;
-    throw error;
-  }
-
-  const path = FORECAST_PATHS[model];
-  if (!path) {
-    const error = new Error('Model prediksi tidak dikenali.');
-    error.status = 400;
     throw error;
   }
 
   let url;
   try {
-    url = new URL(`${baseUrl.replace(/\/+$/, '')}${path}`);
+    url = new URL(`${baseUrl.replace(/\/+$/, '')}/prediksi/mingguan`);
   } catch {
-    const error = new Error('AI_FORECAST_API_URL tidak valid di konfigurasi backend.');
+    const error = new Error('DATA_SCIENCE_API_URL tidak valid di konfigurasi backend.');
     error.status = 503;
     throw error;
   }
-  url.searchParams.set('days', String(days));
-  if (model === 'busy-hours') url.searchParams.set('metric', 'transactions');
+  url.searchParams.set('hari', String(days));
+  url.searchParams.set('basis', 'pencatatan_normal');
 
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 20000);
@@ -61,12 +50,12 @@ async function prediction({ model = 'ds', days = 7 }) {
     error.status = 502;
     throw error;
   }
-  if (!response.ok || body?.status !== 'success') {
-    const error = new Error(body?.message || 'Layanan prediksi mengembalikan kesalahan.');
+  if (!response.ok || !body || typeof body !== 'object' || !Array.isArray(body.harian)) {
+    const error = new Error(body?.message || body?.detail || 'Layanan prediksi Data Science mengembalikan kesalahan.');
     error.status = response.status >= 500 ? 503 : 502;
     throw error;
   }
-  return { model, data: body.data };
+  return body;
 }
 
 const numericFields = [
@@ -212,67 +201,4 @@ async function ingredientUsage({ date = null }) {
   return rows.map((r) => ({ ...r, qty_used: num(r.qty_used), cost: num(r.cost) }));
 }
 
-async function predictionHistory({ from, to }) {
-  const { rows } = await pool.query(
-    `WITH params AS (
-       SELECT $1::date AS from_day, $2::date AS to_day
-     ), transactions AS (
-       SELECT v.transaction_id,
-              (v.occurred_at AT TIME ZONE 'Asia/Makassar')::date AS calendar_day,
-              EXTRACT(HOUR FROM (v.occurred_at AT TIME ZONE 'Asia/Makassar'))::int AS hour
-       FROM v_transaction_totals v CROSS JOIN params p
-       WHERE v.status = 'SELESAI'
-         AND (v.occurred_at AT TIME ZONE 'Asia/Makassar')::date
-             BETWEEN p.from_day AND p.to_day
-     ), operational AS (
-       SELECT transaction_id,
-              CASE WHEN hour < 6 THEN calendar_day - 1 ELSE calendar_day END AS day,
-              hour
-       FROM transactions
-       WHERE hour IN (0, 1) OR hour BETWEEN 9 AND 23
-     ), operating_days AS (
-       SELECT DISTINCT day FROM operational
-     ), hours AS (
-       SELECT unnest(ARRAY[9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 0, 1]) AS hour
-     ), hourly_counts AS (
-       SELECT day, hour, COUNT(*)::int AS transactions
-       FROM operational
-       GROUP BY day, hour
-     ), daily_cups AS (
-       SELECT o.day, SUM(ti.qty)::float8 AS cups
-       FROM operational o
-       JOIN transaction_items ti ON ti.transaction_id = o.transaction_id
-       JOIN menus m ON m.id = ti.menu_id
-       WHERE m.category IN ('Kopi', 'Non-kopi')
-       GROUP BY o.day
-     )
-     SELECT 'hourly' AS kind, to_char(d.day, 'YYYY-MM-DD') AS day,
-            h.hour, COALESCE(c.transactions, 0)::int AS transactions, NULL::float8 AS cups
-     FROM operating_days d
-     CROSS JOIN hours h
-     LEFT JOIN hourly_counts c ON c.day = d.day AND c.hour = h.hour
-     UNION ALL
-     SELECT 'daily' AS kind, to_char(d.day, 'YYYY-MM-DD') AS day,
-            NULL::int AS hour, NULL::int AS transactions, COALESCE(c.cups, 0)::float8 AS cups
-     FROM operating_days d
-     LEFT JOIN daily_cups c ON c.day = d.day
-     ORDER BY kind, day, hour`,
-    [from, to]
-  );
-  const hourly = [];
-  const daily = [];
-  for (const row of rows) {
-    if (row.kind === 'hourly') {
-      hourly.push({ date: row.day, hour: row.hour, transactions: num(row.transactions) });
-    } else {
-      daily.push({ date: row.day, cups: num(row.cups) });
-    }
-  }
-  return {
-    data_through: daily.length ? daily[daily.length - 1].date : null,
-    hourly,
-    daily,
-  };
-}
-
-module.exports = { summary, analytics, ingredientUsage, prediction, predictionHistory };
+module.exports = { summary, analytics, ingredientUsage, prediction };
