@@ -9,6 +9,7 @@ const ingredientController = require('./controllers/ingredient.controller');
 const app = express();
 app.use(cors());
 app.use(express.json());
+app.use('/api/v1/ai', require('./routes/ai.routes'));
 
 app.get('/api/v1/health', async (req, res) => {
   try {
