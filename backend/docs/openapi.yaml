@@ -464,10 +464,7 @@ paths:
                           type: string
                         unit:
                           type: string
-                          enum:
-                          - gram
-                          - ml
-                          - pcs
+                          enum: [gram, ml, pcs]
                         pack_size:
                           type: number
                           nullable: true
@@ -1414,9 +1411,7 @@ paths:
                           type: integer
                         status:
                           type: string
-                          enum:
-                          - AKTIF
-                          - BATAL
+                          enum: [AKTIF, BATAL]
                         category:
                           type: string
                         staff_name:
@@ -1473,10 +1468,7 @@ paths:
                   description: Wajib jika ingredient_id tidak dikirim.
                 unit:
                   type: string
-                  enum:
-                  - gram
-                  - ml
-                  - pcs
+                  enum: [gram, ml, pcs]
                 package_count:
                   type: integer
                   minimum: 1
@@ -1484,10 +1476,7 @@ paths:
                   type: number
                   exclusiveMinimum: true
                   minimum: 0
-              required:
-              - unit
-              - package_count
-              - pack_size
+              required: [unit, package_count, pack_size]
             example:
               ingredient_id: 3
               unit: ml
@@ -1606,9 +1595,7 @@ paths:
                           type: string
                         tracking_status:
                           type: string
-                          enum:
-                          - TERCATAT
-                          - SALDO_AWAL_DIBUTUHKAN
+                          enum: [TERCATAT, SALDO_AWAL_DIBUTUHKAN]
                         stock_quantity:
                           type: number
                           nullable: true
@@ -1738,14 +1725,8 @@ paths:
                   minimum: 0
                 unit:
                   type: string
-                  enum:
-                  - gram
-                  - ml
-                  - pcs
-              required:
-              - full_packages
-              - pack_size
-              - unit
+                  enum: [gram, ml, pcs]
+              required: [full_packages, pack_size, unit]
             example:
               full_packages: 4
               open_pack_remaining: 250
@@ -1926,22 +1907,23 @@ paths:
     get:
       tags:
       - Laporan
-      summary: Prediksi harian dari model Data Science
-      description: '**Akses:** Khusus admin. Diteruskan ke layanan prediksi Data Science (`/prediksi/mingguan`, basis `pencatatan_normal`). Ditangani di server; kunci tidak sampai ke browser. 503 bila layanan belum dikonfigurasi atau terlalu lama merespons, 502 bila responsnya tidak valid.'
+      summary: Prediksi 7 hari dari riwayat CSV dan database
+      description: '**Akses:** Khusus admin. Backend mengirim agregat transaksi selesai dari database ke API Data Science, yang menggabungkannya dengan CSV historis.'
       security:
       - bearerAuth: []
       parameters:
       - name: days
         in: query
+        required: false
+        description: Jumlah hari yang diprediksi
         schema:
           type: integer
           minimum: 1
           maximum: 14
           default: 7
-        description: Jumlah hari ke depan
       responses:
         '200':
-          description: Berhasil
+          description: Prediksi dari model Data Science
           content:
             application/json:
               schema:
@@ -1952,14 +1934,34 @@ paths:
                     example: success
                   data:
                     type: object
-                    description: Diteruskan dari layanan DS; `harian` berisi satu objek per hari prediksi.
+                    description: Prediksi dari CSV historis dan agregat transaksi database.
                     additionalProperties: true
                     properties:
+                      basis:
+                        type: string
+                        example: terkini
+                      data_source:
+                        type: string
+                        example: csv+database
+                      data_through:
+                        type: string
+                        format: date
+                      trained_through:
+                        type: string
+                        format: date
+                      total_gelas:
+                        type: number
                       harian:
                         type: array
                         items:
                           type: object
                           additionalProperties: true
+                      jam_ramai:
+                        type: array
+                        items:
+                          type: object
+                      model:
+                        type: object
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -1973,7 +1975,7 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         '503':
-          description: Layanan prediksi belum dikonfigurasi, mati, atau terlalu lama merespons
+          description: Layanan prediksi belum dikonfigurasi atau tidak tersedia
           content:
             application/json:
               schema:
