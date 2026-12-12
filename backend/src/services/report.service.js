@@ -2,6 +2,69 @@ const pool = require('../db/pool');
 
 const num = (v) => (v === null ? null : Number(v));
 
+async function predictionHistory() {
+  const { rows } = await pool.query(
+    `WITH completed AS (
+       SELECT v.transaction_id,
+              v.occurred_at AT TIME ZONE 'Asia/Makassar' AS local_occurred_at,
+              COALESCE(v.total_amount, 0)::float8 AS omzet_rp,
+              COALESCE(v.cups, 0)::float8 AS gelas,
+              COALESCE(items.qty_item, 0)::float8 AS qty_item
+       FROM v_transaction_totals v
+       LEFT JOIN (
+         SELECT transaction_id, SUM(qty)::float8 AS qty_item
+         FROM transaction_items
+         GROUP BY transaction_id
+       ) items ON items.transaction_id = v.transaction_id
+       WHERE v.status = 'SELESAI'
+     ), operational AS (
+       SELECT CASE
+                WHEN EXTRACT(HOUR FROM local_occurred_at)::int BETWEEN 1 AND 5
+                  THEN local_occurred_at::date - 1
+                ELSE local_occurred_at::date
+              END AS tanggal,
+              EXTRACT(HOUR FROM local_occurred_at)::int AS jam,
+              omzet_rp, gelas, qty_item
+       FROM completed
+     ), harian AS (
+       SELECT tanggal, COUNT(*)::int AS jumlah_struk,
+              SUM(gelas)::float8 AS gelas, SUM(qty_item)::float8 AS qty_item,
+              SUM(omzet_rp)::float8 AS omzet_rp
+       FROM operational
+       GROUP BY tanggal
+     ), per_jam AS (
+       SELECT tanggal, jam, COUNT(*)::int AS jumlah_struk,
+              SUM(qty_item)::float8 AS qty_item, SUM(omzet_rp)::float8 AS omzet_rp
+       FROM operational
+       WHERE jam = ANY(ARRAY[9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 0, 1])
+       GROUP BY tanggal, jam
+     )
+     SELECT (SELECT to_char(MIN(tanggal), 'YYYY-MM-DD') FROM operational) AS covered_from,
+            (SELECT to_char(MAX(tanggal), 'YYYY-MM-DD') FROM operational) AS data_through,
+            COALESCE(
+              (SELECT json_agg(json_build_object(
+                 'tanggal', to_char(tanggal, 'YYYY-MM-DD'),
+                 'jumlah_struk', jumlah_struk,
+                 'gelas', gelas,
+                 'qty_item', qty_item,
+                 'omzet_rp', omzet_rp
+               ) ORDER BY tanggal) FROM harian),
+              '[]'::json
+            ) AS harian,
+            COALESCE(
+              (SELECT json_agg(json_build_object(
+                 'tanggal', to_char(tanggal, 'YYYY-MM-DD'),
+                 'jam', jam,
+                 'jumlah_struk', jumlah_struk,
+                 'qty_item', qty_item,
+                 'omzet_rp', omzet_rp
+               ) ORDER BY tanggal, jam) FROM per_jam),
+              '[]'::json
+            ) AS per_jam`
+  );
+  return rows[0];
+}
+
 async function prediction({ days = 7 }) {
   const baseUrl = process.env.DATA_SCIENCE_API_URL;
   const apiKey = process.env.DATA_SCIENCE_API_KEY;
@@ -20,14 +83,16 @@ async function prediction({ days = 7 }) {
     throw error;
   }
   url.searchParams.set('hari', String(days));
-  url.searchParams.set('basis', 'pencatatan_normal');
 
+  const history = await predictionHistory();
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 20000);
   let response;
   try {
     response = await fetch(url, {
-      headers: { 'X-API-Key': apiKey },
+      method: 'POST',
+      headers: { 'X-API-Key': apiKey, 'Content-Type': 'application/json' },
+      body: JSON.stringify(history),
       signal: controller.signal,
     });
   } catch (err) {

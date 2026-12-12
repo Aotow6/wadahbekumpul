@@ -1,0 +1,25 @@
+id_bahan,nama_bahan,satuan,harga_beli_rp,isi_kemasan,data_status,sumber
+B01,Biji kopi,gram,195000,1000,ASLI,"Record owner: sheet Pengeluaran (nota), Kopi 1 kg Rp195.000 (Rp3.510 per 18 g di HPP Menu)"
+B02,Susu UHT,ml,22000,1000,ASLI,"Record owner: sheet Pengeluaran (nota), UHT Diamond 1000 ml 12 dus Rp264.000"
+B03,Gula aren,gram,68000,1000,ASLI,Record owner: sheet HPP Menu / hpp galang (Rp68/gram)
+B04,Gelas cup 14 oz + tutup,pcs,1400,1,ASLI,Record owner: sheet HPP Menu / hpp galang (Cup/Tutup Rp1.400)
+B05,Sedotan,pcs,50,1,ASLI,Record owner: sheet HPP Menu / hpp galang (Es/Straw Rp50)
+B06,Krimer bubuk,gram,42000,1000,ASLI,"Record owner: sheet Pengeluaran (nota), Creamer 1 kg Rp42.000"
+B07,Susu evaporasi,ml,46900,1000,ASLI,Record owner: sheet HPP Menu / hpp galang (Rp938 per 20 ml)
+B08,Susu kental manis,ml,32300,1000,ASLI,Record owner: sheet HPP Menu / hpp galang (Rp646 per 20 ml)
+B09,Caramel sauce,ml,135000,1000,ASLI,"Record owner: sheet Pengeluaran (nota), Bobaking Caramel Sauce Rp135.000"
+B10,Sirup caramel,ml,100000,1000,ASLI,Record owner: sheet HPP Menu / hpp galang (Rp500 per 5 ml)
+B11,Sirup vanila,ml,100000,1000,ASLI,Record owner: sheet HPP Menu / hpp galang (Rp1.500 per 15 ml)
+B12,Sirup pandan,ml,100000,1000,ASLI,Record owner: sheet HPP Menu / hpp galang (Rp1.000 per 10 ml)
+B13,Sirup peach,ml,100000,1000,ASLI,Record owner: sheet HPP Menu / hpp galang (Rp2.500 per 25 ml)
+B14,Bubuk red velvet,gram,86000,1000,ASLI,"Record owner: sheet Pengeluaran (nota), Red Velvet Rp86.000 (Rp1.290 per 15 g)"
+B15,Bubuk cokelat,gram,100000,1000,ASLI,"Record owner: sheet Pengeluaran (nota), Chocolate Base Rp100.000 (Rp1.500 per 15 g)"
+B16,Bubuk matcha,gram,132000,1000,ASLI,"Record owner: sheet Pengeluaran (nota), Matcha Rp132.000 (Rp2.244 per 17 g)"
+B17,Sprite,ml,11400,1000,ESTIMASI,"Record owner: sheet Pengeluaran (nota), Sprite Rp11.400; isi kemasan 1 liter diasumsikan"
+B18,Sunquick,ml,134560,1000,ESTIMASI,Diturunkan agar HPP Sparkline Orange = Rp6.296 (hpp galang)
+B19,Sirup pisang,ml,100000,1000,ASLI,"Record owner: sheet Pengeluaran (nota), Banana Rp76.000 per botol 760 ml (sama dengan sirup Roccia lain)"
+B20,Sirup butterscotch,ml,100000,1000,ESTIMASI,Estimasi tim DS: disamakan dengan sirup Roccia lain (Rp100/ml)
+B21,Air mineral,ml,20000,19000,ESTIMASI,Estimasi tim DS: air galon 19 liter
+B22,Cookies (titipan),pcs,6500,1,ESTIMASI,"Estimasi tim DS: camilan titipan, setoran sekitar 80% harga jual"
+B23,Kacang (titipan),pcs,4000,1,ESTIMASI,"Estimasi tim DS: camilan titipan, setoran sekitar 80% harga jual"
+B24,Tempe (titipan),pcs,4000,1,ESTIMASI,"Estimasi tim DS: camilan titipan, setoran sekitar 80% harga jual"

@@ -17,26 +17,28 @@ If you are developing a production application, we recommend using TypeScript wi
 
 ## Deploy APIs di Railway Free (tanpa kartu)
 
-`Ai_Engginer/busy-hours/` dan `Ai_Engginer/promo-recommender/` adalah dua service
-FastAPI terpisah. Branch deployment yang disiapkan adalah
+`Data_Science/`, `Ai_Engginer/busy-hours/`, dan
+`Ai_Engginer/promo-recommender/` adalah service FastAPI terpisah. Prediksi pada
+halaman Laporan memakai model Data Science dari `Data_Science/`. Branch deployment yang disiapkan adalah
 `deploy/railway-free-apis`.
 
 1. Buat project di Railway dan pilih plan **Free**. Jangan pilih/aktifkan plan
    berbayar.
-2. Buat dua service dari repository `Aotow6/wadahbekumpul`, branch
+2. Buat tiga service dari repository `Aotow6/wadahbekumpul`, branch
    `deploy/railway-free-apis`. Untuk masing-masing service, atur **Root Directory**
    sesuai tabel berikut; Railway akan memakai `Dockerfile` yang ada di folder itu.
 
    | Service | Root Directory |
    |---|---|
+   | `data-science-api` | `/Data_Science` |
    | `busy-hours-api` | `/Ai_Engginer/busy-hours` |
    | `promo-recommender-api` | `/Ai_Engginer/promo-recommender` |
 
-3. Isi **Variables** pada setiap service. Untuk keduanya, atur `CAFE_ADMIN_ID`,
+3. Isi **Variables** pada service AI Engineering: atur `CAFE_ADMIN_ID`,
    `CAFE_ADMIN_PIN`, dan `PROMO_API_KEY` menggunakan nilai rahasia milik server.
-   Buat nilai `PROMO_API_KEY` yang berbeda untuk masing-masing service. Pada
+   Buat nilai `PROMO_API_KEY` yang berbeda untuk tiap service. Pada
    `busy-hours-api`, tambahkan `GEMINI_API_KEY` jika ingin insight Gemini dan
-   `GEMINI_MODEL=gemini-3.5-flash-lite`. Keduanya sebaiknya memakai
+   `GEMINI_MODEL=gemini-3.5-flash-lite`. Kedua service itu sebaiknya memakai
    `TIMEZONE=Asia/Makassar`. Jangan commit atau mengirim secret ke frontend/chat.
 4. Di pengaturan **Networking** masing-masing service, pilih **Generate Domain**
    untuk mendapatkan URL publik `*.up.railway.app`.
@@ -44,6 +46,12 @@ FastAPI terpisah. Branch deployment yang disiapkan adalah
    `X-API-Key` dengan key milik service terkait:
    - Busy Hours: `/api/v1/forecast/busy-hours`
    - Rekomendasi promo: `/api/v1/promos/recommendations?source=summary`
+
+6. Atur `DATA_SCIENCE_API_KEY` di service `data-science-api` dan backend dengan
+   nilai rahasia yang sama. Pada backend aplikasi web, atur `DATA_SCIENCE_API_URL`
+   ke domain `data-science-api`. Halaman Laporan hanya memakai model Data Science.
+   API ini membaca data dan artefak di folder `Data_Science/`; perbarui CSV sumber
+   serta artefak model tersebut untuk memperbarui prediksi.
 
 Railway Free mencantumkan kredit penggunaan $5/bulan dan batas 0,5 GB RAM per
 service. Service dapat tidur setelah beberapa menit tanpa aktivitas dan request
