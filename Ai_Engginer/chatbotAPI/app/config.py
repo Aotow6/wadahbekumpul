@@ -12,6 +12,7 @@ load_dotenv()
 @dataclass(frozen=True)
 class Settings:
     cafe_api_base_url: str = "https://wadahbekumpul.vercel.app/api/v1"
+    business_name: str = "Wadah Bekumpul"
     cafe_admin_id: int | None = None
     cafe_admin_pin: str | None = None
     database_url: str | None = None
@@ -28,6 +29,7 @@ class Settings:
         admin_id = os.getenv("CAFE_ADMIN_ID")
         return cls(
             cafe_api_base_url=os.getenv("CAFE_API_BASE_URL", cls.cafe_api_base_url),
+            business_name=os.getenv("BUSINESS_NAME", cls.business_name),
             cafe_admin_id=int(admin_id) if admin_id else None,
             cafe_admin_pin=os.getenv("CAFE_ADMIN_PIN") or None,
             database_url=os.getenv("DATABASE_URL") or None,

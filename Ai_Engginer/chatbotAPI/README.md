@@ -62,6 +62,10 @@ Kunci Gemini dan chatbot hanya disimpan di environment server.
 `MAX_CONTEXT_DAYS=180` dapat diatur di environment untuk membatasi rentang
 maksimum data yang diproses.
 
+`BUSINESS_NAME` mengatur nama bisnis yang ditampilkan pada system instruction
+Gemini. Riwayat percakapan dapat dikirim sebagai `history` (maksimal 10 giliran)
+agar pertanyaan lanjutan tetap memahami rujukan.
+
 ## Menggunakan database Neon langsung
 
 Chatbot API dapat membaca menu dan transaksi langsung dari Neon. Isi
@@ -87,6 +91,22 @@ memuat driver `psycopg[binary]`.
 Karena konteks seluruh tabel dapat berukuran besar, pertahankan
 `HTTP_TIMEOUT=60` untuk layanan Gemini. Untuk rentang 180 hari, proses
 pengambilan data Neon dan pembuatan konteks dapat membutuhkan waktu lebih lama.
+
+## Test
+
+```powershell
+python -m pytest -q
+```
+
+Test mencakup retrieval menu ready, fuzzy match typo, produk tidak ditemukan,
+riwayat percakapan, fallback Gemini, retry, dan kompatibilitas respons API.
+
+Contoh uji manual:
+
+- `menu apa saja yang ready dijual` -> daftar menu dengan stok/availability aktif.
+- `harga dari kopi nakal berapa` -> harga Kopi Nakal dari data.
+- `harga kopi nakl` -> tetap menemukan Kopi Nakal lewat fuzzy match.
+- `harga kopi tidak ada` -> tidak menemukan + saran produk terdekat.
 
 ## Deploy
 

@@ -23,10 +23,16 @@ from .service import ChatService
 log = logging.getLogger("cafe-chatbot")
 
 
+class HistoryTurn(BaseModel):
+    role: Literal["user", "assistant"]
+    text: str = Field(min_length=1, max_length=2000)
+
+
 class ChatRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
     days: int = Field(default=180, ge=1, le=180)
     as_of: date | None = None
+    history: list[HistoryTurn] | None = None
 
 
 class ChatResponse(BaseModel):
@@ -140,6 +146,7 @@ def create_app(
             body.question,
             body.days,
             body.as_of,
+            [turn.model_dump() for turn in body.history] if body.history else None,
         )
 
     return app

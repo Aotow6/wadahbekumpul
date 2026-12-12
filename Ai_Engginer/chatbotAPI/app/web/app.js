@@ -8,6 +8,7 @@ const clearButton = document.querySelector("#clear-chat");
 const questionCount = document.querySelector("#question-count");
 
 const initialMessage = messages.innerHTML;
+const conversationHistory = [];
 
 function addMessage(text, kind, meta = "") {
   const article = document.createElement("article");
@@ -46,6 +47,7 @@ questionInput.addEventListener("input", () => {
 
 clearButton.addEventListener("click", () => {
   messages.innerHTML = initialMessage;
+  conversationHistory.length = 0;
   questionInput.focus();
 });
 
@@ -78,7 +80,11 @@ form.addEventListener("submit", async (event) => {
         "Content-Type": "application/json",
         "X-API-Key": apiKey,
       },
-      body: JSON.stringify({ question, days: Number(daysInput.value) }),
+      body: JSON.stringify({
+        question,
+        days: Number(daysInput.value),
+        history: conversationHistory.slice(-10),
+      }),
     });
     const result = await response.json().catch(() => ({}));
     typing.remove();
@@ -93,6 +99,13 @@ form.addEventListener("submit", async (event) => {
       : "";
     const meta = `${result.intent} · ${result.rute} · confidence ${result.confidence} · ${result.source}${periodText}`;
     addMessage(result.answer || "Tidak ada jawaban.", "assistant", meta);
+    conversationHistory.push(
+      { role: "user", text: question },
+      { role: "assistant", text: result.answer || "" },
+    );
+    if (conversationHistory.length > 10) {
+      conversationHistory.splice(0, conversationHistory.length - 10);
+    }
   } catch (error) {
     typing.remove();
     addMessage(error.message || "Tidak dapat menghubungi API chatbot.", "error");

@@ -3,7 +3,7 @@ from datetime import date, timedelta
 
 from app.config import Settings
 from app.gemini import GeminiApiError
-from app.service import ChatService, _summary_counts
+from app.service import ChatService, _retrieve_context, _summary_counts, fallback_assist
 
 
 class FakeCafe:
@@ -45,7 +45,7 @@ class FakeGemini:
         self.context = context
         return "Kopi Susu paling banyak terjual."
 
-    async def assist(self, question, context):
+    async def assist(self, question, context, history=None):
         self.question = question
         self.context = context
         return {
@@ -54,6 +54,55 @@ class FakeGemini:
             "confidence": 0.9,
             "alasan": "Pertanyaan tentang status pesanan.",
             "rute": "alur_pemesanan",
+        }
+
+
+class ProductCafe:
+    async def get_menus(self):
+        return [
+            {
+                "name": "Kopi Nakal",
+                "category": "Kopi",
+                "price": 18000,
+                "available": True,
+                "stock": 24,
+            },
+            {
+                "name": "Es Teh",
+                "category": "Minuman",
+                "price": 6000,
+                "available": False,
+                "stock": 0,
+            },
+            {
+                "name": "Kopi Susu",
+                "category": "Kopi",
+                "price": 12000,
+                "available": True,
+                "stock": 5,
+            },
+        ]
+
+    async def get_transactions(self, day):
+        return []
+
+
+class CapturingGemini:
+    def __init__(self):
+        self.calls = 0
+        self.context = None
+        self.history = None
+
+    async def assist(self, question, context, history=None):
+        self.calls += 1
+        self.context = context
+        self.history = history
+        return {
+            "answer": "Jawaban berdasarkan data.",
+            "intent": "tanya_produk",
+            "confidence": 0.9,
+            "alasan": "Pertanyaan produk.",
+            "rute": "rag",
         }
 
 
@@ -129,7 +178,7 @@ def test_context_includes_monthly_transaction_analytics():
 
 def test_assist_returns_transparent_fallback_when_gemini_fails():
     class FailingGemini:
-        async def assist(self, question, context):
+        async def assist(self, question, context, history=None):
             raise GeminiApiError("Layanan Gemini tidak tersedia.", 503)
 
     async def run():
@@ -142,3 +191,75 @@ def test_assist_returns_transparent_fallback_when_gemini_fails():
         assert "Gemini tidak tersedia" in result["warning"]
 
     asyncio.run(run())
+
+
+def test_ready_menu_retrieval_excludes_sold_out_items():
+    async def run():
+        gemini = CapturingGemini()
+        service = ChatService(ProductCafe(), gemini, Settings(timezone="Asia/Makassar"))
+        await service.assist("menu apa saja yang ready dijual", days=1)
+
+        names = [menu["name"] for menu in gemini.context["menus"]]
+        assert names == ["Kopi Nakal", "Kopi Susu"]
+        assert "Es Teh" not in names
+
+    asyncio.run(run())
+
+
+def test_fuzzy_product_retrieval_matches_typo():
+    context = {
+        "period": {"start": "2026-01-01", "end": "2026-01-01", "days": 1},
+        "menus": [
+            {"name": "Kopi Nakal", "price": 18000, "available": True, "stock": 24},
+            {"name": "Es Teh", "price": 6000, "available": True, "stock": 10},
+        ],
+    }
+    retrieved, count = _retrieve_context("harga kopi nakl berapa", context)
+
+    assert count == 1
+    assert retrieved["menus"][0]["name"] == "Kopi Nakal"
+
+
+def test_missing_product_returns_contextual_fallback_without_gemini_call():
+    async def run():
+        gemini = CapturingGemini()
+        service = ChatService(ProductCafe(), gemini, Settings(timezone="Asia/Makassar"))
+        result = await service.assist("harga kopi tidak ada", days=1)
+
+        assert result["source"] == "fallback"
+        assert "tidak menemukan" in result["answer"].lower()
+        assert "Kopi Nakal" in result["answer"]
+        assert gemini.calls == 0
+
+    asyncio.run(run())
+
+
+def test_follow_up_history_is_sent_to_gemini_and_used_for_retrieval():
+    async def run():
+        gemini = CapturingGemini()
+        service = ChatService(ProductCafe(), gemini, Settings(timezone="Asia/Makassar"))
+        history = [{"role": "user", "text": "menu apa saja yang ready"}]
+        await service.assist("kalau yang es?", days=1, history=history)
+
+        assert gemini.history == history
+        assert [menu["name"] for menu in gemini.context["menus"]] == ["Es Teh"]
+
+    asyncio.run(run())
+
+
+def test_fallback_answers_are_distinct_and_never_leak_internal_instruction():
+    context = {
+        "menus": [
+            {"name": "Kopi Nakal", "price": 18000, "available": True, "stock": 24},
+            {"name": "Es Teh", "price": 6000, "available": False, "stock": 0},
+        ]
+    }
+
+    ready = fallback_assist("menu apa saja yang ready", context)["answer"]
+    price = fallback_assist("harga kopi nakal berapa", context)["answer"]
+    missing = fallback_assist("harga kopi tidak ada", context)["answer"]
+
+    assert ready != price
+    assert price != missing
+    assert "Cek data produk yang tersedia" not in ready + price + missing
+    assert "Kopi Nakal harganya Rp18.000" in price

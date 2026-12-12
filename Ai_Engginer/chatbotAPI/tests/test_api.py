@@ -13,9 +13,13 @@ class FakeCafe:
 
 
 class FakeGemini:
-    async def assist(self, question, context):
+    def __init__(self):
+        self.history = None
+
+    async def assist(self, question, context, history=None):
         assert question == "Bagaimana cara menangani barang rusak?"
         assert context["menus"][0]["name"] == "Kopi Susu"
+        self.history = history
         return {
             "answer": "Catat masalah, nomor pesanan, dan bukti, lalu teruskan ke pemilik usaha.",
             "intent": "keluhan",
@@ -26,10 +30,11 @@ class FakeGemini:
 
 
 def test_chat_endpoint_requires_key_and_returns_classification():
+    gemini = FakeGemini()
     app = create_app(
         settings=Settings(chatbot_api_key="secret", timezone="Asia/Makassar"),
         cafe_client=FakeCafe(),
-        gemini_client=FakeGemini(),
+        gemini_client=gemini,
     )
     with TestClient(app) as client:
         page = client.get("/")
@@ -50,9 +55,11 @@ def test_chat_endpoint_requires_key_and_returns_classification():
                 "question": "Bagaimana cara menangani barang rusak?",
                 "days": 180,
                 "as_of": "2026-12-11",
+                "history": [{"role": "user", "text": "Pesanan sebelumnya"}],
             },
         )
         assert response.status_code == 200
+        assert gemini.history == [{"role": "user", "text": "Pesanan sebelumnya"}]
         assert response.json() == {
             "answer": "Catat masalah, nomor pesanan, dan bukti, lalu teruskan ke pemilik usaha.",
             "intent": "keluhan",
