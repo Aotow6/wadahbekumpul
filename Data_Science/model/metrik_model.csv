@@ -1,0 +1,16 @@
+model,MAE_CV_latih,MAE_uji,RMSE_uji,tepat_jam_puncak_top3_pct,tugas,ambang_peluang,F1_CV_latih,Precision_uji,Recall_uji,F1_uji,ROC-AUC_uji,PR-AUC_uji,total_prediksi,total_aktual
+Baseline: rata-rata keseluruhan,1.5052,1.138,1.4166,0.0,Regresi: struk per jam,,,,,,,,,
+Baseline: rata-rata historis jam x tipe hari,1.1558,0.9666,1.5158,36.3636,Regresi: struk per jam,,,,,,,,,
+Linear Regression (Ridge),1.2593,0.9693,1.5101,36.3636,Regresi: struk per jam,,,,,,,,,
+Poisson Regression,1.3821,1.0415,1.5122,36.3636,Regresi: struk per jam,,,,,,,,,
+Random Forest,1.341,1.1019,1.7163,36.3636,Regresi: struk per jam,,,,,,,,,
+Gradient Boosting (Poisson),1.3141,0.9143,1.535,36.3636,Regresi: struk per jam,,,,,,,,,
+Baseline: aturan jam 20.00-23.59,,,,,Klasifikasi: jam ramai,0.5,0.474,0.1458,0.7778,0.2456,0.7838,0.1232,,
+Logistic Regression,,,,,Klasifikasi: jam ramai,0.65,0.4431,0.119,0.5556,0.1961,0.8217,0.1341,,
+Random Forest,,,,,Klasifikasi: jam ramai,0.65,0.4459,0.1667,0.5556,0.2564,0.8387,0.2192,,
+Gradient Boosting,,,,,Klasifikasi: jam ramai,0.6,0.4246,0.1304,0.6667,0.2182,0.8436,0.1795,,
+Baseline: rata-rata 7 hari terakhir,14.1286,10.7738,13.2314,,Forecasting: gelas per hari,,,,,,,,224.8571,211.0
+Baseline: hari yang sama minggu lalu,19.2,12.1667,15.1932,,Forecasting: gelas per hari,,,,,,,,239.0,211.0
+Baseline: rata-rata per hari (Senin..Minggu),11.5457,11.5823,13.8681,,Forecasting: gelas per hari,,,,,,,,303.3095,211.0
+Linear Regression (Ridge),10.7457,17.2962,20.4664,,Forecasting: gelas per hari,,,,,,,,418.554,211.0
+Random Forest,10.2084,14.6998,18.0639,,Forecasting: gelas per hari,,,,,,,,378.2503,211.0

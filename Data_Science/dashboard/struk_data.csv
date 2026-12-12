@@ -1,0 +1,907 @@
+no_struk,kasir,tanggal,hari,waktu,metode_bayar,jenis,nominal_kotor_rp,keterangan,rincian_menu,kategori_struk,jumlah_item,jam,nominal_bersih_rp,jam_tidak_pasti,shift,flag_struk_besar,tanggal_struk
+#1-0001,Kasir 1,2026-08-31,Senin,01:05,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,1,15000,0,Sore,0,2026-09-01
+#1-0002,Kasir 1,2026-08-31,Senin,01:06,Tunai,Penjualan,15000,,1x Vanilla,non coffe,1,1,15000,0,Sore,0,2026-09-01
+#1-0003,Kasir 1,2026-09-01,Selasa,16:38,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,16,15000,0,Pagi,0,2026-09-01
+#1-0004,Kasir 1,2026-09-03,Kamis,22:09,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,22,15000,0,Sore,0,2026-09-03
+#1-0005,Kasir 1,2026-09-03,Kamis,22:39,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,22,15000,0,Sore,0,2026-09-03
+#1-0006,Kasir 1,2026-09-04,Jumat,16:15,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,16,15000,0,Pagi,0,2026-09-04
+#1-0007,Kasir 1,2026-09-04,Jumat,16:19,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,16,15000,0,Pagi,0,2026-09-04
+#1-0008,Kasir 1,2026-09-04,Jumat,16:23,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,16,15000,0,Pagi,0,2026-09-04
+#1-0009,Kasir 1,2026-09-04,Jumat,16:24,Tunai,Penjualan,30000,,"1x Chocoo, 1x Salted Caramel",Campuran,2,16,30000,0,Pagi,0,2026-09-04
+#1-0010,Kasir 1,2026-09-04,Jumat,16:34,Tunai,Penjualan,30000,,"1x Salted Caramel, 1x Kopi Pandan",coffe,2,16,30000,0,Pagi,0,2026-09-04
+#1-0011,Kasir 1,2026-09-04,Jumat,16:44,Tunai,Penjualan,30000,,"1x Kopi Aren, 1x Kopi Pandan",coffe,2,16,30000,0,Pagi,0,2026-09-04
+#1-0012,Kasir 1,2026-09-04,Jumat,16:52,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,16,15000,0,Pagi,0,2026-09-04
+#1-0013,Kasir 1,2026-09-04,Jumat,17:27,QRIS,Penjualan,15000,,1x Kopi Signature,coffe,1,17,15000,0,Pagi,0,2026-09-04
+#1-0014,Kasir 1,2026-09-04,Jumat,17:51,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,17,15000,0,Pagi,0,2026-09-04
+#1-0015,Kasir 1,2026-09-04,Jumat,18:00,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,18,15000,0,Sore,0,2026-09-04
+#1-0016,Kasir 1,2026-09-04,Jumat,18:56,Tunai,Penjualan,12000,,1x Americano,coffe,1,18,12000,0,Sore,0,2026-09-04
+#1-0017,Kasir 1,2026-09-04,Jumat,19:06,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,19,15000,0,Sore,0,2026-09-04
+#1-0018,Kasir 1,2026-09-04,Jumat,19:08,Tunai,Penjualan,75000,,"1x Matcha, 1x Banana Coffe, 2x Kopi Signature, 1x Chocoo",Campuran,5,19,75000,0,Sore,0,2026-09-04
+#1-0019,Kasir 1,2026-09-04,Jumat,19:34,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,19,15000,0,Sore,0,2026-09-04
+#1-0020,Kasir 1,2026-09-04,Jumat,19:41,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,19,15000,0,Sore,0,2026-09-04
+#1-0021,Kasir 1,2026-09-04,Jumat,19:50,Tunai,Penjualan,15000,,1x Red Velvet,non coffe,1,19,15000,0,Sore,0,2026-09-04
+#1-0022,Kasir 1,2026-09-04,Jumat,19:53,QRIS,Penjualan,30000,,"1x Salted Caramel, 1x Matcha",Campuran,2,19,30000,0,Sore,0,2026-09-04
+#1-0023,Kasir 1,2026-09-04,Jumat,20:31,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,20,15000,0,Sore,0,2026-09-04
+#1-0024,Kasir 1,2026-09-04,Jumat,20:44,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,20,15000,0,Sore,0,2026-09-04
+#1-0025,Kasir 1,2026-09-04,Jumat,21:02,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,21,15000,0,Sore,0,2026-09-04
+#1-0026,Kasir 1,2026-09-04,Jumat,22:22,Tunai,Penjualan,60000,,"1x Matcha, 1x Chocoo, 1x Kopi Aren, 1x Red Velvet",Campuran,4,22,60000,0,Sore,0,2026-09-04
+#1-0027,Kasir 1,2026-09-04,Jumat,22:22,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,22,15000,0,Sore,0,2026-09-04
+#1-0028,Kasir 1,2026-09-04,Jumat,22:23,Tunai,Penjualan,12000,,1x Americano,coffe,1,22,12000,0,Sore,0,2026-09-04
+#1-0029,Kasir 1,2026-09-04,Jumat,22:41,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,22,15000,0,Sore,0,2026-09-04
+#1-0030,Kasir 1,2026-09-04,Jumat,22:41,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,22,15000,0,Sore,0,2026-09-04
+#1-0031,Kasir 1,2026-09-04,Jumat,22:53,Tunai,Penjualan,30000,,"1x Kopi Signature, 1x Chocoo",Campuran,2,22,30000,0,Sore,0,2026-09-04
+#1-0032,Kasir 1,2026-09-04,Jumat,22:54,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,22,15000,0,Sore,0,2026-09-04
+#1-0033,Kasir 1,2026-09-04,Jumat,23:05,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,23,15000,0,Sore,0,2026-09-04
+#1-0034,Kasir 1,2026-09-04,Jumat,23:15,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,23,15000,0,Sore,0,2026-09-04
+#1-0035,Kasir 1,2026-09-04,Jumat,23:47,QRIS,Penjualan,15000,,1x Salted Caramel,coffe,1,23,15000,0,Sore,0,2026-09-04
+#1-0036,Kasir 1,2026-09-04,Jumat,23:48,Tunai,Penjualan,30000,,"1x Chocoo, 1x Kopi Cream",Campuran,2,23,30000,0,Sore,0,2026-09-04
+#1-0037,Kasir 1,2026-09-05,Sabtu,17:25,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,17,15000,0,Pagi,0,2026-09-05
+#1-0038,Kasir 1,2026-09-05,Sabtu,19:04,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,19,15000,0,Sore,0,2026-09-05
+#1-0039,Kasir 1,2026-09-05,Sabtu,19:08,Tunai,Penjualan,30000,,"1x Kopi Aren, 1x Kopi Signature",coffe,2,19,30000,0,Sore,0,2026-09-05
+#1-0040,Kasir 1,2026-09-05,Sabtu,20:25,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,20,15000,0,Sore,0,2026-09-05
+#1-0041,Kasir 1,2026-09-05,Sabtu,20:35,Tunai,Penjualan,12000,,1x Americano,coffe,1,20,12000,0,Sore,0,2026-09-05
+#1-0042,Kasir 1,2026-09-05,Sabtu,20:54,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,20,15000,0,Sore,0,2026-09-05
+#1-0043,Kasir 1,2026-09-05,Sabtu,20:56,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,20,15000,0,Sore,0,2026-09-05
+#1-0044,Kasir 1,2026-09-05,Sabtu,21:12,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,21,15000,0,Sore,0,2026-09-05
+#1-0045,Kasir 1,2026-09-05,Sabtu,21:14,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,21,15000,0,Sore,0,2026-09-05
+#1-0046,Kasir 1,2026-09-05,Sabtu,21:15,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,21,15000,0,Sore,0,2026-09-05
+#1-0047,Kasir 1,2026-09-05,Sabtu,21:21,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,21,15000,0,Sore,0,2026-09-05
+#1-0048,Kasir 1,2026-09-05,Sabtu,21:25,Tunai,Penjualan,15000,,1x Red Velvet,non coffe,1,21,15000,0,Sore,0,2026-09-05
+#1-0049,Kasir 1,2026-09-05,Sabtu,21:30,Tunai,Penjualan,15000,,1x Red Velvet,non coffe,1,21,15000,0,Sore,0,2026-09-05
+#1-0050,Kasir 1,2026-09-05,Sabtu,22:02,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,22,15000,0,Sore,0,2026-09-05
+#1-0051,Kasir 1,2026-09-05,Sabtu,22:05,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,22,15000,0,Sore,0,2026-09-05
+#1-0052,Kasir 1,2026-09-05,Sabtu,22:23,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,22,15000,0,Sore,0,2026-09-05
+#1-0053,Kasir 1,2026-09-05,Sabtu,22:24,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,22,15000,0,Sore,0,2026-09-05
+#1-0054,Kasir 1,2026-09-05,Sabtu,22:42,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,22,15000,0,Sore,0,2026-09-05
+#1-0055,Kasir 1,2026-09-05,Sabtu,22:56,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,22,15000,0,Sore,0,2026-09-05
+#1-0056,Kasir 1,2026-09-05,Sabtu,23:27,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,23,15000,0,Sore,0,2026-09-05
+#1-0057,Kasir 1,2026-09-05,Sabtu,23:47,Tunai,Penjualan,30000,,"1x Chocoo, 1x Kopi Cream",Campuran,2,23,30000,0,Sore,0,2026-09-05
+#1-0058,Kasir 1,2026-09-05,Sabtu,00:07,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,0,15000,0,Sore,0,2026-09-06
+#1-0059,Kasir 1,2026-09-05,Sabtu,00:10,Tunai,Penjualan,12000,,1x Americano,coffe,1,0,12000,0,Sore,0,2026-09-06
+#1-0060,Kasir 1,2026-09-06,Minggu,10:11,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,10,15000,0,Pagi,0,2026-09-06
+#1-0061,Kasir 1,2026-09-06,Minggu,10:55,Tunai,Penjualan,30000,,"1x Salted Caramel, 1x Kopi Cream",coffe,2,10,30000,0,Pagi,0,2026-09-06
+#1-0062,Kasir 1,2026-09-06,Minggu,12:23,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,12,15000,0,Pagi,0,2026-09-06
+#1-0063,Kasir 1,2026-09-06,Minggu,14:00,Tunai,Penjualan,12000,,1x Americano,coffe,1,14,12000,0,Pagi,0,2026-09-06
+#1-0064,Kasir 1,2026-09-06,Minggu,14:40,Tunai,Penjualan,30000,,"1x Salted Caramel, 1x Kopi Pandan",coffe,2,14,30000,0,Pagi,0,2026-09-06
+#1-0065,Kasir 1,2026-09-06,Minggu,15:08,QRIS,Penjualan,15000,,1x Kopi Aren,coffe,1,15,15000,0,Pagi,0,2026-09-06
+#1-0066,Kasir 1,2026-09-06,Minggu,15:42,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,15,15000,0,Pagi,0,2026-09-06
+#1-0067,Kasir 1,2026-09-06,Minggu,16:53,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,16,15000,0,Pagi,0,2026-09-06
+#1-0068,Kasir 1,2026-09-06,Minggu,18:05,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,18,15000,0,Sore,0,2026-09-06
+#1-0069,Kasir 1,2026-09-06,Minggu,18:20,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,18,15000,0,Sore,0,2026-09-06
+#2-0001,Kasir 2,2026-09-06,Minggu,19:12,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,19,15000,0,Sore,0,2026-09-06
+#2-0002,Kasir 2,2026-09-06,Minggu,19:25,Tunai,Penjualan,30000,,"1x Kopi Signature, 1x Kopi Aren",coffe,2,19,30000,0,Sore,0,2026-09-06
+#2-0003,Kasir 2,2026-09-06,Minggu,20:51,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,20,15000,0,Sore,0,2026-09-06
+#2-0004,Kasir 2,2026-09-06,Minggu,20:52,QRIS,Penjualan,15000,,1x Kopi Aren,coffe,1,20,15000,0,Sore,0,2026-09-06
+#2-0005,Kasir 2,2026-09-06,Minggu,21:39,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,21,15000,0,Sore,0,2026-09-06
+#2-0006,Kasir 2,2026-09-06,Minggu,23:34,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,23,15000,0,Sore,0,2026-09-06
+#2-0007,Kasir 2,2026-09-07,Senin,11:38,Tunai,Penjualan,15000,,1x Banana Coffe,coffe,1,11,15000,0,Pagi,0,2026-09-07
+#2-0010,Kasir 2,2026-09-07,Senin,13:18,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,13,15000,0,Pagi,0,2026-09-07
+#2-0009,Kasir 2,2026-09-07,Senin,13:18,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,13,15000,0,Pagi,0,2026-09-07
+#2-0008,Kasir 2,2026-09-07,Senin,13:18,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,13,15000,0,Pagi,0,2026-09-07
+#2-0011,Kasir 2,2026-09-07,Senin,13:44,Tunai,Penjualan,30000,,"1x Kopi Signature, 1x Banana Coffe",coffe,2,13,30000,0,Pagi,0,2026-09-07
+#2-0012,Kasir 2,2026-09-07,Senin,15:28,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,15,15000,0,Pagi,0,2026-09-07
+#2-0013,Kasir 2,2026-09-07,Senin,18:13,Tunai,Penjualan,30000,,"1x Red Velvet, 1x Kopi Signature",Campuran,2,18,30000,0,Sore,0,2026-09-07
+#1-0070,Kasir 1,2026-09-07,Senin,19:05,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,19,15000,0,Sore,0,2026-09-07
+#1-0071,Kasir 1,2026-09-07,Senin,19:10,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,19,15000,0,Sore,0,2026-09-07
+#1-0072,Kasir 1,2026-09-07,Senin,19:56,Tunai,Penjualan,35000,,"1x Tempe, 1x Red Velvet, 1x Matcha",Campuran,3,19,35000,0,Sore,0,2026-09-07
+#1-0073,Kasir 1,2026-09-07,Senin,20:25,QRIS,Penjualan,15000,,1x Chocoo,non coffe,1,20,15000,0,Sore,0,2026-09-07
+#1-0074,Kasir 1,2026-09-07,Senin,20:35,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,20,15000,0,Sore,0,2026-09-07
+#1-0075,Kasir 1,2026-09-07,Senin,20:36,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,20,15000,0,Sore,0,2026-09-07
+#1-0076,Kasir 1,2026-09-07,Senin,20:37,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,20,15000,0,Sore,0,2026-09-07
+#1-0077,Kasir 1,2026-09-07,Senin,21:31,Tunai,Penjualan,30000,,"1x Kopi Cream, 1x Salted Caramel",coffe,2,21,30000,0,Sore,0,2026-09-07
+#1-0078,Kasir 1,2026-09-07,Senin,21:40,Tunai,Penjualan,15000,,1x Banana Coffe,coffe,1,21,15000,0,Sore,0,2026-09-07
+#1-0079,Kasir 1,2026-09-07,Senin,21:49,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,21,15000,0,Sore,0,2026-09-07
+#1-0080,Kasir 1,2026-09-07,Senin,22:07,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,22,15000,0,Sore,0,2026-09-07
+#1-0081,Kasir 1,2026-09-07,Senin,22:08,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,22,15000,0,Sore,0,2026-09-07
+#1-0082,Kasir 1,2026-09-07,Senin,22:44,Tunai,Penjualan,30000,,"1x Kopi Cream, 1x Kopi Signature",coffe,2,22,30000,0,Sore,0,2026-09-07
+#1-0083,Kasir 1,2026-09-07,Senin,22:49,Tunai,Penjualan,30000,,"1x Banana Coffe, 1x Red Velvet",Campuran,2,22,30000,0,Sore,0,2026-09-07
+#1-0084,Kasir 1,2026-09-07,Senin,22:51,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,22,15000,0,Sore,0,2026-09-07
+#1-0085,Kasir 1,2026-09-07,Senin,22:53,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,22,15000,0,Sore,0,2026-09-07
+#2-0014,Kasir 2,2026-09-08,Selasa,10:47,Tunai,Penjualan,15000,,1x Vanilla,non coffe,1,10,15000,0,Pagi,0,2026-09-08
+#2-0015,Kasir 2,2026-09-08,Selasa,13:04,Tunai,Penjualan,12000,,1x Americano,coffe,1,13,12000,0,Pagi,0,2026-09-08
+#2-0016,Kasir 2,2026-09-08,Selasa,13:05,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,13,15000,0,Pagi,0,2026-09-08
+#2-0017,Kasir 2,2026-09-08,Selasa,13:05,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,13,15000,0,Pagi,0,2026-09-08
+#2-0019,Kasir 2,2026-09-08,Selasa,14:08,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,14,15000,0,Pagi,0,2026-09-08
+#2-0018,Kasir 2,2026-09-08,Selasa,14:08,Tunai,Penjualan,5000,,1x Kacang,makanan,1,14,5000,0,Pagi,0,2026-09-08
+#2-0020,Kasir 2,2026-09-08,Selasa,14:40,Tunai,Penjualan,15000,,1x Red Velvet,non coffe,1,14,15000,0,Pagi,0,2026-09-08
+#2-0021,Kasir 2,2026-09-08,Selasa,14:48,Tunai,Penjualan,12000,,1x Americano,coffe,1,14,12000,0,Pagi,0,2026-09-08
+#2-0022,Kasir 2,2026-09-08,Selasa,14:48,Tunai,Penjualan,30000,,"1x Chocoo, 1x Kopi Vanilla",Campuran,2,14,30000,0,Pagi,0,2026-09-08
+#1-0086,Kasir 1,2026-09-08,Selasa,19:09,Tunai,Penjualan,45000,,"1x Kopi Signature, 2x Chocoo",Campuran,3,19,45000,0,Sore,0,2026-09-08
+#1-0087,Kasir 1,2026-09-08,Selasa,19:39,Tunai,Penjualan,15000,,1x Kopi Pandan,coffe,1,19,15000,0,Sore,0,2026-09-08
+#1-0088,Kasir 1,2026-09-08,Selasa,20:01,Tunai,Penjualan,30000,,"1x Chocoo, 1x Red Velvet",non coffe,2,20,30000,0,Sore,0,2026-09-08
+#1-0089,Kasir 1,2026-09-08,Selasa,20:11,Tunai,Penjualan,45000,,3x Kopi Vanilla,coffe,3,20,45000,0,Sore,0,2026-09-08
+#1-0090,Kasir 1,2026-09-08,Selasa,20:26,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,20,15000,0,Sore,0,2026-09-08
+#1-0091,Kasir 1,2026-09-08,Selasa,20:37,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,20,15000,0,Sore,0,2026-09-08
+#1-0092,Kasir 1,2026-09-08,Selasa,20:43,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,20,15000,0,Sore,0,2026-09-08
+#1-0093,Kasir 1,2026-09-08,Selasa,20:48,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,20,15000,0,Sore,0,2026-09-08
+#1-0094,Kasir 1,2026-09-08,Selasa,21:48,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,21,15000,0,Sore,0,2026-09-08
+#1-0095,Kasir 1,2026-09-08,Selasa,21:53,Tunai,Penjualan,30000,,"1x Kopi Vanilla, 1x Butterscotch",coffe,2,21,30000,0,Sore,0,2026-09-08
+#1-0096,Kasir 1,2026-09-08,Selasa,21:54,Tunai,Penjualan,30000,,"1x Salted Caramel, 1x Matcha",Campuran,2,21,30000,0,Sore,0,2026-09-08
+#1-0097,Kasir 1,2026-09-08,Selasa,22:00,Tunai,Penjualan,12000,,1x Americano,coffe,1,22,12000,0,Sore,0,2026-09-08
+#1-0098,Kasir 1,2026-09-08,Selasa,22:02,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,22,15000,0,Sore,0,2026-09-08
+#1-0100,Kasir 1,2026-09-08,Selasa,22:12,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,22,15000,0,Sore,0,2026-09-08
+#1-0099,Kasir 1,2026-09-08,Selasa,22:12,QRIS,Penjualan,15000,,1x Kopi Pandan,coffe,1,22,15000,0,Sore,0,2026-09-08
+#1-0101,Kasir 1,2026-09-08,Selasa,22:21,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,22,15000,0,Sore,0,2026-09-08
+#1-0102,Kasir 1,2026-09-08,Selasa,22:25,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,22,15000,0,Sore,0,2026-09-08
+#1-0103,Kasir 1,2026-09-08,Selasa,22:28,Tunai,Penjualan,12000,,1x Americano,coffe,1,22,12000,0,Sore,0,2026-09-08
+#1-0104,Kasir 1,2026-09-08,Selasa,22:39,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,22,15000,0,Sore,0,2026-09-08
+#1-0105,Kasir 1,2026-09-08,Selasa,22:56,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,22,15000,0,Sore,0,2026-09-08
+#1-0106,Kasir 1,2026-09-08,Selasa,23:08,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,23,15000,0,Sore,0,2026-09-08
+#1-0107,Kasir 1,2026-09-08,Selasa,23:32,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,23,15000,0,Sore,0,2026-09-08
+#1-0108,Kasir 1,2026-09-08,Selasa,23:38,Tunai,Penjualan,57000,,"1x Matcha, 1x Americano, 1x Kopi Cream, 1x Salted Caramel",Campuran,4,23,57000,0,Sore,0,2026-09-08
+#1-0109,Kasir 1,2026-09-08,Selasa,23:40,Tunai,Penjualan,40000,,"1x Kopi Aren, 1x Salted Caramel, 1x Sewa PS (PlayBox)",Campuran,3,23,40000,0,Sore,0,2026-09-08
+#1-0110,Kasir 1,2026-09-08,Selasa,23:42,Tunai,Penjualan,17000,,"1x Kacang, 1x Americano",Campuran,2,23,17000,0,Sore,0,2026-09-08
+#1-0111,Kasir 1,2026-09-08,Selasa,23:50,Tunai,Pengembalian,40000,Pengembalian uang #1-0109,"1x Kopi Aren, 1x Salted Caramel, 1x Sewa PS (PlayBox)",Campuran,3,23,-40000,0,Sore,0,2026-09-08
+#1-0112,Kasir 1,2026-09-08,Selasa,23:52,Tunai,Penjualan,10000,,1x Sewa PS (PlayBox),ps,1,23,10000,0,Sore,0,2026-09-08
+#2-0023,Kasir 2,2026-09-09,Rabu,11:23,Tunai,Penjualan,12000,,1x Americano,coffe,1,11,12000,0,Pagi,0,2026-09-09
+#2-0024,Kasir 2,2026-09-09,Rabu,13:19,QRIS,Penjualan,15000,,1x Kopi Cream,coffe,1,13,15000,0,Pagi,0,2026-09-09
+#2-0025,Kasir 2,2026-09-09,Rabu,15:03,Tunai,Penjualan,15000,,1x Kopi Nakal,coffe,1,15,15000,0,Pagi,0,2026-09-09
+#2-0026,Kasir 2,2026-09-09,Rabu,15:04,Tunai,Penjualan,30000,,"1x Red Velvet, 1x Salted Caramel",Campuran,2,15,30000,0,Pagi,0,2026-09-09
+#2-0027,Kasir 2,2026-09-09,Rabu,15:31,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,15,15000,0,Pagi,0,2026-09-09
+#2-0028,Kasir 2,2026-09-09,Rabu,17:35,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,17,15000,0,Pagi,0,2026-09-09
+#2-0029,Kasir 2,2026-09-09,Rabu,17:36,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,17,15000,0,Pagi,0,2026-09-09
+#2-0030,Kasir 2,2026-09-09,Rabu,17:38,Tunai,Penjualan,12000,,1x Americano,coffe,1,17,12000,0,Pagi,0,2026-09-09
+#2-0031,Kasir 2,2026-09-09,Rabu,17:38,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,17,15000,0,Pagi,0,2026-09-09
+#2-0032,Kasir 2,2026-09-09,Rabu,17:50,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,17,15000,0,Pagi,0,2026-09-09
+#2-0033,Kasir 2,2026-09-09,Rabu,17:55,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,17,15000,0,Pagi,0,2026-09-09
+#2-0034,Kasir 2,2026-09-09,Rabu,18:42,QRIS,Penjualan,30000,,"1x Kopi Aren, 1x Salted Caramel",coffe,2,18,30000,0,Sore,0,2026-09-09
+#2-0035,Kasir 2,2026-09-09,Rabu,19:28,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,19,15000,0,Sore,0,2026-09-09
+#1-0113,Kasir 1,2026-09-09,Rabu,19:58,QRIS,Penjualan,30000,,"1x Kopi Aren, 1x Kopi Nakal",coffe,2,19,30000,0,Sore,0,2026-09-09
+#1-0114,Kasir 1,2026-09-09,Rabu,20:24,Tunai,Penjualan,30000,,"1x Chocoo, 1x Kopi Aren",Campuran,2,20,30000,0,Sore,0,2026-09-09
+#1-0115,Kasir 1,2026-09-09,Rabu,20:37,Tunai,Penjualan,30000,,2x Salted Caramel,coffe,2,20,30000,0,Sore,0,2026-09-09
+#1-0116,Kasir 1,2026-09-09,Rabu,20:39,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,20,15000,0,Sore,0,2026-09-09
+#1-0117,Kasir 1,2026-09-09,Rabu,20:39,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,20,15000,0,Sore,0,2026-09-09
+#1-0118,Kasir 1,2026-09-09,Rabu,20:39,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,20,15000,0,Sore,0,2026-09-09
+#1-0119,Kasir 1,2026-09-09,Rabu,21:05,QRIS,Penjualan,15000,,1x Matcha,non coffe,1,21,15000,0,Sore,0,2026-09-09
+#1-0120,Kasir 1,2026-09-09,Rabu,21:22,Tunai,Penjualan,30000,,2x Salted Caramel,coffe,2,21,30000,0,Sore,0,2026-09-09
+#1-0121,Kasir 1,2026-09-09,Rabu,21:22,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,21,15000,0,Sore,0,2026-09-09
+#1-0122,Kasir 1,2026-09-09,Rabu,21:29,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,21,15000,0,Sore,0,2026-09-09
+#1-0123,Kasir 1,2026-09-09,Rabu,21:33,Tunai,Penjualan,12000,,1x Americano,coffe,1,21,12000,0,Sore,0,2026-09-09
+#1-0124,Kasir 1,2026-09-09,Rabu,21:57,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,21,15000,0,Sore,0,2026-09-09
+#2-0036,Kasir 2,2026-09-10,Kamis,11:21,Tunai,Penjualan,30000,,"1x Kopi Cream, 1x Kopi Aren",coffe,2,11,30000,0,Pagi,0,2026-09-10
+#2-0037,Kasir 2,2026-09-10,Kamis,15:19,Tunai,Penjualan,45000,,"1x Vanilla, 1x Kopi Pandan, 1x Kopi Aren",Campuran,3,15,45000,0,Pagi,0,2026-09-10
+#2-0038,Kasir 2,2026-09-10,Kamis,15:20,Tunai,Penjualan,45000,,"1x Salted Caramel, 1x Kopi Aren, 1x Matcha",Campuran,3,15,45000,0,Pagi,0,2026-09-10
+#2-0039,Kasir 2,2026-09-10,Kamis,15:20,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,15,15000,0,Pagi,0,2026-09-10
+#2-0040,Kasir 2,2026-09-10,Kamis,16:22,Tunai,Penjualan,35000,,"1x Kacang, 1x Sparkline Orange, 1x Salted Caramel",Campuran,3,16,35000,0,Pagi,0,2026-09-10
+#2-0041,Kasir 2,2026-09-10,Kamis,16:29,Tunai,Penjualan,15000,,1x Vanilla,non coffe,1,16,15000,0,Pagi,0,2026-09-10
+#2-0042,Kasir 2,2026-09-10,Kamis,17:59,Tunai,Penjualan,15000,,1x Kopi Pandan,coffe,1,17,15000,0,Pagi,0,2026-09-10
+#2-0043,Kasir 2,2026-09-10,Kamis,17:59,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,17,15000,0,Pagi,0,2026-09-10
+#2-0044,Kasir 2,2026-09-10,Kamis,18:14,QRIS,Penjualan,15000,,1x Salted Caramel,coffe,1,18,15000,0,Sore,0,2026-09-10
+#2-0045,Kasir 2,2026-09-10,Kamis,18:15,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,18,15000,0,Sore,0,2026-09-10
+#2-0046,Kasir 2,2026-09-10,Kamis,18:33,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,18,15000,0,Sore,0,2026-09-10
+#2-0047,Kasir 2,2026-09-10,Kamis,18:33,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,18,15000,0,Sore,0,2026-09-10
+#2-0048,Kasir 2,2026-09-10,Kamis,18:33,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,18,15000,0,Sore,0,2026-09-10
+#1-0125,Kasir 1,2026-09-10,Kamis,19:58,Tunai,Penjualan,12000,,1x Americano,coffe,1,19,12000,0,Sore,0,2026-09-10
+#1-0126,Kasir 1,2026-09-10,Kamis,19:59,Tunai,Penjualan,15000,,1x Butterscotch,coffe,1,19,15000,0,Sore,0,2026-09-10
+#1-0127,Kasir 1,2026-09-10,Kamis,20:31,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,20,15000,0,Sore,0,2026-09-10
+#1-0128,Kasir 1,2026-09-10,Kamis,20:53,Tunai,Penjualan,30000,,"1x Kopi Signature, 1x Chocoo",Campuran,2,20,30000,0,Sore,0,2026-09-10
+#1-0129,Kasir 1,2026-09-10,Kamis,21:30,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,21,15000,0,Sore,0,2026-09-10
+#1-0130,Kasir 1,2026-09-10,Kamis,21:30,Tunai,Penjualan,30000,,"1x Salted Caramel, 1x Vanilla",Campuran,2,21,30000,0,Sore,0,2026-09-10
+#1-0131,Kasir 1,2026-09-10,Kamis,21:31,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,21,15000,0,Sore,0,2026-09-10
+#1-0132,Kasir 1,2026-09-10,Kamis,21:31,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,21,15000,0,Sore,0,2026-09-10
+#1-0133,Kasir 1,2026-09-10,Kamis,21:32,Tunai,Penjualan,15000,,1x Sparkline Orange,non coffe,1,21,15000,0,Sore,0,2026-09-10
+#1-0134,Kasir 1,2026-09-10,Kamis,21:44,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,21,15000,0,Sore,0,2026-09-10
+#1-0135,Kasir 1,2026-09-10,Kamis,22:26,QRIS,Penjualan,15000,,1x Salted Caramel,coffe,1,22,15000,0,Sore,0,2026-09-10
+#1-0136,Kasir 1,2026-09-10,Kamis,00:02,Tunai,Penjualan,60000,,"1x Chocoo, 2x Salted Caramel, 1x Red Velvet",Campuran,4,0,60000,0,Sore,0,2026-09-11
+#1-0137,Kasir 1,2026-09-10,Kamis,00:02,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,0,15000,0,Sore,0,2026-09-11
+#1-0138,Kasir 1,2026-09-10,Kamis,00:03,Tunai,Penjualan,30000,,"1x Kopi Signature, 1x Kopi Cream",coffe,2,0,30000,0,Sore,0,2026-09-11
+#1-0139,Kasir 1,2026-09-11,Jumat,11:35,QRIS,Penjualan,45000,,"2x Red Velvet, 1x Matcha",non coffe,3,11,45000,0,Pagi,0,2026-09-11
+#2-0049,Kasir 2,2026-09-11,Jumat,18:18,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,18,15000,0,Sore,0,2026-09-11
+#2-0050,Kasir 2,2026-09-11,Jumat,19:59,Tunai,Penjualan,60000,,"1x Kopi Cream, 1x Chocoo, 1x Salted Caramel, 1x Kopi Aren",Campuran,4,19,60000,0,Sore,0,2026-09-11
+#2-0051,Kasir 2,2026-09-11,Jumat,20:26,Tunai,Penjualan,30000,,"1x Kopi Vanilla, 1x Chocoo",Campuran,2,20,30000,0,Sore,0,2026-09-11
+#2-0052,Kasir 2,2026-09-11,Jumat,20:37,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,20,15000,0,Sore,0,2026-09-11
+#2-0053,Kasir 2,2026-09-11,Jumat,20:55,Tunai,Penjualan,15000,,1x Red Velvet,non coffe,1,20,15000,0,Sore,0,2026-09-11
+#2-0054,Kasir 2,2026-09-11,Jumat,21:34,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,21,15000,0,Sore,0,2026-09-11
+#2-0055,Kasir 2,2026-09-11,Jumat,21:37,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,21,15000,0,Sore,0,2026-09-11
+#2-0056,Kasir 2,2026-09-11,Jumat,21:59,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,21,15000,0,Sore,0,2026-09-11
+#2-0057,Kasir 2,2026-09-11,Jumat,22:19,Tunai,Penjualan,12000,,1x Americano,coffe,1,22,12000,0,Sore,0,2026-09-11
+#2-0058,Kasir 2,2026-09-11,Jumat,22:24,QRIS,Penjualan,15000,,1x Sparkline Orange,non coffe,1,22,15000,0,Sore,0,2026-09-11
+#2-0059,Kasir 2,2026-09-11,Jumat,23:57,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,23,15000,0,Sore,0,2026-09-11
+#2-0060,Kasir 2,2026-09-12,Sabtu,09:55,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,9,15000,0,Pagi,0,2026-09-12
+#1-0140,Kasir 1,2026-09-12,Sabtu,10:32,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,10,15000,0,Pagi,0,2026-09-12
+#1-0142,Kasir 1,2026-09-12,Sabtu,10:35,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,10,15000,0,Pagi,0,2026-09-12
+#1-0141,Kasir 1,2026-09-12,Sabtu,10:35,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,10,15000,0,Pagi,0,2026-09-12
+#1-0143,Kasir 1,2026-09-12,Sabtu,10:40,Tunai,Penjualan,30000,,"1x Kopi Aren, 1x Kopi Signature",coffe,2,10,30000,0,Pagi,0,2026-09-12
+#1-0144,Kasir 1,2026-09-12,Sabtu,10:42,Tunai,Penjualan,12000,,1x Americano,coffe,1,10,12000,0,Pagi,0,2026-09-12
+#1-0145,Kasir 1,2026-09-12,Sabtu,11:58,Tunai,Penjualan,15000,,1x Kopi Pandan,coffe,1,11,15000,0,Pagi,0,2026-09-12
+#1-0146,Kasir 1,2026-09-12,Sabtu,12:15,QRIS,Penjualan,15000,,1x Kopi Vanilla,coffe,1,12,15000,0,Pagi,0,2026-09-12
+#1-0147,Kasir 1,2026-09-12,Sabtu,12:53,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,12,15000,0,Pagi,0,2026-09-12
+#1-0148,Kasir 1,2026-09-12,Sabtu,12:53,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,12,15000,0,Pagi,0,2026-09-12
+#1-0149,Kasir 1,2026-09-12,Sabtu,13:57,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,13,15000,0,Pagi,0,2026-09-12
+#1-0150,Kasir 1,2026-09-12,Sabtu,15:17,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,15,15000,0,Pagi,0,2026-09-12
+#2-0061,Kasir 2,2026-09-12,Sabtu,16:22,Tunai,Penjualan,5000,,1x Tempe,makanan,1,16,5000,0,Pagi,0,2026-09-12
+#2-0062,Kasir 2,2026-09-12,Sabtu,16:22,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,16,15000,0,Pagi,0,2026-09-12
+#2-0063,Kasir 2,2026-09-12,Sabtu,17:33,QRIS,Penjualan,30000,,"1x Kopi Aren, 1x Matcha",Campuran,2,17,30000,0,Pagi,0,2026-09-12
+#2-0064,Kasir 2,2026-09-12,Sabtu,19:43,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,19,15000,0,Sore,0,2026-09-12
+#2-0065,Kasir 2,2026-09-12,Sabtu,19:44,Tunai,Penjualan,30000,,"1x Kopi Signature, 1x Kopi Vanilla",coffe,2,19,30000,0,Sore,0,2026-09-12
+#2-0067,Kasir 2,2026-09-12,Sabtu,20:08,Tunai,Penjualan,30000,,"1x Salted Caramel, 1x Chocoo",Campuran,2,20,30000,0,Sore,0,2026-09-12
+#2-0066,Kasir 2,2026-09-12,Sabtu,20:08,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,20,15000,0,Sore,0,2026-09-12
+#2-0068,Kasir 2,2026-09-12,Sabtu,21:09,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,21,15000,0,Sore,0,2026-09-12
+#2-0069,Kasir 2,2026-09-12,Sabtu,21:12,Tunai,Penjualan,30000,,"1x Kopi Signature, 1x Chocoo",Campuran,2,21,30000,0,Sore,0,2026-09-12
+#2-0070,Kasir 2,2026-09-12,Sabtu,21:13,Tunai,Penjualan,30000,,"1x Salted Caramel, 1x Kopi Aren",coffe,2,21,30000,0,Sore,0,2026-09-12
+#2-0071,Kasir 2,2026-09-12,Sabtu,21:22,QRIS,Penjualan,30000,,"1x Salted Caramel, 1x Kopi Cream",coffe,2,21,30000,0,Sore,0,2026-09-12
+#2-0072,Kasir 2,2026-09-12,Sabtu,21:40,Tunai,Penjualan,20000,,2x Sewa PS (PlayBox),ps,2,21,20000,0,Sore,0,2026-09-12
+#2-0073,Kasir 2,2026-09-12,Sabtu,22:34,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,22,15000,0,Sore,0,2026-09-12
+#2-0074,Kasir 2,2026-09-12,Sabtu,23:16,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,23,15000,0,Sore,0,2026-09-12
+#2-0075,Kasir 2,2026-09-12,Sabtu,00:42,Tunai,Penjualan,55000,,"2x Sewa PS (PlayBox), 2x Salted Caramel, 1x Tempe",Campuran,5,0,55000,0,Sore,0,2026-09-13
+#2-0076,Kasir 2,2026-09-13,Minggu,14:00,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,14,15000,0,Pagi,0,2026-09-13
+#2-0077,Kasir 2,2026-09-13,Minggu,15:02,Tunai,Penjualan,30000,,"1x Kopi Cream, 1x Kopi Aren",coffe,2,15,30000,0,Pagi,0,2026-09-13
+#2-0078,Kasir 2,2026-09-13,Minggu,15:16,QRIS,Penjualan,15000,,"2x Tempe, 1x Kacang",makanan,3,15,15000,0,Pagi,0,2026-09-13
+#2-0079,Kasir 2,2026-09-13,Minggu,15:52,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,15,15000,0,Pagi,0,2026-09-13
+#2-0080,Kasir 2,2026-09-13,Minggu,16:20,Tunai,Penjualan,120000,,"1x Kacang, 4x Sewa PS (PlayBox), 1x Kopi Aren, 3x Kopi Cream, 1x Salted Caramel",Campuran,10,16,120000,0,Pagi,0,2026-09-13
+#1-0151,Kasir 1,2026-09-13,Minggu,17:06,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,17,15000,0,Pagi,0,2026-09-13
+#1-0152,Kasir 1,2026-09-13,Minggu,17:11,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,17,15000,0,Pagi,0,2026-09-13
+#1-0153,Kasir 1,2026-09-13,Minggu,18:43,Tunai,Penjualan,27000,,"1x Kopi Aren, 1x Americano",coffe,2,18,27000,0,Sore,0,2026-09-13
+#1-0154,Kasir 1,2026-09-13,Minggu,19:30,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,19,15000,0,Sore,0,2026-09-13
+#1-0155,Kasir 1,2026-09-13,Minggu,20:19,Tunai,Penjualan,30000,,"1x Banana Coffe, 1x Red Velvet",Campuran,2,20,30000,0,Sore,0,2026-09-13
+#1-0156,Kasir 1,2026-09-13,Minggu,20:33,Tunai,Penjualan,20000,,2x Sewa PS (PlayBox),ps,2,20,20000,0,Sore,0,2026-09-13
+#1-0157,Kasir 1,2026-09-13,Minggu,22:43,Tunai,Penjualan,30000,,"1x Salted Caramel, 1x Kopi Cream",coffe,2,22,30000,0,Sore,0,2026-09-13
+#1-0158,Kasir 1,2026-09-13,Minggu,23:07,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,23,15000,0,Sore,0,2026-09-13
+#1-0159,Kasir 1,2026-09-13,Minggu,23:09,QRIS,Penjualan,60000,,"3x Sewa PS (PlayBox), 1x Kopi Aren, 1x Salted Caramel",Campuran,5,23,60000,0,Sore,0,2026-09-13
+#1-0160,Kasir 1,2026-09-13,Minggu,23:15,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,23,15000,0,Sore,0,2026-09-13
+#1-0161,Kasir 1,2026-09-13,Minggu,23:20,Tunai,Penjualan,10000,,1x Sewa PS (PlayBox),ps,1,23,10000,0,Sore,0,2026-09-13
+#1-0162,Kasir 1,2026-09-13,Minggu,23:50,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,23,15000,0,Sore,0,2026-09-13
+#1-0163,Kasir 1,2026-09-13,Minggu,23:50,Tunai,Penjualan,5000,,1x Kacang,makanan,1,23,5000,0,Sore,0,2026-09-13
+#1-0164,Kasir 1,2026-09-13,Minggu,23:58,QRIS,Penjualan,30000,,"1x Salted Caramel, 1x Kopi Signature",coffe,2,23,30000,0,Sore,0,2026-09-13
+#2-0081,Kasir 2,2026-09-14,Senin,15:54,Tunai,Penjualan,30000,,"1x Red Velvet, 1x Chocoo",non coffe,2,15,30000,0,Pagi,0,2026-09-14
+#2-0082,Kasir 2,2026-09-14,Senin,15:55,Tunai,Penjualan,12000,,1x Americano,coffe,1,15,12000,0,Pagi,0,2026-09-14
+#2-0084,Kasir 2,2026-09-14,Senin,15:56,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,15,15000,0,Pagi,0,2026-09-14
+#2-0083,Kasir 2,2026-09-14,Senin,15:56,Tunai,Penjualan,15000,,1x Red Velvet,non coffe,1,15,15000,0,Pagi,0,2026-09-14
+#2-0085,Kasir 2,2026-09-14,Senin,15:58,Tunai,Penjualan,30000,,2x Kopi Aren,coffe,2,15,30000,0,Pagi,0,2026-09-14
+#2-0086,Kasir 2,2026-09-14,Senin,16:29,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,16,15000,0,Pagi,0,2026-09-14
+#2-0087,Kasir 2,2026-09-14,Senin,17:29,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,17,15000,0,Pagi,0,2026-09-14
+#2-0088,Kasir 2,2026-09-14,Senin,18:01,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,18,15000,0,Sore,0,2026-09-14
+#2-0089,Kasir 2,2026-09-14,Senin,18:01,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,18,15000,0,Sore,0,2026-09-14
+#2-0090,Kasir 2,2026-09-14,Senin,18:28,Tunai,Penjualan,45000,,"1x Kopi Aren, 2x Matcha",Campuran,3,18,45000,0,Sore,0,2026-09-14
+#1-0165,Kasir 1,2026-09-14,Senin,19:52,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,19,15000,0,Sore,0,2026-09-14
+#1-0166,Kasir 1,2026-09-14,Senin,20:09,Tunai,Penjualan,30000,,"1x Kopi Aren, 1x Kopi Signature",coffe,2,20,30000,0,Sore,0,2026-09-14
+#1-0167,Kasir 1,2026-09-14,Senin,20:33,Tunai,Penjualan,15000,,1x Kopi Nakal,coffe,1,20,15000,0,Sore,0,2026-09-14
+#1-0168,Kasir 1,2026-09-14,Senin,20:34,Tunai,Penjualan,15000,,1x Signature Peach,coffe,1,20,15000,0,Sore,0,2026-09-14
+#1-0169,Kasir 1,2026-09-14,Senin,22:56,Tunai,Penjualan,70000,,"2x Kacang, 2x Salted Caramel, 1x Kopi Signature, 1x Matcha",Campuran,6,22,70000,0,Sore,0,2026-09-14
+#1-0170,Kasir 1,2026-09-14,Senin,00:11,Tunai,Penjualan,20000,,"1x Tempe, 1x Salted Caramel",Campuran,2,0,20000,0,Sore,0,2026-09-15
+#2-0091,Kasir 2,2026-09-15,Selasa,13:04,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,13,15000,0,Pagi,0,2026-09-15
+#2-0092,Kasir 2,2026-09-15,Selasa,15:03,Tunai,Penjualan,27000,,"1x Americano, 1x Kopi Aren",coffe,2,15,27000,0,Pagi,0,2026-09-15
+#2-0093,Kasir 2,2026-09-15,Selasa,15:59,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,15,15000,0,Pagi,0,2026-09-15
+#1-0171,Kasir 1,2026-09-15,Selasa,19:35,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,19,15000,0,Sore,0,2026-09-15
+#1-0172,Kasir 1,2026-09-15,Selasa,19:41,Tunai,Penjualan,15000,,1x Banana Coffe,coffe,1,19,15000,0,Sore,0,2026-09-15
+#1-0173,Kasir 1,2026-09-15,Selasa,19:57,Tunai,Penjualan,30000,,"1x Kopi Aren, 1x Mocha",coffe,2,19,30000,0,Sore,0,2026-09-15
+#1-0174,Kasir 1,2026-09-15,Selasa,20:24,Tunai,Penjualan,15000,,1x Red Velvet,non coffe,1,20,15000,0,Sore,0,2026-09-15
+#1-0175,Kasir 1,2026-09-15,Selasa,20:38,QRIS,Penjualan,15000,,1x Chocoo,non coffe,1,20,15000,0,Sore,0,2026-09-15
+#1-0176,Kasir 1,2026-09-15,Selasa,20:54,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,20,15000,0,Sore,0,2026-09-15
+#1-0177,Kasir 1,2026-09-15,Selasa,21:19,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,21,15000,0,Sore,0,2026-09-15
+#1-0178,Kasir 1,2026-09-15,Selasa,21:21,Tunai,Penjualan,20000,,"1x Kopi Aren, 1x Kacang",Campuran,2,21,20000,0,Sore,0,2026-09-15
+#1-0179,Kasir 1,2026-09-15,Selasa,21:33,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,21,15000,0,Sore,0,2026-09-15
+#1-0180,Kasir 1,2026-09-15,Selasa,21:45,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,21,15000,0,Sore,0,2026-09-15
+#1-0181,Kasir 1,2026-09-15,Selasa,23:28,Tunai,Penjualan,45000,,"1x Kopi Cream, 1x Mocha, 1x Salted Caramel",coffe,3,23,45000,0,Sore,0,2026-09-15
+#2-0094,Kasir 2,2026-09-16,Rabu,18:50,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,18,15000,0,Sore,0,2026-09-16
+#2-0095,Kasir 2,2026-09-16,Rabu,18:50,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,18,15000,0,Sore,0,2026-09-16
+#2-0096,Kasir 2,2026-09-16,Rabu,18:51,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,18,15000,0,Sore,0,2026-09-16
+#2-0097,Kasir 2,2026-09-16,Rabu,18:51,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,18,15000,0,Sore,0,2026-09-16
+#2-0098,Kasir 2,2026-09-16,Rabu,18:51,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,18,15000,0,Sore,0,2026-09-16
+#2-0099,Kasir 2,2026-09-16,Rabu,18:51,Tunai,Penjualan,5000,,1x Kacang,makanan,1,18,5000,0,Sore,0,2026-09-16
+#2-0100,Kasir 2,2026-09-16,Rabu,18:51,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,18,15000,0,Sore,0,2026-09-16
+#2-0101,Kasir 2,2026-09-16,Rabu,18:51,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,18,15000,0,Sore,0,2026-09-16
+#2-0105,Kasir 2,2026-09-16,Rabu,18:52,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,18,15000,0,Sore,0,2026-09-16
+#2-0107,Kasir 2,2026-09-16,Rabu,18:52,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,18,15000,0,Sore,0,2026-09-16
+#2-0103,Kasir 2,2026-09-16,Rabu,18:52,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,18,15000,0,Sore,0,2026-09-16
+#2-0104,Kasir 2,2026-09-16,Rabu,18:52,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,18,15000,0,Sore,0,2026-09-16
+#2-0106,Kasir 2,2026-09-16,Rabu,18:52,Tunai,Penjualan,15000,,1x Butterscotch,coffe,1,18,15000,0,Sore,0,2026-09-16
+#2-0102,Kasir 2,2026-09-16,Rabu,18:52,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,18,15000,0,Sore,0,2026-09-16
+#2-0108,Kasir 2,2026-09-16,Rabu,18:54,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,18,15000,0,Sore,0,2026-09-16
+#2-0109,Kasir 2,2026-09-16,Rabu,19:13,Tunai,Penjualan,10000,,1x Sewa PS (PlayBox),ps,1,19,10000,0,Sore,0,2026-09-16
+#1-0182,Kasir 1,2026-09-16,Rabu,21:00,QRIS,Penjualan,15000,,1x Kopi Aren,coffe,1,21,15000,0,Sore,0,2026-09-16
+#1-0183,Kasir 1,2026-09-16,Rabu,21:01,QRIS,Penjualan,15000,,1x Kopi Signature,coffe,1,21,15000,0,Sore,0,2026-09-16
+#1-0184,Kasir 1,2026-09-16,Rabu,21:03,QRIS,Penjualan,60000,,"2x Salted Caramel, 1x Chocoo, 1x Kopi Pandan",Campuran,4,21,60000,0,Sore,0,2026-09-16
+#1-0185,Kasir 1,2026-09-16,Rabu,21:04,QRIS,Penjualan,10000,,1x Sewa PS (PlayBox),ps,1,21,10000,0,Sore,0,2026-09-16
+#1-0186,Kasir 1,2026-09-16,Rabu,21:04,Tunai,Pengembalian,15000,Pengembalian uang #1-0182,1x Kopi Aren,coffe,1,21,-15000,0,Sore,0,2026-09-16
+#1-0187,Kasir 1,2026-09-16,Rabu,21:04,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,21,15000,0,Sore,0,2026-09-16
+#1-0188,Kasir 1,2026-09-16,Rabu,21:59,Tunai,Penjualan,15000,,1x Sparkline Orange,non coffe,1,21,15000,0,Sore,0,2026-09-16
+#1-0189,Kasir 1,2026-09-16,Rabu,22:11,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,22,15000,0,Sore,0,2026-09-16
+#1-0190,Kasir 1,2026-09-16,Rabu,22:24,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,22,15000,0,Sore,0,2026-09-16
+#1-0191,Kasir 1,2026-09-16,Rabu,22:38,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,22,15000,0,Sore,0,2026-09-16
+#1-0192,Kasir 1,2026-09-16,Rabu,23:31,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,23,15000,0,Sore,0,2026-09-16
+#1-0193,Kasir 1,2026-09-16,Rabu,23:34,Tunai,Penjualan,30000,,2x Kopi Aren,coffe,2,23,30000,0,Sore,0,2026-09-16
+#1-0194,Kasir 1,2026-09-17,Kamis,18:29,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,18,15000,0,Sore,0,2026-09-17
+#1-0195,Kasir 1,2026-09-17,Kamis,19:11,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,19,15000,0,Sore,0,2026-09-17
+#1-0196,Kasir 1,2026-09-17,Kamis,19:20,QRIS,Penjualan,15000,,1x Matcha,non coffe,1,19,15000,0,Sore,0,2026-09-17
+#1-0197,Kasir 1,2026-09-17,Kamis,19:56,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,19,15000,0,Sore,0,2026-09-17
+#1-0198,Kasir 1,2026-09-17,Kamis,20:28,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,20,15000,0,Sore,0,2026-09-17
+#1-0199,Kasir 1,2026-09-17,Kamis,21:09,Tunai,Penjualan,30000,,"1x Kopi Pandan, 1x Kopi Signature",coffe,2,21,30000,0,Sore,0,2026-09-17
+#1-0200,Kasir 1,2026-09-17,Kamis,21:09,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,21,15000,0,Sore,0,2026-09-17
+#1-0201,Kasir 1,2026-09-17,Kamis,21:21,QRIS,Penjualan,15000,,1x Salted Caramel,coffe,1,21,15000,0,Sore,0,2026-09-17
+#1-0202,Kasir 1,2026-09-17,Kamis,21:37,Tunai,Penjualan,60000,,"1x Kopi Cream, 3x Salted Caramel",coffe,4,21,60000,0,Sore,0,2026-09-17
+#1-0203,Kasir 1,2026-09-17,Kamis,21:43,Tunai,Penjualan,30000,,2x Salted Caramel,coffe,2,21,30000,0,Sore,0,2026-09-17
+#1-0204,Kasir 1,2026-09-17,Kamis,22:06,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,22,15000,0,Sore,0,2026-09-17
+#1-0205,Kasir 1,2026-09-17,Kamis,22:14,Tunai,Penjualan,10000,,2x Kacang,makanan,2,22,10000,0,Sore,0,2026-09-17
+#1-0206,Kasir 1,2026-09-17,Kamis,22:39,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,22,15000,0,Sore,0,2026-09-17
+#1-0207,Kasir 1,2026-09-17,Kamis,22:42,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,22,15000,0,Sore,0,2026-09-17
+#1-0208,Kasir 1,2026-09-17,Kamis,23:31,QRIS,Penjualan,15000,,1x Red Velvet,non coffe,1,23,15000,0,Sore,0,2026-09-17
+#1-0209,Kasir 1,2026-09-17,Kamis,23:37,Tunai,Penjualan,30000,,2x Salted Caramel,coffe,2,23,30000,0,Sore,0,2026-09-17
+#1-0210,Kasir 1,2026-09-17,Kamis,23:51,Tunai,Penjualan,45000,,"1x Kopi Aren, 1x Salted Caramel, 1x Kopi Signature",coffe,3,23,45000,0,Sore,0,2026-09-17
+#1-0211,Kasir 1,2026-09-17,Kamis,23:54,QRIS,Penjualan,24000,,2x Americano,coffe,2,23,24000,0,Sore,0,2026-09-17
+#2-0110,Kasir 2,2026-09-18,Jumat,10:23,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,10,15000,0,Pagi,0,2026-09-18
+#2-0111,Kasir 2,2026-09-18,Jumat,10:45,Tunai,Penjualan,30000,,"1x Banana Coffe, 1x Signature Peach",coffe,2,10,30000,0,Pagi,0,2026-09-18
+#2-0112,Kasir 2,2026-09-18,Jumat,10:46,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,10,15000,0,Pagi,0,2026-09-18
+#2-0113,Kasir 2,2026-09-18,Jumat,10:53,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,10,15000,0,Pagi,0,2026-09-18
+#2-0114,Kasir 2,2026-09-18,Jumat,11:17,Tunai,Penjualan,5000,,1x Kacang,makanan,1,11,5000,0,Pagi,0,2026-09-18
+#2-0115,Kasir 2,2026-09-18,Jumat,16:49,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,16,15000,0,Pagi,0,2026-09-18
+#2-0116,Kasir 2,2026-09-18,Jumat,16:49,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,16,15000,0,Pagi,0,2026-09-18
+#2-0117,Kasir 2,2026-09-18,Jumat,16:50,Tunai,Penjualan,15000,,1x Banana Coffe,coffe,1,16,15000,0,Pagi,0,2026-09-18
+#2-0118,Kasir 2,2026-09-18,Jumat,17:44,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,17,15000,0,Pagi,0,2026-09-18
+#2-0120,Kasir 2,2026-09-18,Jumat,18:05,Tunai,Penjualan,15000,,1x Kopi Pandan,coffe,1,18,15000,0,Sore,0,2026-09-18
+#2-0119,Kasir 2,2026-09-18,Jumat,18:05,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,18,15000,0,Sore,0,2026-09-18
+#1-0212,Kasir 1,2026-09-18,Jumat,19:46,Tunai,Penjualan,60000,,"1x Kopi Vanilla, 1x Kopi Aren, 1x Banana Coffe, 1x Matcha",Campuran,4,19,60000,0,Sore,0,2026-09-18
+#1-0213,Kasir 1,2026-09-18,Jumat,20:00,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,20,15000,0,Sore,0,2026-09-18
+#1-0214,Kasir 1,2026-09-18,Jumat,20:01,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,20,15000,0,Sore,0,2026-09-18
+#1-0215,Kasir 1,2026-09-18,Jumat,20:17,Tunai,Penjualan,15000,,1x Butterscotch,coffe,1,20,15000,0,Sore,0,2026-09-18
+#1-0216,Kasir 1,2026-09-18,Jumat,20:31,QRIS,Penjualan,15000,,1x Chocoo,non coffe,1,20,15000,0,Sore,0,2026-09-18
+#1-0217,Kasir 1,2026-09-18,Jumat,20:49,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,20,15000,0,Sore,0,2026-09-18
+#1-0218,Kasir 1,2026-09-18,Jumat,21:08,Tunai,Penjualan,20000,,"1x Kopi Aren, 1x Kacang",Campuran,2,21,20000,0,Sore,0,2026-09-18
+#1-0219,Kasir 1,2026-09-18,Jumat,21:35,Tunai,Penjualan,15000,,1x Banana Coffe,coffe,1,21,15000,0,Sore,0,2026-09-18
+#1-0220,Kasir 1,2026-09-18,Jumat,21:37,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,21,15000,0,Sore,0,2026-09-18
+#1-0221,Kasir 1,2026-09-18,Jumat,22:11,Tunai,Penjualan,30000,,"1x Kopi Vanilla, 1x Salted Caramel",coffe,2,22,30000,0,Sore,0,2026-09-18
+#1-0222,Kasir 1,2026-09-18,Jumat,22:12,Tunai,Penjualan,30000,,"1x Sparkline Orange, 1x Chocoo",non coffe,2,22,30000,0,Sore,0,2026-09-18
+#1-0223,Kasir 1,2026-09-18,Jumat,22:22,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,22,15000,0,Sore,0,2026-09-18
+#1-0224,Kasir 1,2026-09-18,Jumat,22:37,QRIS,Penjualan,15000,,1x Salted Caramel,coffe,1,22,15000,0,Sore,0,2026-09-18
+#1-0225,Kasir 1,2026-09-18,Jumat,23:47,Tunai,Penjualan,5000,,1x Kacang,makanan,1,23,5000,0,Sore,0,2026-09-18
+#1-0226,Kasir 1,2026-09-18,Jumat,00:08,QRIS,Penjualan,15000,,1x Salted Caramel,coffe,1,0,15000,0,Sore,0,2026-09-19
+#1-0227,Kasir 1,2026-09-19,Sabtu,10:59,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,10,15000,0,Pagi,0,2026-09-19
+#1-0228,Kasir 1,2026-09-19,Sabtu,12:41,Tunai,Penjualan,20000,,"1x Salted Caramel, 1x Kacang",Campuran,2,12,20000,0,Pagi,0,2026-09-19
+#1-0229,Kasir 1,2026-09-19,Sabtu,15:16,Tunai,Penjualan,30000,,"1x Banana Coffe, 1x Salted Caramel",coffe,2,15,30000,0,Pagi,0,2026-09-19
+#1-0230,Kasir 1,2026-09-19,Sabtu,15:31,Tunai,Penjualan,15000,,1x Banana Coffe,coffe,1,15,15000,0,Pagi,0,2026-09-19
+#1-0231,Kasir 1,2026-09-19,Sabtu,16:53,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,16,15000,0,Pagi,0,2026-09-19
+#1-0232,Kasir 1,2026-09-19,Sabtu,17:16,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,17,15000,0,Pagi,0,2026-09-19
+#2-0121,Kasir 2,2026-09-19,Sabtu,17:30,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,17,15000,0,Pagi,0,2026-09-19
+#2-0122,Kasir 2,2026-09-19,Sabtu,18:14,Tunai,Penjualan,27000,,"1x Americano, 1x Kopi Signature",coffe,2,18,27000,0,Sore,0,2026-09-19
+#2-0123,Kasir 2,2026-09-19,Sabtu,18:15,Tunai,Penjualan,30000,,2x Kopi Aren,coffe,2,18,30000,0,Sore,0,2026-09-19
+#2-0124,Kasir 2,2026-09-19,Sabtu,19:41,Tunai,Penjualan,30000,,2x Kopi Signature,coffe,2,19,30000,0,Sore,0,2026-09-19
+#2-0125,Kasir 2,2026-09-19,Sabtu,19:42,QRIS,Penjualan,15000,,1x Kopi Cream,coffe,1,19,15000,0,Sore,0,2026-09-19
+#2-0126,Kasir 2,2026-09-19,Sabtu,19:43,Tunai,Penjualan,30000,,2x Salted Caramel,coffe,2,19,30000,0,Sore,0,2026-09-19
+#2-0127,Kasir 2,2026-09-19,Sabtu,20:06,Tunai,Penjualan,15000,,1x Signature Peach,coffe,1,20,15000,0,Sore,0,2026-09-19
+#2-0129,Kasir 2,2026-09-19,Sabtu,23:38,Tunai,Penjualan,15000,,1x Kopi Pandan,coffe,1,23,15000,0,Sore,0,2026-09-19
+#2-0128,Kasir 2,2026-09-19,Sabtu,23:38,Tunai,Penjualan,10000,,2x Tempe,makanan,2,23,10000,0,Sore,0,2026-09-19
+#2-0130,Kasir 2,2026-09-19,Sabtu,23:39,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,23,15000,0,Sore,0,2026-09-19
+#2-0131,Kasir 2,2026-09-19,Sabtu,23:39,Tunai,Penjualan,45000,,"1x Kopi Cream, 1x Salted Caramel, 1x Kopi Aren",coffe,3,23,45000,0,Sore,0,2026-09-19
+#2-0132,Kasir 2,2026-09-19,Sabtu,23:40,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,23,15000,0,Sore,0,2026-09-19
+#2-0133,Kasir 2,2026-09-19,Sabtu,23:43,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,23,15000,0,Sore,0,2026-09-19
+#2-0134,Kasir 2,2026-09-19,Sabtu,23:50,Tunai,Penjualan,12000,,1x Americano,coffe,1,23,12000,0,Sore,0,2026-09-19
+#2-0135,Kasir 2,2026-09-19,Sabtu,23:50,Tunai,Penjualan,45000,,"1x Matcha, 1x Kopi Signature, 1x Kopi Vanilla",Campuran,3,23,45000,0,Sore,0,2026-09-19
+#2-0136,Kasir 2,2026-09-19,Sabtu,23:51,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,23,15000,0,Sore,0,2026-09-19
+#2-0137,Kasir 2,2026-09-19,Sabtu,23:51,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,23,15000,0,Sore,0,2026-09-19
+#2-0138,Kasir 2,2026-09-19,Sabtu,23:51,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,23,15000,0,Sore,0,2026-09-19
+#2-0139,Kasir 2,2026-09-19,Sabtu,23:55,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,23,15000,0,Sore,0,2026-09-19
+#2-0140,Kasir 2,2026-09-19,Sabtu,23:56,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,23,15000,0,Sore,0,2026-09-19
+#2-0142,Kasir 2,2026-09-19,Sabtu,23:57,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,23,15000,0,Sore,0,2026-09-19
+#2-0141,Kasir 2,2026-09-19,Sabtu,23:57,QRIS,Penjualan,15000,,1x Kopi Aren,coffe,1,23,15000,0,Sore,0,2026-09-19
+#2-0144,Kasir 2,2026-09-20,Minggu,00:00,Tunai,Penjualan,24000,,2x Americano,coffe,2,0,24000,1,Sore,0,2026-09-20
+#2-0143,Kasir 2,2026-09-20,Minggu,00:00,Tunai,Penjualan,5000,,1x Tempe,makanan,1,0,5000,1,Sore,0,2026-09-20
+#2-0145,Kasir 2,2026-09-19,Sabtu,00:01,Tunai,Penjualan,45000,,"1x Kopi Aren, 1x Salted Caramel, 1x Kopi Cream",coffe,3,0,45000,0,Sore,0,2026-09-20
+#2-0146,Kasir 2,2026-09-19,Sabtu,00:01,Tunai,Penjualan,5000,,1x Tempe,makanan,1,0,5000,0,Sore,0,2026-09-20
+#2-0147,Kasir 2,2026-09-19,Sabtu,00:03,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,0,15000,0,Sore,0,2026-09-20
+#2-0148,Kasir 2,2026-09-19,Sabtu,00:03,QRIS,Penjualan,10000,,1x Sewa PS (PlayBox),ps,1,0,10000,0,Sore,0,2026-09-20
+#2-0149,Kasir 2,2026-09-19,Sabtu,00:05,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,0,15000,0,Sore,0,2026-09-20
+#2-0150,Kasir 2,2026-09-19,Sabtu,00:06,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,0,15000,0,Sore,0,2026-09-20
+#2-0151,Kasir 2,2026-09-19,Sabtu,00:06,QRIS,Penjualan,30000,,"1x Kopi Signature, 1x Matcha",Campuran,2,0,30000,0,Sore,0,2026-09-20
+#2-0152,Kasir 2,2026-09-19,Sabtu,00:06,Tunai,Penjualan,10000,,"1x Tempe, 1x Kacang",makanan,2,0,10000,0,Sore,0,2026-09-20
+#1-0233,Kasir 1,2026-09-20,Minggu,11:12,Tunai,Penjualan,30000,,"1x Chocoo, 1x Kopi Signature",Campuran,2,11,30000,0,Pagi,0,2026-09-20
+#1-0234,Kasir 1,2026-09-20,Minggu,13:16,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,13,15000,0,Pagi,0,2026-09-20
+#1-0235,Kasir 1,2026-09-20,Minggu,13:29,Tunai,Penjualan,5000,,1x Kacang,makanan,1,13,5000,0,Pagi,0,2026-09-20
+#1-0236,Kasir 1,2026-09-20,Minggu,14:18,Tunai,Penjualan,45000,,"1x Kopi Vanilla, 1x Vanilla, 1x Kopi Cream",Campuran,3,14,45000,0,Pagi,0,2026-09-20
+#1-0237,Kasir 1,2026-09-20,Minggu,23:09,Tunai,Penjualan,212000,,"1x Mocha, 2x Salted Caramel, 1x Butterscotch, 1x Kopi Signature, 2x Chocoo, 1x Kacang, 3x Kopi Cream, 1x Americano, 1x Matcha, 1x Banana Coffe, 1x Kopi Vanilla",Campuran,15,23,212000,0,Sore,0,2026-09-20
+#1-0238,Kasir 1,2026-09-20,Minggu,23:10,QRIS,Penjualan,75000,,"2x Kopi Aren, 2x Kopi Cream, 1x Kopi Pandan",coffe,5,23,75000,0,Sore,0,2026-09-20
+#2-0153,Kasir 2,2026-09-21,Senin,14:46,Tunai,Penjualan,45000,,"1x Salted Caramel, 1x Kopi Signature, 1x Kopi Vanilla",coffe,3,14,45000,0,Pagi,0,2026-09-21
+#2-0154,Kasir 2,2026-09-21,Senin,15:14,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,15,15000,0,Pagi,0,2026-09-21
+#2-0155,Kasir 2,2026-09-21,Senin,15:35,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,15,15000,0,Pagi,0,2026-09-21
+#2-0156,Kasir 2,2026-09-21,Senin,15:36,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,15,15000,0,Pagi,0,2026-09-21
+#2-0157,Kasir 2,2026-09-21,Senin,15:37,Tunai,Penjualan,90000,,"1x Kopi Signature, 1x Chocoo, 1x Kopi Aren, 2x Kopi Vanilla, 1x Matcha",Campuran,6,15,90000,0,Pagi,0,2026-09-21
+#1-0239,Kasir 1,2026-09-21,Senin,20:49,Tunai,Penjualan,60000,,"3x Salted Caramel, 1x Kopi Aren",coffe,4,20,60000,0,Sore,0,2026-09-21
+#1-0240,Kasir 1,2026-09-21,Senin,21:37,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,21,15000,0,Sore,0,2026-09-21
+#1-0241,Kasir 1,2026-09-21,Senin,22:27,Tunai,Penjualan,30000,,"1x Salted Caramel, 1x Kopi Signature",coffe,2,22,30000,0,Sore,0,2026-09-21
+#1-0242,Kasir 1,2026-09-21,Senin,22:41,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,22,15000,0,Sore,0,2026-09-21
+#1-0243,Kasir 1,2026-09-21,Senin,22:52,Tunai,Penjualan,30000,,"1x Kopi Signature, 1x Kopi Aren",coffe,2,22,30000,0,Sore,0,2026-09-21
+#1-0244,Kasir 1,2026-09-22,Selasa,18:58,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,18,15000,0,Sore,0,2026-09-22
+#1-0245,Kasir 1,2026-09-22,Selasa,18:58,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,18,15000,0,Sore,0,2026-09-22
+#1-0246,Kasir 1,2026-09-22,Selasa,18:59,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,18,15000,0,Sore,0,2026-09-22
+#1-0247,Kasir 1,2026-09-22,Selasa,18:59,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,18,15000,0,Sore,0,2026-09-22
+#1-0248,Kasir 1,2026-09-22,Selasa,19:06,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,19,15000,0,Sore,0,2026-09-22
+#1-0249,Kasir 1,2026-09-22,Selasa,19:39,Tunai,Penjualan,30000,,"1x Kopi Signature, 1x Kopi Aren",coffe,2,19,30000,0,Sore,0,2026-09-22
+#1-0250,Kasir 1,2026-09-22,Selasa,20:14,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,20,15000,0,Sore,0,2026-09-22
+#1-0251,Kasir 1,2026-09-22,Selasa,20:15,QRIS,Penjualan,15000,,1x Chocoo,non coffe,1,20,15000,0,Sore,0,2026-09-22
+#1-0252,Kasir 1,2026-09-22,Selasa,20:33,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,20,15000,0,Sore,0,2026-09-22
+#1-0253,Kasir 1,2026-09-22,Selasa,20:34,Tunai,Penjualan,15000,,1x Vanilla,non coffe,1,20,15000,0,Sore,0,2026-09-22
+#1-0254,Kasir 1,2026-09-22,Selasa,20:47,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,20,15000,0,Sore,0,2026-09-22
+#1-0255,Kasir 1,2026-09-22,Selasa,20:58,Tunai,Penjualan,30000,,"1x Salted Caramel, 1x Kopi Aren",coffe,2,20,30000,0,Sore,0,2026-09-22
+#1-0256,Kasir 1,2026-09-22,Selasa,21:59,Tunai,Penjualan,65000,,"1x Item Lainnya (No Category), 1x Salted Caramel, 1x Kopi Signature, 1x Red Velvet, 1x Kopi Aren",Campuran,5,21,65000,0,Sore,0,2026-09-22
+#1-0258,Kasir 1,2026-09-22,Selasa,22:21,QRIS,Penjualan,30000,,"1x Vanilla, 1x Kopi Aren",Campuran,2,22,30000,0,Sore,0,2026-09-22
+#1-0257,Kasir 1,2026-09-22,Selasa,22:21,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,22,15000,0,Sore,0,2026-09-22
+#1-0259,Kasir 1,2026-09-22,Selasa,22:31,Tunai,Penjualan,30000,,"1x Matcha, 1x Chocoo",non coffe,2,22,30000,0,Sore,0,2026-09-22
+#1-0260,Kasir 1,2026-09-22,Selasa,22:39,Tunai,Penjualan,5000,,1x Kacang,makanan,1,22,5000,0,Sore,0,2026-09-22
+#1-0261,Kasir 1,2026-09-22,Selasa,22:43,Tunai,Penjualan,30000,,"1x Kopi Aren, 1x Kopi Signature",coffe,2,22,30000,0,Sore,0,2026-09-22
+#1-0262,Kasir 1,2026-09-22,Selasa,23:18,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,23,15000,0,Sore,0,2026-09-22
+#1-0263,Kasir 1,2026-09-22,Selasa,23:20,QRIS,Penjualan,30000,,"1x Salted Caramel, 1x Kopi Aren",coffe,2,23,30000,0,Sore,0,2026-09-22
+#1-0264,Kasir 1,2026-09-22,Selasa,23:23,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,23,15000,0,Sore,0,2026-09-22
+#1-0265,Kasir 1,2026-09-22,Selasa,23:33,Tunai,Penjualan,30000,,"1x Kopi Cream, 1x Kopi Aren",coffe,2,23,30000,0,Sore,0,2026-09-22
+#1-0266,Kasir 1,2026-09-22,Selasa,23:38,Tunai,Penjualan,15000,,1x Red Velvet,non coffe,1,23,15000,0,Sore,0,2026-09-22
+#1-0267,Kasir 1,2026-09-22,Selasa,23:38,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,23,15000,0,Sore,0,2026-09-22
+#1-0268,Kasir 1,2026-09-22,Selasa,23:52,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,23,15000,0,Sore,0,2026-09-22
+#1-0269,Kasir 1,2026-09-22,Selasa,00:02,QRIS,Penjualan,15000,,1x Kopi Signature,coffe,1,0,15000,0,Sore,0,2026-09-23
+#1-0270,Kasir 1,2026-09-23,Rabu,19:09,Tunai,Penjualan,165000,,"3x Kopi Signature, 5x Kopi Aren, 2x Salted Caramel, 1x Vanilla",Campuran,11,19,165000,0,Sore,0,2026-09-23
+#1-0271,Kasir 1,2026-09-23,Rabu,19:10,Tunai,Penjualan,5000,,1x Tempe,makanan,1,19,5000,0,Sore,0,2026-09-23
+#1-0272,Kasir 1,2026-09-23,Rabu,19:12,Tunai,Penjualan,165000,,"4x Kopi Aren, 2x Kopi Signature, 2x Kopi Cream, 1x Salted Caramel, 1x Signature Peach, 1x Kopi Pandan",coffe,11,19,165000,0,Sore,0,2026-09-23
+#1-0273,Kasir 1,2026-09-23,Rabu,19:13,Tunai,Penjualan,5000,,1x Tempe,makanan,1,19,5000,0,Sore,0,2026-09-23
+#1-0274,Kasir 1,2026-09-23,Rabu,19:16,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,19,15000,0,Sore,0,2026-09-23
+#1-0275,Kasir 1,2026-09-23,Rabu,19:37,Tunai,Penjualan,15000,,1x Vanilla,non coffe,1,19,15000,0,Sore,0,2026-09-23
+#1-0276,Kasir 1,2026-09-23,Rabu,20:11,QRIS,Penjualan,60000,,"1x Kopi Aren, 2x Salted Caramel, 1x Kopi Signature",coffe,4,20,60000,0,Sore,0,2026-09-23
+#1-0277,Kasir 1,2026-09-23,Rabu,20:21,Tunai,Penjualan,30000,,"1x Kopi Signature, 1x Kopi Cream",coffe,2,20,30000,0,Sore,0,2026-09-23
+#1-0278,Kasir 1,2026-09-23,Rabu,20:21,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,20,15000,0,Sore,0,2026-09-23
+#1-0279,Kasir 1,2026-09-23,Rabu,20:34,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,20,15000,0,Sore,0,2026-09-23
+#1-0280,Kasir 1,2026-09-23,Rabu,20:42,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,20,15000,0,Sore,0,2026-09-23
+#1-0281,Kasir 1,2026-09-23,Rabu,20:44,Tunai,Penjualan,30000,,"1x Chocoo, 1x Salted Caramel",Campuran,2,20,30000,0,Sore,0,2026-09-23
+#1-0282,Kasir 1,2026-09-23,Rabu,20:52,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,20,15000,0,Sore,0,2026-09-23
+#1-0283,Kasir 1,2026-09-23,Rabu,21:44,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,21,15000,0,Sore,0,2026-09-23
+#1-0284,Kasir 1,2026-09-23,Rabu,21:51,Tunai,Penjualan,30000,,"1x Kopi Aren, 1x Matcha",Campuran,2,21,30000,0,Sore,0,2026-09-23
+#1-0285,Kasir 1,2026-09-23,Rabu,21:52,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,21,15000,0,Sore,0,2026-09-23
+#1-0286,Kasir 1,2026-09-23,Rabu,22:16,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,22,15000,0,Sore,0,2026-09-23
+#1-0287,Kasir 1,2026-09-23,Rabu,22:16,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,22,15000,0,Sore,0,2026-09-23
+#1-0288,Kasir 1,2026-09-23,Rabu,23:41,Tunai,Penjualan,25000,,"1x Chocoo, 2x Kacang",Campuran,3,23,25000,0,Sore,0,2026-09-23
+#1-0289,Kasir 1,2026-09-23,Rabu,23:56,Tunai,Penjualan,5000,,1x Tempe,makanan,1,23,5000,0,Sore,0,2026-09-23
+#1-0290,Kasir 1,2026-09-24,Kamis,18:52,Tunai,Penjualan,110000,,"1x Tempe, 2x Kopi Signature, 1x Mocha, 1x Matcha, 1x Kopi Vanilla, 1x Kopi Aren, 1x Chocoo",Campuran,8,18,110000,0,Sore,0,2026-09-24
+#1-0291,Kasir 1,2026-09-24,Kamis,18:53,Tunai,Penjualan,45000,,"1x Kopi Signature, 1x Kopi Vanilla, 1x Matcha",Campuran,3,18,45000,0,Sore,0,2026-09-24
+#1-0292,Kasir 1,2026-09-24,Kamis,20:43,QRIS,Penjualan,30000,,"1x Chocoo, 1x Salted Caramel",Campuran,2,20,30000,0,Sore,0,2026-09-24
+#1-0293,Kasir 1,2026-09-24,Kamis,21:13,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,21,15000,0,Sore,0,2026-09-24
+#1-0294,Kasir 1,2026-09-24,Kamis,21:33,Tunai,Penjualan,20000,,"1x Kacang, 1x Kopi Signature",Campuran,2,21,20000,0,Sore,0,2026-09-24
+#1-0295,Kasir 1,2026-09-24,Kamis,21:33,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,21,15000,0,Sore,0,2026-09-24
+#1-0296,Kasir 1,2026-09-24,Kamis,21:34,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,21,15000,0,Sore,0,2026-09-24
+#1-0297,Kasir 1,2026-09-24,Kamis,21:37,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,21,15000,0,Sore,0,2026-09-24
+#1-0298,Kasir 1,2026-09-24,Kamis,21:53,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,21,15000,0,Sore,0,2026-09-24
+#1-0299,Kasir 1,2026-09-24,Kamis,22:00,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,22,15000,0,Sore,0,2026-09-24
+#1-0300,Kasir 1,2026-09-24,Kamis,22:16,Tunai,Penjualan,60000,,"3x Kopi Signature, 1x Salted Caramel",coffe,4,22,60000,0,Sore,0,2026-09-24
+#1-0301,Kasir 1,2026-09-24,Kamis,22:31,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,22,15000,0,Sore,0,2026-09-24
+#1-0302,Kasir 1,2026-09-24,Kamis,22:43,Tunai,Penjualan,30000,,"1x Kopi Aren, 1x Kopi Signature",coffe,2,22,30000,0,Sore,0,2026-09-24
+#1-0303,Kasir 1,2026-09-24,Kamis,22:57,Tunai,Penjualan,27000,,"1x Americano, 1x Matcha",Campuran,2,22,27000,0,Sore,0,2026-09-24
+#1-0304,Kasir 1,2026-09-24,Kamis,23:15,Tunai,Penjualan,15000,,1x Signature Peach,coffe,1,23,15000,0,Sore,0,2026-09-24
+#1-0305,Kasir 1,2026-09-24,Kamis,23:17,QRIS,Penjualan,15000,,1x Kopi Cream,coffe,1,23,15000,0,Sore,0,2026-09-24
+#1-0306,Kasir 1,2026-09-24,Kamis,23:30,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,23,15000,0,Sore,0,2026-09-24
+#1-0307,Kasir 1,2026-09-25,Jumat,11:07,Tunai,Penjualan,5000,,1x Tempe,makanan,1,11,5000,0,Pagi,0,2026-09-25
+#1-0308,Kasir 1,2026-09-25,Jumat,12:50,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,12,15000,0,Pagi,0,2026-09-25
+#1-0309,Kasir 1,2026-09-25,Jumat,14:04,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,14,15000,0,Pagi,0,2026-09-25
+#1-0310,Kasir 1,2026-09-25,Jumat,14:34,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,14,15000,0,Pagi,0,2026-09-25
+#1-0311,Kasir 1,2026-09-26,Sabtu,19:38,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,19,15000,0,Sore,0,2026-09-26
+#1-0312,Kasir 1,2026-09-26,Sabtu,19:39,Tunai,Penjualan,30000,,"1x Salted Caramel, 1x Kopi Cream",coffe,2,19,30000,0,Sore,0,2026-09-26
+#1-0313,Kasir 1,2026-09-26,Sabtu,19:39,Tunai,Penjualan,30000,,"1x Salted Caramel, 1x Kopi Cream",coffe,2,19,30000,0,Sore,0,2026-09-26
+#1-0316,Kasir 1,2026-09-26,Sabtu,19:40,Tunai,Penjualan,30000,,"1x Kopi Signature, 1x Kopi Aren",coffe,2,19,30000,0,Sore,0,2026-09-26
+#1-0317,Kasir 1,2026-09-26,Sabtu,19:40,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,19,15000,0,Sore,0,2026-09-26
+#1-0314,Kasir 1,2026-09-26,Sabtu,19:40,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,19,15000,0,Sore,0,2026-09-26
+#1-0315,Kasir 1,2026-09-26,Sabtu,19:40,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,19,15000,0,Sore,0,2026-09-26
+#1-0318,Kasir 1,2026-09-26,Sabtu,19:43,Tunai,Penjualan,30000,,"1x Kopi Signature, 1x Kopi Vanilla",coffe,2,19,30000,0,Sore,0,2026-09-26
+#1-0319,Kasir 1,2026-09-26,Sabtu,19:59,Tunai,Penjualan,30000,,"1x Kopi Pandan, 1x Salted Caramel",coffe,2,19,30000,0,Sore,0,2026-09-26
+#1-0320,Kasir 1,2026-09-26,Sabtu,20:06,Tunai,Penjualan,60000,,"1x Chocoo, 1x Red Velvet, 1x Signature Peach, 1x Kopi Pandan",Campuran,4,20,60000,0,Sore,0,2026-09-26
+#1-0321,Kasir 1,2026-09-26,Sabtu,20:13,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,20,15000,0,Sore,0,2026-09-26
+#1-0322,Kasir 1,2026-09-26,Sabtu,20:35,Tunai,Penjualan,30000,,"1x Kopi Nakal, 1x Kopi Cream",coffe,2,20,30000,0,Sore,0,2026-09-26
+#1-0323,Kasir 1,2026-09-26,Sabtu,20:36,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,20,15000,0,Sore,0,2026-09-26
+#1-0324,Kasir 1,2026-09-26,Sabtu,20:37,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,20,15000,0,Sore,0,2026-09-26
+#1-0325,Kasir 1,2026-09-26,Sabtu,20:42,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,20,15000,0,Sore,0,2026-09-26
+#1-0326,Kasir 1,2026-09-26,Sabtu,20:44,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,20,15000,0,Sore,0,2026-09-26
+#1-0327,Kasir 1,2026-09-26,Sabtu,20:50,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,20,15000,0,Sore,0,2026-09-26
+#1-0328,Kasir 1,2026-09-26,Sabtu,21:07,Tunai,Penjualan,45000,,"1x Kopi Aren, 1x Butterscotch, 1x Banana Coffe",coffe,3,21,45000,0,Sore,0,2026-09-26
+#1-0329,Kasir 1,2026-09-26,Sabtu,21:44,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,21,15000,0,Sore,0,2026-09-26
+#1-0330,Kasir 1,2026-09-26,Sabtu,22:05,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,22,15000,0,Sore,0,2026-09-26
+#1-0331,Kasir 1,2026-09-26,Sabtu,22:13,Tunai,Penjualan,50000,,"2x Sewa PS (PlayBox), 1x Kopi Vanilla, 1x Kopi Pandan",Campuran,4,22,50000,0,Sore,0,2026-09-26
+#1-0332,Kasir 1,2026-09-26,Sabtu,22:30,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,22,15000,0,Sore,0,2026-09-26
+#1-0333,Kasir 1,2026-09-26,Sabtu,22:41,Tunai,Penjualan,15000,,1x Kopi Pandan,coffe,1,22,15000,0,Sore,0,2026-09-26
+#1-0334,Kasir 1,2026-09-26,Sabtu,23:20,QRIS,Penjualan,15000,,1x Salted Caramel,coffe,1,23,15000,0,Sore,0,2026-09-26
+#1-0335,Kasir 1,2026-09-26,Sabtu,23:44,Tunai,Penjualan,65000,,"1x Kopi Signature, 1x Salted Caramel, 1x Banana Coffe, 1x Kacang, 1x Kopi Aren",Campuran,5,23,65000,0,Sore,0,2026-09-26
+#2-0158,Kasir 2,2026-09-27,Minggu,14:08,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,14,15000,0,Pagi,0,2026-09-27
+#2-0159,Kasir 2,2026-09-27,Minggu,20:17,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,20,15000,0,Sore,0,2026-09-27
+#1-0336,Kasir 1,2026-09-27,Minggu,20:20,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,20,15000,0,Sore,0,2026-09-27
+#1-0337,Kasir 1,2026-09-27,Minggu,20:22,Tunai,Penjualan,5000,,1x Kacang,makanan,1,20,5000,0,Sore,0,2026-09-27
+#1-0338,Kasir 1,2026-09-27,Minggu,23:10,Tunai,Penjualan,20000,,"1x Tempe, 1x Kopi Signature",Campuran,2,23,20000,0,Sore,0,2026-09-27
+#1-0341,Kasir 1,2026-09-27,Minggu,23:11,QRIS,Penjualan,15000,,1x Red Velvet,non coffe,1,23,15000,0,Sore,0,2026-09-27
+#1-0339,Kasir 1,2026-09-27,Minggu,23:11,Tunai,Penjualan,44000,,"3x Cookies, 1x Tempe, 1x Mocha",Campuran,5,23,44000,0,Sore,0,2026-09-27
+#1-0340,Kasir 1,2026-09-27,Minggu,23:11,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,23,15000,0,Sore,0,2026-09-27
+#1-0343,Kasir 1,2026-09-27,Minggu,23:12,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,23,15000,0,Sore,0,2026-09-27
+#1-0344,Kasir 1,2026-09-27,Minggu,23:12,Tunai,Penjualan,30000,,"1x Red Velvet, 1x Salted Caramel",Campuran,2,23,30000,0,Sore,0,2026-09-27
+#1-0345,Kasir 1,2026-09-27,Minggu,23:12,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,23,15000,0,Sore,0,2026-09-27
+#1-0342,Kasir 1,2026-09-27,Minggu,23:12,Tunai,Penjualan,20000,,"1x Kopi Aren, 1x Tempe",Campuran,2,23,20000,0,Sore,0,2026-09-27
+#1-0346,Kasir 1,2026-09-27,Minggu,23:13,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,23,15000,0,Sore,0,2026-09-27
+#1-0347,Kasir 1,2026-09-27,Minggu,23:13,Tunai,Penjualan,30000,,"1x Kopi Aren, 1x Matcha",Campuran,2,23,30000,0,Sore,0,2026-09-27
+#1-0348,Kasir 1,2026-09-27,Minggu,23:13,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,23,15000,0,Sore,0,2026-09-27
+#1-0349,Kasir 1,2026-09-27,Minggu,23:13,QRIS,Penjualan,15000,,1x Kopi Aren,coffe,1,23,15000,0,Sore,0,2026-09-27
+#1-0353,Kasir 1,2026-09-27,Minggu,23:15,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,23,15000,0,Sore,0,2026-09-27
+#1-0350,Kasir 1,2026-09-27,Minggu,23:15,Tunai,Penjualan,45000,,"1x Matcha, 1x Salted Caramel, 1x Kopi Pandan",Campuran,3,23,45000,0,Sore,0,2026-09-27
+#1-0351,Kasir 1,2026-09-27,Minggu,23:15,Tunai,Penjualan,15000,,"2x Tempe, 1x Kacang",makanan,3,23,15000,0,Sore,0,2026-09-27
+#1-0352,Kasir 1,2026-09-27,Minggu,23:15,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,23,15000,0,Sore,0,2026-09-27
+#1-0354,Kasir 1,2026-09-27,Minggu,23:16,QRIS,Penjualan,15000,,1x Kopi Cream,coffe,1,23,15000,0,Sore,0,2026-09-27
+#2-0161,Kasir 2,2026-09-28,Senin,11:45,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,11,15000,0,Pagi,0,2026-09-28
+#2-0160,Kasir 2,2026-09-28,Senin,11:45,Tunai,Penjualan,15000,,1x Red Velvet,non coffe,1,11,15000,0,Pagi,0,2026-09-28
+#2-0162,Kasir 2,2026-09-28,Senin,17:06,Tunai,Penjualan,15000,,1x Red Velvet,non coffe,1,17,15000,0,Pagi,0,2026-09-28
+#2-0163,Kasir 2,2026-09-28,Senin,17:43,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,17,15000,0,Pagi,0,2026-09-28
+#2-0164,Kasir 2,2026-09-28,Senin,17:43,Tunai,Penjualan,30000,,"1x Kopi Aren, 1x Kopi Signature",coffe,2,17,30000,0,Pagi,0,2026-09-28
+#2-0165,Kasir 2,2026-09-28,Senin,18:28,Tunai,Pengembalian,30000,Pengembalian uang #2-0164,"1x Kopi Aren, 1x Kopi Signature",coffe,2,18,-30000,0,Sore,0,2026-09-28
+#2-0166,Kasir 2,2026-09-28,Senin,18:29,Tunai,Penjualan,30000,,"1x Vanilla, 1x Signature Peach",Campuran,2,18,30000,0,Sore,0,2026-09-28
+#1-0355,Kasir 1,2026-09-28,Senin,19:51,QRIS,Penjualan,15000,,1x Salted Caramel,coffe,1,19,15000,0,Sore,0,2026-09-28
+#1-0356,Kasir 1,2026-09-28,Senin,20:57,Tunai,Penjualan,30000,,"1x Kopi Signature, 1x Red Velvet",Campuran,2,20,30000,0,Sore,0,2026-09-28
+#1-0357,Kasir 1,2026-09-28,Senin,21:52,Tunai,Penjualan,30000,,"1x Kopi Signature, 1x Chocoo",Campuran,2,21,30000,0,Sore,0,2026-09-28
+#1-0358,Kasir 1,2026-09-28,Senin,21:56,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,21,15000,0,Sore,0,2026-09-28
+#1-0359,Kasir 1,2026-09-28,Senin,22:07,QRIS,Penjualan,12000,,1x Americano,coffe,1,22,12000,0,Sore,0,2026-09-28
+#1-0360,Kasir 1,2026-09-28,Senin,22:15,QRIS,Penjualan,15000,,1x Kopi Cream,coffe,1,22,15000,0,Sore,0,2026-09-28
+#1-0361,Kasir 1,2026-09-28,Senin,22:34,QRIS,Penjualan,28000,,"1x Kopi Cream, 1x Kacang, 1x Cookies",Campuran,3,22,28000,0,Sore,0,2026-09-28
+#2-0170,Kasir 2,2026-09-29,Selasa,16:27,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,16,15000,0,Pagi,0,2026-09-29
+#2-0169,Kasir 2,2026-09-29,Selasa,16:27,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,16,15000,0,Pagi,0,2026-09-29
+#2-0167,Kasir 2,2026-09-29,Selasa,16:27,Tunai,Penjualan,15000,,1x Kopi Nakal,coffe,1,16,15000,0,Pagi,0,2026-09-29
+#2-0168,Kasir 2,2026-09-29,Selasa,16:27,Tunai,Penjualan,5000,,1x Tempe,makanan,1,16,5000,0,Pagi,0,2026-09-29
+#1-0362,Kasir 1,2026-09-29,Selasa,23:55,Tunai,Penjualan,23000,,"1x Red Velvet, 1x Cookies",Campuran,2,23,23000,0,Sore,0,2026-09-29
+#1-0363,Kasir 1,2026-09-29,Selasa,23:55,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,23,15000,0,Sore,0,2026-09-29
+#1-0364,Kasir 1,2026-09-29,Selasa,23:56,Tunai,Penjualan,30000,,"1x Salted Caramel, 1x Red Velvet",Campuran,2,23,30000,0,Sore,0,2026-09-29
+#1-0365,Kasir 1,2026-09-29,Selasa,23:56,Tunai,Penjualan,30000,,2x Kopi Aren,coffe,2,23,30000,0,Sore,0,2026-09-29
+#1-0366,Kasir 1,2026-09-29,Selasa,23:56,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,23,15000,0,Sore,0,2026-09-29
+#1-0367,Kasir 1,2026-09-29,Selasa,23:56,Tunai,Penjualan,30000,,"1x Red Velvet, 1x Kopi Vanilla",Campuran,2,23,30000,0,Sore,0,2026-09-29
+#1-0368,Kasir 1,2026-09-29,Selasa,23:56,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,23,15000,0,Sore,0,2026-09-29
+#1-0369,Kasir 1,2026-09-29,Selasa,23:56,Tunai,Penjualan,30000,,"2x Kacang, 1x Tempe, 1x Kopi Vanilla",Campuran,4,23,30000,0,Sore,0,2026-09-29
+#1-0370,Kasir 1,2026-09-29,Selasa,23:58,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,23,15000,0,Sore,0,2026-09-29
+#1-0375,Kasir 1,2026-09-29,Selasa,23:59,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,23,15000,0,Sore,0,2026-09-29
+#1-0374,Kasir 1,2026-09-29,Selasa,23:59,Tunai,Penjualan,15000,,1x Red Velvet,non coffe,1,23,15000,0,Sore,0,2026-09-29
+#1-0372,Kasir 1,2026-09-29,Selasa,23:59,Tunai,Penjualan,8000,,1x Cookies,makanan,1,23,8000,0,Sore,0,2026-09-29
+#1-0371,Kasir 1,2026-09-29,Selasa,23:59,Tunai,Penjualan,8000,,1x Cookies,makanan,1,23,8000,0,Sore,0,2026-09-29
+#1-0373,Kasir 1,2026-09-29,Selasa,23:59,Tunai,Penjualan,16000,,2x Cookies,makanan,2,23,16000,0,Sore,0,2026-09-29
+#1-0376,Kasir 1,2026-09-30,Rabu,00:00,Tunai,Penjualan,35000,,"3x Kacang, 1x Tempe, 1x Chocoo",Campuran,5,0,35000,1,Sore,0,2026-09-30
+#1-0377,Kasir 1,2026-09-30,Rabu,00:00,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,0,15000,1,Sore,0,2026-09-30
+#1-0378,Kasir 1,2026-09-30,Rabu,00:00,Tunai,Penjualan,15000,,1x Sparkline Orange,non coffe,1,0,15000,1,Sore,0,2026-09-30
+#1-0379,Kasir 1,2026-09-30,Rabu,00:00,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,0,15000,1,Sore,0,2026-09-30
+#1-0380,Kasir 1,2026-09-30,Rabu,00:00,Tunai,Penjualan,23000,,"1x Cookies, 1x Kopi Vanilla",Campuran,2,0,23000,1,Sore,0,2026-09-30
+#2-0171,Kasir 2,2026-09-30,Rabu,13:45,Tunai,Penjualan,30000,,"1x Kopi Aren, 1x Kopi Signature",coffe,2,13,30000,0,Pagi,0,2026-09-30
+#2-0172,Kasir 2,2026-09-30,Rabu,13:46,Tunai,Penjualan,30000,,"1x Kopi Signature, 1x Matcha",Campuran,2,13,30000,0,Pagi,0,2026-09-30
+#2-0173,Kasir 2,2026-09-30,Rabu,13:46,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,13,15000,0,Pagi,0,2026-09-30
+#2-0174,Kasir 2,2026-09-30,Rabu,14:37,QRIS,Penjualan,15000,,1x Kopi Signature,coffe,1,14,15000,0,Pagi,0,2026-09-30
+#2-0175,Kasir 2,2026-09-30,Rabu,16:01,Tunai,Penjualan,20000,,"1x Salted Caramel, 1x Tempe",Campuran,2,16,20000,0,Pagi,0,2026-09-30
+#1-0381,Kasir 1,2026-09-30,Rabu,19:08,QRIS,Penjualan,15000,,1x Salted Caramel,coffe,1,19,15000,0,Sore,0,2026-09-30
+#2-0176,Kasir 2,2026-09-30,Rabu,20:36,Tunai,Penjualan,30000,,"1x Chocoo, 1x Kopi Aren",Campuran,2,20,30000,0,Sore,0,2026-09-30
+#2-0177,Kasir 2,2026-09-30,Rabu,20:37,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,20,15000,0,Sore,0,2026-09-30
+#2-0178,Kasir 2,2026-09-30,Rabu,20:37,Tunai,Penjualan,5000,,1x Kacang,makanan,1,20,5000,0,Sore,0,2026-09-30
+#2-0179,Kasir 2,2026-09-30,Rabu,20:37,Tunai,Penjualan,17000,,"1x Americano, 1x Kacang",Campuran,2,20,17000,0,Sore,0,2026-09-30
+#1-0382,Kasir 1,2026-09-30,Rabu,20:37,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,20,15000,0,Sore,0,2026-09-30
+#2-0180,Kasir 2,2026-09-30,Rabu,20:37,Tunai,Penjualan,15000,,1x Sparkline Orange,non coffe,1,20,15000,0,Sore,0,2026-09-30
+#2-0181,Kasir 2,2026-09-30,Rabu,20:38,Tunai,Penjualan,30000,,"1x Salted Caramel, 1x Kopi Signature",coffe,2,20,30000,0,Sore,0,2026-09-30
+#1-0383,Kasir 1,2026-09-30,Rabu,20:45,Tunai,Penjualan,15000,,1x Kopi Pandan,coffe,1,20,15000,0,Sore,0,2026-09-30
+#1-0384,Kasir 1,2026-09-30,Rabu,20:52,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,20,15000,0,Sore,0,2026-09-30
+#1-0385,Kasir 1,2026-09-30,Rabu,21:47,Tunai,Penjualan,35000,,"1x Tempe, 1x Chocoo, 1x Kopi Cream",Campuran,3,21,35000,0,Sore,0,2026-09-30
+#1-0386,Kasir 1,2026-09-30,Rabu,21:52,Tunai,Penjualan,15000,,1x Mocha,coffe,1,21,15000,0,Sore,0,2026-09-30
+#1-0387,Kasir 1,2026-09-30,Rabu,21:56,Tunai,Penjualan,30000,,"1x Matcha, 1x Kopi Signature",Campuran,2,21,30000,0,Sore,0,2026-09-30
+#1-0388,Kasir 1,2026-09-30,Rabu,21:58,Tunai,Penjualan,5000,,1x Kacang,makanan,1,21,5000,0,Sore,0,2026-09-30
+#1-0389,Kasir 1,2026-09-30,Rabu,22:00,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,22,15000,0,Sore,0,2026-09-30
+#1-0390,Kasir 1,2026-09-30,Rabu,22:38,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,22,15000,0,Sore,0,2026-09-30
+#1-0391,Kasir 1,2026-09-30,Rabu,22:49,QRIS,Penjualan,30000,,"1x Matcha, 1x Kopi Vanilla",Campuran,2,22,30000,0,Sore,0,2026-09-30
+#1-0392,Kasir 1,2026-09-30,Rabu,22:49,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,22,15000,0,Sore,0,2026-09-30
+#1-0393,Kasir 1,2026-09-30,Rabu,23:06,Tunai,Penjualan,30000,,"1x Kopi Aren, 1x Kopi Signature",coffe,2,23,30000,0,Sore,0,2026-09-30
+#1-0394,Kasir 1,2026-09-30,Rabu,23:07,Tunai,Penjualan,15000,,1x Signature Peach,coffe,1,23,15000,0,Sore,0,2026-09-30
+#1-0395,Kasir 1,2026-09-30,Rabu,00:08,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,0,15000,0,Sore,0,2026-10-01
+#2-0182,Kasir 2,2026-10-01,Kamis,11:17,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,11,15000,0,Pagi,0,2026-10-01
+#2-0183,Kasir 2,2026-10-01,Kamis,12:30,Tunai,Penjualan,30000,,2x Chocoo,non coffe,2,12,30000,0,Pagi,0,2026-10-01
+#2-0184,Kasir 2,2026-10-01,Kamis,16:30,Tunai,Penjualan,23000,,"1x Chocoo, 1x Cookies",Campuran,2,16,23000,0,Pagi,0,2026-10-01
+#2-0185,Kasir 2,2026-10-01,Kamis,16:32,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,16,15000,0,Pagi,0,2026-10-01
+#2-0186,Kasir 2,2026-10-01,Kamis,17:28,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,17,15000,0,Pagi,0,2026-10-01
+#2-0187,Kasir 2,2026-10-01,Kamis,17:29,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,17,15000,0,Pagi,0,2026-10-01
+#2-0188,Kasir 2,2026-10-01,Kamis,17:37,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,17,15000,0,Pagi,0,2026-10-01
+#2-0190,Kasir 2,2026-10-01,Kamis,18:28,Tunai,Penjualan,30000,,"1x Kopi Pandan, 1x Kopi Signature",coffe,2,18,30000,0,Sore,0,2026-10-01
+#2-0189,Kasir 2,2026-10-01,Kamis,18:28,Tunai,Penjualan,15000,,1x Red Velvet,non coffe,1,18,15000,0,Sore,0,2026-10-01
+#1-0396,Kasir 1,2026-10-01,Kamis,22:40,Tunai,Penjualan,95000,,"1x Kopi Vanilla, 1x Kopi Pandan, 1x Red Velvet, 1x Kopi Signature, 2x Sewa PS (PlayBox), 1x Matcha",Campuran,7,22,95000,0,Sore,0,2026-10-01
+#1-0397,Kasir 1,2026-10-02,Jumat,10:13,Tunai,Penjualan,53000,,"2x Kopi Aren, 1x Kopi Signature, 1x Cookies",Campuran,4,10,53000,0,Pagi,0,2026-10-02
+#1-0398,Kasir 1,2026-10-02,Jumat,10:14,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,10,15000,0,Pagi,0,2026-10-02
+#1-0399,Kasir 1,2026-10-02,Jumat,10:38,Tunai,Penjualan,30000,,"1x Kopi Aren, 1x Kopi Signature",coffe,2,10,30000,0,Pagi,0,2026-10-02
+#1-0400,Kasir 1,2026-10-02,Jumat,15:22,Tunai,Penjualan,55000,,"1x Sewa PS (PlayBox), 1x Salted Caramel, 1x Kopi Aren, 1x Kopi Signature",Campuran,4,15,55000,0,Pagi,0,2026-10-02
+#1-0401,Kasir 1,2026-10-02,Jumat,15:23,Tunai,Pengembalian,30000,Pengembalian uang #1-0399,"1x Kopi Aren, 1x Kopi Signature",coffe,2,15,-30000,0,Pagi,0,2026-10-02
+#1-0402,Kasir 1,2026-10-02,Jumat,15:24,Tunai,Penjualan,55000,,"1x Tempe, 1x Matcha, 1x Butterscotch, 1x Kacang, 1x Chocoo",Campuran,5,15,55000,0,Pagi,0,2026-10-02
+#1-0403,Kasir 1,2026-10-02,Jumat,16:38,Tunai,Penjualan,5000,,1x Kacang,makanan,1,16,5000,0,Pagi,0,2026-10-02
+#2-0191,Kasir 2,2026-10-02,Jumat,17:33,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,17,15000,0,Pagi,0,2026-10-02
+#2-0192,Kasir 2,2026-10-02,Jumat,17:56,Tunai,Penjualan,30000,,"1x Kopi Signature, 1x Kopi Aren",coffe,2,17,30000,0,Pagi,0,2026-10-02
+#2-0193,Kasir 2,2026-10-02,Jumat,22:46,Tunai,Penjualan,45000,,"1x Chocoo, 1x Kopi Aren, 1x Signature Peach",Campuran,3,22,45000,0,Sore,0,2026-10-02
+#2-0195,Kasir 2,2026-10-02,Jumat,22:54,Tunai,Penjualan,15000,,1x Signature Peach,coffe,1,22,15000,0,Sore,0,2026-10-02
+#2-0194,Kasir 2,2026-10-02,Jumat,22:54,Tunai,Penjualan,15000,,1x Red Velvet,non coffe,1,22,15000,0,Sore,0,2026-10-02
+#2-0196,Kasir 2,2026-10-02,Jumat,23:34,Tunai,Penjualan,30000,,"1x Kopi Aren, 1x Kopi Signature",coffe,2,23,30000,0,Sore,0,2026-10-02
+#2-0198,Kasir 2,2026-10-02,Jumat,23:48,Tunai,Penjualan,30000,,"1x Salted Caramel, 1x Matcha",Campuran,2,23,30000,0,Sore,0,2026-10-02
+#2-0199,Kasir 2,2026-10-02,Jumat,23:48,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,23,15000,0,Sore,0,2026-10-02
+#2-0197,Kasir 2,2026-10-02,Jumat,23:48,Tunai,Penjualan,43000,,"1x Cookies, 1x Signature Peach, 1x Kopi Cream, 1x Kacang",Campuran,4,23,43000,0,Sore,0,2026-10-02
+#2-0200,Kasir 2,2026-10-02,Jumat,23:49,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,23,15000,0,Sore,0,2026-10-02
+#2-0201,Kasir 2,2026-10-02,Jumat,23:49,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,23,15000,0,Sore,0,2026-10-02
+#2-0202,Kasir 2,2026-10-02,Jumat,23:50,Tunai,Penjualan,30000,,"1x Matcha, 1x Salted Caramel",Campuran,2,23,30000,0,Sore,0,2026-10-02
+#2-0203,Kasir 2,2026-10-02,Jumat,23:51,Tunai,Penjualan,15000,,1x Kopi Pandan,coffe,1,23,15000,0,Sore,0,2026-10-02
+#2-0204,Kasir 2,2026-10-03,Sabtu,12:10,Tunai,Penjualan,20000,,"1x Tempe, 1x Kopi Signature",Campuran,2,12,20000,0,Pagi,0,2026-10-03
+#1-0404,Kasir 1,2026-10-03,Sabtu,13:34,Tunai,Penjualan,10000,,"1x Kacang, 1x Tempe",makanan,2,13,10000,0,Pagi,0,2026-10-03
+#1-0405,Kasir 1,2026-10-03,Sabtu,13:35,Tunai,Penjualan,30000,,"1x Kopi Aren, 1x Kopi Cream",coffe,2,13,30000,0,Pagi,0,2026-10-03
+#1-0406,Kasir 1,2026-10-03,Sabtu,14:54,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,14,15000,0,Pagi,0,2026-10-03
+#1-0407,Kasir 1,2026-10-03,Sabtu,14:55,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,14,15000,0,Pagi,0,2026-10-03
+#2-0206,Kasir 2,2026-10-03,Sabtu,22:56,Tunai,Penjualan,28000,,"1x Cookies, 1x Kacang, 1x Chocoo",Campuran,3,22,28000,0,Sore,0,2026-10-03
+#2-0205,Kasir 2,2026-10-03,Sabtu,22:56,Tunai,Penjualan,32000,,"1x Americano, 1x Kacang, 1x Chocoo",Campuran,3,22,32000,0,Sore,0,2026-10-03
+#2-0207,Kasir 2,2026-10-03,Sabtu,22:57,Tunai,Penjualan,30000,,"1x Kopi Aren, 1x Salted Caramel",coffe,2,22,30000,0,Sore,0,2026-10-03
+#2-0208,Kasir 2,2026-10-03,Sabtu,22:57,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,22,15000,0,Sore,0,2026-10-03
+#2-0209,Kasir 2,2026-10-03,Sabtu,22:58,QRIS,Penjualan,15000,,1x Signature Peach,coffe,1,22,15000,0,Sore,0,2026-10-03
+#2-0210,Kasir 2,2026-10-03,Sabtu,23:29,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,23,15000,0,Sore,0,2026-10-03
+#2-0211,Kasir 2,2026-10-03,Sabtu,23:42,Tunai,Penjualan,15000,,1x Kopi Pandan,coffe,1,23,15000,0,Sore,0,2026-10-03
+#2-0212,Kasir 2,2026-10-03,Sabtu,23:43,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,23,15000,0,Sore,0,2026-10-03
+#2-0213,Kasir 2,2026-10-03,Sabtu,00:10,Tunai,Penjualan,5000,,1x Item Lainnya (No Category),no category,1,0,5000,0,Sore,0,2026-10-04
+#2-0214,Kasir 2,2026-10-03,Sabtu,00:14,Tunai,Penjualan,68000,,"1x Salted Caramel, 1x Kopi Signature, 2x Kopi Aren, 1x Cookies",Campuran,5,0,68000,0,Sore,0,2026-10-04
+#2-0215,Kasir 2,2026-10-03,Sabtu,00:19,Tunai,Penjualan,30000,,2x Kopi Aren,coffe,2,0,30000,0,Sore,0,2026-10-04
+#2-0216,Kasir 2,2026-10-03,Sabtu,00:21,Tunai,Penjualan,45000,,"2x Salted Caramel, 1x Vanilla",Campuran,3,0,45000,0,Sore,0,2026-10-04
+#2-0217,Kasir 2,2026-10-03,Sabtu,00:21,Tunai,Penjualan,45000,,"1x Kopi Aren, 1x Matcha, 1x Vanilla",Campuran,3,0,45000,0,Sore,0,2026-10-04
+#2-0218,Kasir 2,2026-10-03,Sabtu,00:23,Tunai,Penjualan,8000,,1x Cookies,makanan,1,0,8000,0,Sore,0,2026-10-04
+#1-0408,Kasir 1,2026-10-04,Minggu,16:20,QRIS,Penjualan,23000,,"1x Chocoo, 1x Cookies",Campuran,2,16,23000,0,Pagi,0,2026-10-04
+#1-0409,Kasir 1,2026-10-04,Minggu,16:21,Tunai,Penjualan,35000,,"2x Salted Caramel, 1x Kacang",Campuran,3,16,35000,0,Pagi,0,2026-10-04
+#1-0410,Kasir 1,2026-10-04,Minggu,16:22,Tunai,Penjualan,23000,,"1x Kopi Aren, 1x Cookies",Campuran,2,16,23000,0,Pagi,0,2026-10-04
+#1-0413,Kasir 1,2026-10-04,Minggu,16:23,Tunai,Penjualan,68000,,"1x Vanilla, 1x Chocoo, 1x Matcha, 1x Salted Caramel, 1x Cookies",Campuran,5,16,68000,0,Pagi,0,2026-10-04
+#1-0411,Kasir 1,2026-10-04,Minggu,16:23,Tunai,Penjualan,30000,,"1x Kopi Cream, 1x Kopi Aren",coffe,2,16,30000,0,Pagi,0,2026-10-04
+#1-0412,Kasir 1,2026-10-04,Minggu,16:23,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,16,15000,0,Pagi,0,2026-10-04
+#1-0414,Kasir 1,2026-10-04,Minggu,16:24,Tunai,Penjualan,10000,,2x Kacang,makanan,2,16,10000,0,Pagi,0,2026-10-04
+#1-0415,Kasir 1,2026-10-04,Minggu,16:24,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,16,15000,0,Pagi,0,2026-10-04
+#1-0416,Kasir 1,2026-10-04,Minggu,16:24,Tunai,Penjualan,30000,,"1x Butterscotch, 1x Kopi Aren",coffe,2,16,30000,0,Pagi,0,2026-10-04
+#1-0417,Kasir 1,2026-10-04,Minggu,23:25,Tunai,Penjualan,45000,,"1x Kopi Cream, 2x Kopi Signature",coffe,3,23,45000,0,Sore,0,2026-10-04
+#1-0418,Kasir 1,2026-10-04,Minggu,23:26,Tunai,Penjualan,46000,,"2x Salted Caramel, 2x Cookies",Campuran,4,23,46000,0,Sore,0,2026-10-04
+#1-0419,Kasir 1,2026-10-04,Minggu,23:27,QRIS,Penjualan,45000,,"1x Kopi Cream, 1x Kopi Signature, 1x Kopi Aren",coffe,3,23,45000,0,Sore,0,2026-10-04
+#1-0422,Kasir 1,2026-10-04,Minggu,23:28,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,23,15000,0,Sore,0,2026-10-04
+#1-0420,Kasir 1,2026-10-04,Minggu,23:28,Tunai,Penjualan,45000,,"1x Salted Caramel, 1x Chocoo, 1x Kopi Vanilla",Campuran,3,23,45000,0,Sore,0,2026-10-04
+#1-0421,Kasir 1,2026-10-04,Minggu,23:28,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,23,15000,0,Sore,0,2026-10-04
+#1-0423,Kasir 1,2026-10-04,Minggu,23:29,Tunai,Penjualan,30000,,"1x Kopi Aren, 1x Chocoo",Campuran,2,23,30000,0,Sore,0,2026-10-04
+#1-0424,Kasir 1,2026-10-04,Minggu,23:34,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,23,15000,0,Sore,0,2026-10-04
+#1-0425,Kasir 1,2026-10-04,Minggu,23:59,Tunai,Penjualan,5000,,1x Tempe,makanan,1,23,5000,0,Sore,0,2026-10-04
+#1-0426,Kasir 1,2026-10-05,Senin,20:25,Tunai,Penjualan,80000,,"1x Item Lainnya (No Category), 1x Kopi Pandan, 2x Chocoo, 1x Red Velvet, 1x Kopi Aren",Campuran,6,20,80000,0,Sore,0,2026-10-05
+#1-0427,Kasir 1,2026-10-05,Senin,20:31,Tunai,Penjualan,60000,,"1x Kopi Vanilla, 1x Signature Peach, 1x Red Velvet, 1x Chocoo",Campuran,4,20,60000,0,Sore,0,2026-10-05
+#1-0428,Kasir 1,2026-10-05,Senin,20:32,Tunai,Penjualan,30000,,"1x Salted Caramel, 1x Kopi Cream",coffe,2,20,30000,0,Sore,0,2026-10-05
+#1-0429,Kasir 1,2026-10-05,Senin,21:02,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,21,15000,0,Sore,0,2026-10-05
+#1-0430,Kasir 1,2026-10-05,Senin,21:02,Tunai,Penjualan,15000,,1x Vanilla,non coffe,1,21,15000,0,Sore,0,2026-10-05
+#1-0431,Kasir 1,2026-10-05,Senin,21:03,Tunai,Penjualan,20000,,"1x Kacang, 1x Signature Peach",Campuran,2,21,20000,0,Sore,0,2026-10-05
+#1-0432,Kasir 1,2026-10-05,Senin,21:07,QRIS,Penjualan,15000,,1x Salted Caramel,coffe,1,21,15000,0,Sore,0,2026-10-05
+#1-0433,Kasir 1,2026-10-05,Senin,21:28,Tunai,Penjualan,15000,,1x Signature Peach,coffe,1,21,15000,0,Sore,0,2026-10-05
+#1-0436,Kasir 1,2026-10-05,Senin,21:51,Tunai,Penjualan,30000,,"1x Kopi Vanilla, 1x Kopi Pandan",coffe,2,21,30000,0,Sore,0,2026-10-05
+#1-0434,Kasir 1,2026-10-05,Senin,21:51,Tunai,Penjualan,60000,,"1x Kopi Signature, 1x Kopi Vanilla, 2x Matcha",Campuran,4,21,60000,0,Sore,0,2026-10-05
+#1-0435,Kasir 1,2026-10-05,Senin,21:51,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,21,15000,0,Sore,0,2026-10-05
+#1-0437,Kasir 1,2026-10-05,Senin,21:52,Tunai,Penjualan,30000,,2x Kopi Aren,coffe,2,21,30000,0,Sore,0,2026-10-05
+#1-0438,Kasir 1,2026-10-05,Senin,22:50,Tunai,Penjualan,30000,,"1x Vanilla, 1x Kopi Aren",Campuran,2,22,30000,0,Sore,0,2026-10-05
+#1-0439,Kasir 1,2026-10-05,Senin,22:51,Tunai,Penjualan,30000,,"1x Salted Caramel, 1x Chocoo",Campuran,2,22,30000,0,Sore,0,2026-10-05
+#1-0440,Kasir 1,2026-10-05,Senin,22:52,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,22,15000,0,Sore,0,2026-10-05
+#1-0441,Kasir 1,2026-10-05,Senin,22:52,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,22,15000,0,Sore,0,2026-10-05
+#1-0442,Kasir 1,2026-10-05,Senin,22:54,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,22,15000,0,Sore,0,2026-10-05
+#1-0443,Kasir 1,2026-10-05,Senin,23:13,Tunai,Penjualan,30000,,2x Kopi Aren,coffe,2,23,30000,0,Sore,0,2026-10-05
+#1-0444,Kasir 1,2026-10-05,Senin,23:29,Tunai,Penjualan,15000,,1x Butterscotch,coffe,1,23,15000,0,Sore,0,2026-10-05
+#1-0445,Kasir 1,2026-10-05,Senin,23:29,Tunai,Penjualan,23000,,"1x Red Velvet, 1x Cookies",Campuran,2,23,23000,0,Sore,0,2026-10-05
+#1-0446,Kasir 1,2026-10-05,Senin,23:30,Tunai,Penjualan,30000,,"1x Kopi Signature, 1x Kopi Vanilla",coffe,2,23,30000,0,Sore,0,2026-10-05
+#1-0447,Kasir 1,2026-10-05,Senin,23:34,Tunai,Penjualan,12000,,1x Americano,coffe,1,23,12000,0,Sore,0,2026-10-05
+#1-0448,Kasir 1,2026-10-05,Senin,23:57,QRIS,Penjualan,5000,,1x Kacang,makanan,1,23,5000,0,Sore,0,2026-10-05
+#1-0449,Kasir 1,2026-10-06,Selasa,00:00,QRIS,Penjualan,30000,,"1x Chocoo, 1x Kopi Pandan",Campuran,2,0,30000,1,Sore,0,2026-10-06
+#1-0450,Kasir 1,2026-10-05,Senin,00:01,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,0,15000,0,Sore,0,2026-10-06
+#1-0451,Kasir 1,2026-10-06,Selasa,21:57,QRIS,Penjualan,15000,,1x Kopi Pandan,coffe,1,21,15000,0,Sore,0,2026-10-06
+#1-0452,Kasir 1,2026-10-06,Selasa,21:58,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,21,15000,0,Sore,0,2026-10-06
+#1-0453,Kasir 1,2026-10-06,Selasa,21:58,Tunai,Penjualan,5000,,1x Tempe,makanan,1,21,5000,0,Sore,0,2026-10-06
+#1-0454,Kasir 1,2026-10-06,Selasa,21:58,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,21,15000,0,Sore,0,2026-10-06
+#1-0455,Kasir 1,2026-10-06,Selasa,21:58,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,21,15000,0,Sore,0,2026-10-06
+#1-0456,Kasir 1,2026-10-06,Selasa,21:58,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,21,15000,0,Sore,0,2026-10-06
+#1-0457,Kasir 1,2026-10-06,Selasa,21:58,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,21,15000,0,Sore,0,2026-10-06
+#1-0458,Kasir 1,2026-10-06,Selasa,21:58,Tunai,Penjualan,10000,,1x Sewa PS (PlayBox),ps,1,21,10000,0,Sore,0,2026-10-06
+#1-0459,Kasir 1,2026-10-06,Selasa,21:59,Tunai,Penjualan,30000,,"1x Kopi Aren, 1x Kopi Signature",coffe,2,21,30000,0,Sore,0,2026-10-06
+#1-0460,Kasir 1,2026-10-06,Selasa,21:59,Tunai,Penjualan,45000,,"1x Salted Caramel, 1x Kopi Cream, 1x Chocoo",Campuran,3,21,45000,0,Sore,0,2026-10-06
+#1-0461,Kasir 1,2026-10-06,Selasa,21:59,QRIS,Penjualan,91000,,"2x Cookies, 1x Salted Caramel, 1x Vanilla, 2x Chocoo, 1x Kopi Aren",Campuran,7,21,91000,0,Sore,0,2026-10-06
+#1-0462,Kasir 1,2026-10-06,Selasa,21:59,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,21,15000,0,Sore,0,2026-10-06
+#1-0463,Kasir 1,2026-10-06,Selasa,22:00,QRIS,Penjualan,15000,,1x Kopi Pandan,coffe,1,22,15000,0,Sore,0,2026-10-06
+#1-0464,Kasir 1,2026-10-06,Selasa,22:00,Tunai,Penjualan,15000,,1x Kopi Pandan,coffe,1,22,15000,0,Sore,0,2026-10-06
+#1-0465,Kasir 1,2026-10-06,Selasa,23:31,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,23,15000,0,Sore,0,2026-10-06
+#1-0466,Kasir 1,2026-10-06,Selasa,23:42,QRIS,Penjualan,10000,,2x Kacang,makanan,2,23,10000,0,Sore,0,2026-10-06
+#1-0469,Kasir 1,2026-10-07,Rabu,18:34,QRIS,Penjualan,15000,,"1x Tempe, 1x Item Lainnya (No Category), 1x Kacang",Campuran,3,18,15000,0,Sore,0,2026-10-07
+#1-0467,Kasir 1,2026-10-07,Rabu,18:34,QRIS,Penjualan,15000,,1x Salted Caramel,coffe,1,18,15000,0,Sore,0,2026-10-07
+#1-0468,Kasir 1,2026-10-07,Rabu,18:34,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,18,15000,0,Sore,0,2026-10-07
+#1-0470,Kasir 1,2026-10-07,Rabu,18:35,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,18,15000,0,Sore,0,2026-10-07
+#1-0471,Kasir 1,2026-10-07,Rabu,18:35,Tunai,Penjualan,5000,,1x Tempe,makanan,1,18,5000,0,Sore,0,2026-10-07
+#1-0472,Kasir 1,2026-10-07,Rabu,19:22,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,19,15000,0,Sore,0,2026-10-07
+#1-0473,Kasir 1,2026-10-07,Rabu,19:46,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,19,15000,0,Sore,0,2026-10-07
+#1-0474,Kasir 1,2026-10-07,Rabu,20:11,Tunai,Penjualan,30000,,"1x Salted Caramel, 1x Kopi Cream",coffe,2,20,30000,0,Sore,0,2026-10-07
+#1-0475,Kasir 1,2026-10-07,Rabu,23:07,QRIS,Penjualan,15000,,1x Kopi Aren,coffe,1,23,15000,0,Sore,0,2026-10-07
+#1-0476,Kasir 1,2026-10-07,Rabu,23:07,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,23,15000,0,Sore,0,2026-10-07
+#1-0477,Kasir 1,2026-10-07,Rabu,23:14,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,23,15000,0,Sore,0,2026-10-07
+#1-0478,Kasir 1,2026-10-07,Rabu,23:29,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,23,15000,0,Sore,0,2026-10-07
+#1-0479,Kasir 1,2026-10-07,Rabu,23:47,QRIS,Penjualan,20000,,"1x Kacang, 1x Kopi Cream",Campuran,2,23,20000,0,Sore,0,2026-10-07
+#1-0481,Kasir 1,2026-10-08,Kamis,23:43,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,23,15000,0,Sore,0,2026-10-08
+#1-0480,Kasir 1,2026-10-08,Kamis,23:43,QRIS,Penjualan,30000,,"1x Kopi Aren, 1x Chocoo",Campuran,2,23,30000,0,Sore,0,2026-10-08
+#1-0483,Kasir 1,2026-10-08,Kamis,23:44,Tunai,Penjualan,10000,,"1x Item Lainnya (No Category), 1x Tempe",Campuran,2,23,10000,0,Sore,0,2026-10-08
+#1-0484,Kasir 1,2026-10-08,Kamis,23:44,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,23,15000,0,Sore,0,2026-10-08
+#1-0485,Kasir 1,2026-10-08,Kamis,23:44,Tunai,Penjualan,15000,,1x Kopi Pandan,coffe,1,23,15000,0,Sore,0,2026-10-08
+#1-0486,Kasir 1,2026-10-08,Kamis,23:44,Tunai,Penjualan,15000,,1x Signature Peach,coffe,1,23,15000,0,Sore,0,2026-10-08
+#1-0487,Kasir 1,2026-10-08,Kamis,23:44,Tunai,Penjualan,45000,,"2x Kopi Aren, 1x Kopi Signature",coffe,3,23,45000,0,Sore,0,2026-10-08
+#1-0488,Kasir 1,2026-10-08,Kamis,23:44,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,23,15000,0,Sore,0,2026-10-08
+#1-0482,Kasir 1,2026-10-08,Kamis,23:44,Tunai,Penjualan,12000,,1x Americano,coffe,1,23,12000,0,Sore,0,2026-10-08
+#1-0489,Kasir 1,2026-10-08,Kamis,23:45,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,23,15000,0,Sore,0,2026-10-08
+#1-0490,Kasir 1,2026-10-08,Kamis,23:45,Tunai,Penjualan,5000,,1x Kacang,makanan,1,23,5000,0,Sore,0,2026-10-08
+#1-0491,Kasir 1,2026-10-08,Kamis,23:45,Tunai,Penjualan,45000,,"2x Kopi Aren, 1x Kopi Signature",coffe,3,23,45000,0,Sore,0,2026-10-08
+#1-0492,Kasir 1,2026-10-08,Kamis,23:45,Tunai,Penjualan,30000,,"1x Kopi Signature, 1x Salted Caramel",coffe,2,23,30000,0,Sore,0,2026-10-08
+#1-0495,Kasir 1,2026-10-08,Kamis,23:47,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,23,15000,0,Sore,0,2026-10-08
+#1-0493,Kasir 1,2026-10-08,Kamis,23:47,Tunai,Penjualan,30000,,"1x Kopi Signature, 1x Kopi Aren",coffe,2,23,30000,0,Sore,0,2026-10-08
+#1-0494,Kasir 1,2026-10-08,Kamis,23:47,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,23,15000,0,Sore,0,2026-10-08
+#1-0496,Kasir 1,2026-10-08,Kamis,00:01,Tunai,Pengembalian,15000,Pengembalian uang #1-0480,1x Kopi Aren,coffe,1,0,-15000,0,Sore,0,2026-10-09
+#1-0497,Kasir 1,2026-10-08,Kamis,00:08,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,0,15000,0,Sore,0,2026-10-09
+#1-0498,Kasir 1,2026-10-09,Jumat,19:18,Tunai,Penjualan,130000,,"1x Salted Caramel, 1x Red Velvet, 2x Kopi Aren, 1x Kopi Vanilla, 2x Kopi Signature, 1x Kopi Pandan, 1x Item Lainnya (No Category), 1x Tempe",Campuran,10,19,130000,0,Sore,0,2026-10-09
+#1-0499,Kasir 1,2026-10-09,Jumat,19:18,Tunai,Penjualan,27000,,"1x Kopi Signature, 1x Americano",coffe,2,19,27000,0,Sore,0,2026-10-09
+#1-0500,Kasir 1,2026-10-09,Jumat,19:20,QRIS,Penjualan,20000,,"1x Kopi Signature, 1x Item Lainnya (No Category)",Campuran,2,19,20000,0,Sore,0,2026-10-09
+#1-0501,Kasir 1,2026-10-09,Jumat,23:41,Tunai,Penjualan,210000,,"2x Banana Coffe, 2x Kopi Cream, 4x Kopi Signature, 2x Kopi Pandan, 1x Salted Caramel, 3x Kopi Aren",coffe,14,23,210000,0,Sore,0,2026-10-09
+#1-0502,Kasir 1,2026-10-09,Jumat,23:42,Tunai,Penjualan,30000,,2x Kopi Aren,coffe,2,23,30000,0,Sore,0,2026-10-09
+#1-0503,Kasir 1,2026-10-09,Jumat,23:42,Tunai,Penjualan,30000,,"1x Kopi Signature, 1x Matcha",Campuran,2,23,30000,0,Sore,0,2026-10-09
+#1-0504,Kasir 1,2026-10-09,Jumat,00:07,Tunai,Penjualan,30000,,"1x Butterscotch, 1x Chocoo",Campuran,2,0,30000,0,Sore,0,2026-10-10
+#3-0001,Kasir 3,2026-10-10,Sabtu,19:02,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,19,15000,0,Sore,0,2026-10-10
+#3-0002,Kasir 3,2026-10-10,Sabtu,19:02,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,19,15000,0,Sore,0,2026-10-10
+#3-0003,Kasir 3,2026-10-10,Sabtu,19:02,QRIS,Penjualan,15000,,1x Chocoo,non coffe,1,19,15000,0,Sore,0,2026-10-10
+#3-0004,Kasir 3,2026-10-10,Sabtu,19:23,Tunai,Penjualan,75000,,"1x Kopi Signature, 2x Chocoo, 2x Kopi Aren",Campuran,5,19,75000,0,Sore,0,2026-10-10
+#3-0005,Kasir 3,2026-10-10,Sabtu,19:28,Tunai,Penjualan,53000,,"1x Kopi Aren, 2x Chocoo, 1x Cookies",Campuran,4,19,53000,0,Sore,0,2026-10-10
+#3-0006,Kasir 3,2026-10-10,Sabtu,19:40,Tunai,Penjualan,30000,,2x Kopi Aren,coffe,2,19,30000,0,Sore,0,2026-10-10
+#3-0007,Kasir 3,2026-10-10,Sabtu,20:35,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,20,15000,0,Sore,0,2026-10-10
+#3-0008,Kasir 3,2026-10-10,Sabtu,22:38,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,22,15000,0,Sore,0,2026-10-10
+#3-0009,Kasir 3,2026-10-10,Sabtu,23:29,QRIS,Penjualan,1320000,,"38x Kopi Aren, 9x Salted Caramel, 27x Chocoo, 4x Vanilla, 1x Red Velvet, 1x Kopi Cream, 1x Banana Coffe, 4x Matcha, 1x Signature Peach, 1x Kopi Vanilla, 1x Kopi Signature",Campuran,88,23,1320000,0,Sore,1,2026-10-10
+#3-0010,Kasir 3,2026-10-10,Sabtu,23:52,Tunai,Penjualan,90000,,"3x Kopi Aren, 1x Kopi Vanilla, 2x Chocoo",Campuran,6,23,90000,0,Sore,0,2026-10-10
+#3-0011,Kasir 3,2026-10-10,Sabtu,23:52,Tunai,Penjualan,10000,,"1x Item Lainnya (No Category), 1x Tempe",Campuran,2,23,10000,0,Sore,0,2026-10-10
+#3-0012,Kasir 3,2026-10-10,Sabtu,23:55,Tunai,Penjualan,10000,,"1x Tempe, 1x Item Lainnya (No Category)",Campuran,2,23,10000,0,Sore,0,2026-10-10
+#1-0505,Kasir 1,2026-10-12,Senin,18:40,Tunai,Penjualan,30000,,"1x Signature Peach, 1x Kopi Signature",coffe,2,18,30000,0,Sore,0,2026-10-12
+#1-0506,Kasir 1,2026-10-12,Senin,22:39,Tunai,Penjualan,10000,,"1x Kacang, 1x Item Lainnya (No Category)",Campuran,2,22,10000,0,Sore,0,2026-10-12
+#1-0507,Kasir 1,2026-10-12,Senin,22:41,Tunai,Penjualan,225000,,"1x Americano, 6x Kopi Aren, 3x Kopi Cream, 1x Cookies, 3x Salted Caramel, 1x Kopi Signature, 1x Tempe, 1x Kacang",Campuran,17,22,225000,0,Sore,0,2026-10-12
+#1-0508,Kasir 1,2026-10-12,Senin,23:15,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,23,15000,0,Sore,0,2026-10-12
+#1-0509,Kasir 1,2026-10-13,Selasa,00:00,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,0,15000,1,Sore,0,2026-10-13
+#1-0510,Kasir 1,2026-10-13,Selasa,22:00,Tunai,Penjualan,288000,,"1x Kacang, 1x Americano, 6x Salted Caramel, 3x Chocoo, 1x Matcha, 2x Cookies, 3x Kopi Aren, 1x Kopi Cream, 2x Kopi Pandan, 1x Vanilla",Campuran,21,22,288000,0,Sore,0,2026-10-13
+#1-0511,Kasir 1,2026-10-13,Selasa,22:12,Tunai,Penjualan,30000,,"1x Salted Caramel, 1x Kopi Signature",coffe,2,22,30000,0,Sore,0,2026-10-13
+#1-0512,Kasir 1,2026-10-13,Selasa,22:22,Tunai,Penjualan,8000,,1x Cookies,makanan,1,22,8000,0,Sore,0,2026-10-13
+#1-0513,Kasir 1,2026-10-13,Selasa,22:23,QRIS,Penjualan,60000,,"1x Salted Caramel, 2x Kopi Cream, 1x Kopi Signature",coffe,4,22,60000,0,Sore,0,2026-10-13
+#1-0514,Kasir 1,2026-10-13,Selasa,22:23,QRIS,Penjualan,15000,,1x Vanilla,non coffe,1,22,15000,0,Sore,0,2026-10-13
+#1-0515,Kasir 1,2026-10-13,Selasa,22:27,Tunai,Penjualan,20737,,"2x Cookies (@Rp7.950), 1x Kacang (Rp4.837)",makanan,3,22,20737,0,Sore,0,2026-10-13
+#1-0516,Kasir 1,2026-10-13,Selasa,23:43,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,23,15000,0,Sore,0,2026-10-13
+#1-0517,Kasir 1,2026-10-14,Rabu,22:09,Tunai,Penjualan,235000,,"1x Americano, 2x Red Velvet, 1x Kacang, 1x Kopi Aren, 1x Salted Caramel, 1x Banana Coffe, 1x Signature Peach, 3x Kopi Signature, 2x Kopi Cream, 2x Matcha, 1x Chocoo, 1x Cookies",Campuran,17,22,235000,0,Sore,0,2026-10-14
+#1-0518,Kasir 1,2026-10-14,Rabu,22:12,Tunai,Pengembalian,12000,Pengembalian uang #1-0517,1x Americano,coffe,1,22,-12000,0,Sore,0,2026-10-14
+#1-0519,Kasir 1,2026-10-14,Rabu,22:12,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,22,15000,0,Sore,0,2026-10-14
+#1-0520,Kasir 1,2026-10-14,Rabu,22:39,Tunai,Penjualan,30000,,"1x Signature Peach, 1x Chocoo",Campuran,2,22,30000,0,Sore,0,2026-10-14
+#1-0521,Kasir 1,2026-10-14,Rabu,22:40,Tunai,Penjualan,5000,,1x Kacang,makanan,1,22,5000,0,Sore,0,2026-10-14
+#1-0522,Kasir 1,2026-10-14,Rabu,23:04,Tunai,Penjualan,15000,,1x Red Velvet,non coffe,1,23,15000,0,Sore,0,2026-10-14
+#1-0523,Kasir 1,2026-10-14,Rabu,23:05,Tunai,Penjualan,30000,,"1x Kopi Signature, 1x Kopi Cream",coffe,2,23,30000,0,Sore,0,2026-10-14
+#2-0219,Kasir 2,2026-10-15,Kamis,18:40,Tunai,Penjualan,30000,,"1x Kopi Cream, 1x Kopi Pandan",coffe,2,18,30000,0,Sore,0,2026-10-15
+#2-0223,Kasir 2,2026-10-15,Kamis,18:41,Tunai,Penjualan,15000,,1x Red Velvet,non coffe,1,18,15000,0,Sore,0,2026-10-15
+#2-0221,Kasir 2,2026-10-15,Kamis,18:41,Tunai,Penjualan,15000,,1x Red Velvet,non coffe,1,18,15000,0,Sore,0,2026-10-15
+#2-0222,Kasir 2,2026-10-15,Kamis,18:41,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,18,15000,0,Sore,0,2026-10-15
+#2-0220,Kasir 2,2026-10-15,Kamis,18:41,Tunai,Penjualan,45000,,"2x Kopi Aren, 1x Signature Peach",coffe,3,18,45000,0,Sore,0,2026-10-15
+#2-0224,Kasir 2,2026-10-15,Kamis,18:42,Tunai,Penjualan,30000,,"1x Salted Caramel, 1x Kopi Nakal",coffe,2,18,30000,0,Sore,0,2026-10-15
+#2-0225,Kasir 2,2026-10-15,Kamis,18:42,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,18,15000,0,Sore,0,2026-10-15
+#2-0226,Kasir 2,2026-10-15,Kamis,18:59,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,18,15000,0,Sore,0,2026-10-15
+#2-0227,Kasir 2,2026-10-15,Kamis,21:14,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,21,15000,0,Sore,0,2026-10-15
+#2-0228,Kasir 2,2026-10-15,Kamis,22:10,QRIS,Penjualan,45000,,"2x Kopi Aren, 1x Kopi Signature",coffe,3,22,45000,0,Sore,0,2026-10-15
+#2-0229,Kasir 2,2026-10-15,Kamis,22:47,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,22,15000,0,Sore,0,2026-10-15
+#2-0230,Kasir 2,2026-10-15,Kamis,22:58,Tunai,Penjualan,20000,,"1x Kopi Cream, 1x Tempe",Campuran,2,22,20000,0,Sore,0,2026-10-15
+#2-0231,Kasir 2,2026-10-15,Kamis,23:41,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,23,15000,0,Sore,0,2026-10-15
+#2-0233,Kasir 2,2026-10-16,Jumat,16:25,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,16,15000,0,Pagi,0,2026-10-16
+#2-0232,Kasir 2,2026-10-16,Jumat,16:25,QRIS,Penjualan,30000,,"1x Kopi Signature, 1x Kopi Aren",coffe,2,16,30000,0,Pagi,0,2026-10-16
+#2-0234,Kasir 2,2026-10-16,Jumat,17:28,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,17,15000,0,Pagi,0,2026-10-16
+#2-0236,Kasir 2,2026-10-16,Jumat,17:29,Tunai,Penjualan,30000,,"1x Kopi Aren, 1x Kopi Signature",coffe,2,17,30000,0,Pagi,0,2026-10-16
+#2-0237,Kasir 2,2026-10-16,Jumat,17:29,Tunai,Penjualan,30000,,"1x Chocoo, 1x Kopi Cream",Campuran,2,17,30000,0,Pagi,0,2026-10-16
+#2-0235,Kasir 2,2026-10-16,Jumat,17:29,QRIS,Penjualan,30000,,"1x Kopi Cream, 1x Salted Caramel",coffe,2,17,30000,0,Pagi,0,2026-10-16
+#2-0238,Kasir 2,2026-10-16,Jumat,18:35,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,18,15000,0,Sore,0,2026-10-16
+#1-0524,Kasir 1,2026-10-16,Jumat,20:13,Tunai,Penjualan,75000,,"1x Kopi Cream, 2x Salted Caramel, 1x Kopi Aren, 1x Kopi Signature",coffe,5,20,75000,0,Sore,0,2026-10-16
+#1-0525,Kasir 1,2026-10-16,Jumat,20:21,Tunai,Penjualan,15000,,1x Mocha,coffe,1,20,15000,0,Sore,0,2026-10-16
+#1-0526,Kasir 1,2026-10-16,Jumat,20:22,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,20,15000,0,Sore,0,2026-10-16
+#1-0527,Kasir 1,2026-10-16,Jumat,20:31,QRIS,Penjualan,15000,,1x Butterscotch,coffe,1,20,15000,0,Sore,0,2026-10-16
+#1-0528,Kasir 1,2026-10-16,Jumat,21:56,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,21,15000,0,Sore,0,2026-10-16
+#1-0529,Kasir 1,2026-10-16,Jumat,22:41,Tunai,Penjualan,5000,,1x Item Lainnya (No Category),no category,1,22,5000,0,Sore,0,2026-10-16
+#1-0530,Kasir 1,2026-10-16,Jumat,23:16,QRIS,Penjualan,5000,,1x Kacang,makanan,1,23,5000,0,Sore,0,2026-10-16
+#1-0531,Kasir 1,2026-10-16,Jumat,23:19,QRIS,Penjualan,15000,,1x Kopi Signature,coffe,1,23,15000,0,Sore,0,2026-10-16
+#1-0532,Kasir 1,2026-10-16,Jumat,23:44,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,23,15000,0,Sore,0,2026-10-16
+#1-0533,Kasir 1,2026-10-16,Jumat,23:59,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,23,15000,0,Sore,0,2026-10-16
+#2-0239,Kasir 2,2026-10-17,Sabtu,14:54,Tunai,Penjualan,15000,,1x Banana Coffe,coffe,1,14,15000,0,Pagi,0,2026-10-17
+#2-0240,Kasir 2,2026-10-17,Sabtu,14:54,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,14,15000,0,Pagi,0,2026-10-17
+#2-0241,Kasir 2,2026-10-17,Sabtu,14:55,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,14,15000,0,Pagi,0,2026-10-17
+#2-0242,Kasir 2,2026-10-17,Sabtu,14:55,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,14,15000,0,Pagi,0,2026-10-17
+#2-0243,Kasir 2,2026-10-17,Sabtu,14:55,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,14,15000,0,Pagi,0,2026-10-17
+#2-0244,Kasir 2,2026-10-17,Sabtu,14:55,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,14,15000,0,Pagi,0,2026-10-17
+#2-0245,Kasir 2,2026-10-17,Sabtu,14:55,Tunai,Penjualan,30000,,"1x Salted Caramel, 1x Kopi Vanilla",coffe,2,14,30000,0,Pagi,0,2026-10-17
+#2-0246,Kasir 2,2026-10-17,Sabtu,14:56,Tunai,Penjualan,5000,,1x Kacang,makanan,1,14,5000,0,Pagi,0,2026-10-17
+#2-0247,Kasir 2,2026-10-17,Sabtu,19:22,Tunai,Penjualan,30000,,"1x Matcha, 1x Kopi Cream",Campuran,2,19,30000,0,Sore,0,2026-10-17
+#2-0248,Kasir 2,2026-10-17,Sabtu,21:01,Tunai,Penjualan,30000,,"1x Matcha, 1x Kopi Cream",Campuran,2,21,30000,0,Sore,0,2026-10-17
+#2-0249,Kasir 2,2026-10-17,Sabtu,21:01,Tunai,Penjualan,45000,,"1x Chocoo, 1x Salted Caramel, 1x Matcha",Campuran,3,21,45000,0,Sore,0,2026-10-17
+#2-0250,Kasir 2,2026-10-17,Sabtu,22:16,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,22,15000,0,Sore,0,2026-10-17
+#2-0252,Kasir 2,2026-10-17,Sabtu,22:22,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,22,15000,0,Sore,0,2026-10-17
+#2-0251,Kasir 2,2026-10-17,Sabtu,22:22,QRIS,Penjualan,15000,,1x Matcha,non coffe,1,22,15000,0,Sore,0,2026-10-17
+#2-0254,Kasir 2,2026-10-17,Sabtu,23:58,Tunai,Penjualan,15000,,1x Red Velvet,non coffe,1,23,15000,0,Sore,0,2026-10-17
+#2-0253,Kasir 2,2026-10-17,Sabtu,23:58,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,23,15000,0,Sore,0,2026-10-17
+#2-0255,Kasir 2,2026-10-17,Sabtu,00:06,Tunai,Penjualan,10000,,"1x Tempe, 1x Kacang",makanan,2,0,10000,0,Sore,0,2026-10-18
+#2-0256,Kasir 2,2026-10-18,Minggu,16:42,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,16,15000,0,Pagi,0,2026-10-18
+#2-0257,Kasir 2,2026-10-18,Minggu,16:42,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,16,15000,0,Pagi,0,2026-10-18
+#2-0258,Kasir 2,2026-10-18,Minggu,16:42,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,16,15000,0,Pagi,0,2026-10-18
+#2-0259,Kasir 2,2026-10-18,Minggu,17:38,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,17,15000,0,Pagi,0,2026-10-18
+#2-0260,Kasir 2,2026-10-18,Minggu,17:38,QRIS,Penjualan,15000,,1x Salted Caramel,coffe,1,17,15000,0,Pagi,0,2026-10-18
+#2-0261,Kasir 2,2026-10-18,Minggu,18:51,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,18,15000,0,Sore,0,2026-10-18
+#2-0262,Kasir 2,2026-10-18,Minggu,19:11,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,19,15000,0,Sore,0,2026-10-18
+#2-0263,Kasir 2,2026-10-18,Minggu,19:11,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,19,15000,0,Sore,0,2026-10-18
+#2-0264,Kasir 2,2026-10-18,Minggu,19:13,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,19,15000,0,Sore,0,2026-10-18
+#2-0265,Kasir 2,2026-10-18,Minggu,20:10,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,20,15000,0,Sore,0,2026-10-18
+#2-0266,Kasir 2,2026-10-18,Minggu,20:11,Tunai,Penjualan,75000,,"1x Kopi Signature, 1x Kopi Vanilla, 2x Salted Caramel, 1x Kopi Pandan",coffe,5,20,75000,0,Sore,0,2026-10-18
+#2-0267,Kasir 2,2026-10-18,Minggu,20:58,Tunai,Penjualan,5000,,1x Item Lainnya (No Category),no category,1,20,5000,0,Sore,0,2026-10-18
+#2-0268,Kasir 2,2026-10-18,Minggu,21:59,Tunai,Penjualan,38000,,"1x Kopi Aren, 1x Kopi Signature, 1x Cookies",Campuran,3,21,38000,0,Sore,0,2026-10-18
+#2-0269,Kasir 2,2026-10-18,Minggu,22:21,Tunai,Penjualan,12000,,1x Americano,coffe,1,22,12000,0,Sore,0,2026-10-18
+#2-0270,Kasir 2,2026-10-18,Minggu,23:27,Tunai,Penjualan,20000,,"1x Salted Caramel, 1x Item Lainnya (No Category)",Campuran,2,23,20000,0,Sore,0,2026-10-18
+#2-0271,Kasir 2,2026-10-18,Minggu,23:33,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,23,15000,0,Sore,0,2026-10-18
+#2-0272,Kasir 2,2026-10-18,Minggu,23:40,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,23,15000,0,Sore,0,2026-10-18
+#2-0273,Kasir 2,2026-10-18,Minggu,23:40,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,23,15000,0,Sore,0,2026-10-18
+#2-0274,Kasir 2,2026-10-19,Senin,18:34,Tunai,Pengembalian,15000,Pengembalian uang #2-0271,1x Kopi Aren,coffe,1,18,-15000,0,Sore,0,2026-10-19
+#2-0275,Kasir 2,2026-10-19,Senin,18:34,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,18,15000,0,Sore,0,2026-10-19
+#2-0276,Kasir 2,2026-10-19,Senin,18:35,Tunai,Penjualan,45000,,"1x Kopi Signature, 1x Kopi Vanilla, 1x Vanilla",Campuran,3,18,45000,0,Sore,0,2026-10-19
+#1-0534,Kasir 1,2026-10-19,Senin,18:41,Tunai,Penjualan,143000,,"1x Cookies, 1x Butterscotch, 4x Salted Caramel, 2x Kopi Aren, 1x Kopi Signature, 1x Matcha",Campuran,10,18,143000,0,Sore,0,2026-10-19
+#1-0535,Kasir 1,2026-10-19,Senin,18:41,Tunai,Penjualan,35000,,"1x Kopi Aren, 1x Salted Caramel, 1x Kacang",Campuran,3,18,35000,0,Sore,0,2026-10-19
+#1-0536,Kasir 1,2026-10-19,Senin,21:18,Tunai,Penjualan,30000,,2x Chocoo,non coffe,2,21,30000,0,Sore,0,2026-10-19
+#1-0537,Kasir 1,2026-10-19,Senin,21:42,Tunai,Penjualan,30000,,"1x Kopi Aren, 1x Salted Caramel",coffe,2,21,30000,0,Sore,0,2026-10-19
+#1-0538,Kasir 1,2026-10-19,Senin,22:15,QRIS,Penjualan,15000,,1x Matcha,non coffe,1,22,15000,0,Sore,0,2026-10-19
+#1-0539,Kasir 1,2026-10-19,Senin,22:20,QRIS,Penjualan,30000,,"1x Kopi Aren, 1x Red Velvet",Campuran,2,22,30000,0,Sore,0,2026-10-19
+#1-0540,Kasir 1,2026-10-19,Senin,23:12,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,23,15000,0,Sore,0,2026-10-19
+#1-0541,Kasir 1,2026-10-19,Senin,23:13,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,23,15000,0,Sore,0,2026-10-19
+#1-0542,Kasir 1,2026-10-19,Senin,23:14,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,23,15000,0,Sore,0,2026-10-19
+#1-0543,Kasir 1,2026-10-19,Senin,23:15,Tunai,Penjualan,12000,,1x Americano,coffe,1,23,12000,0,Sore,0,2026-10-19
+#1-0544,Kasir 1,2026-10-19,Senin,23:21,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,23,15000,0,Sore,0,2026-10-19
+#1-0545,Kasir 1,2026-10-19,Senin,23:22,Tunai,Penjualan,20000,,"1x Kacang, 1x Kopi Signature",Campuran,2,23,20000,0,Sore,0,2026-10-19
+#1-0546,Kasir 1,2026-10-19,Senin,23:32,Tunai,Penjualan,27000,,"1x Matcha, 1x Americano",Campuran,2,23,27000,0,Sore,0,2026-10-19
+#1-0547,Kasir 1,2026-10-19,Senin,23:34,Tunai,Penjualan,8000,,1x Cookies,makanan,1,23,8000,0,Sore,0,2026-10-19
+#2-0277,Kasir 2,2026-10-20,Selasa,11:02,Tunai,Penjualan,5000,,1x Kacang,makanan,1,11,5000,0,Pagi,0,2026-10-20
+#2-0278,Kasir 2,2026-10-20,Selasa,11:54,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,11,15000,0,Pagi,0,2026-10-20
+#2-0284,Kasir 2,2026-10-20,Selasa,17:57,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,17,15000,0,Pagi,0,2026-10-20
+#2-0283,Kasir 2,2026-10-20,Selasa,17:57,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,17,15000,0,Pagi,0,2026-10-20
+#2-0281,Kasir 2,2026-10-20,Selasa,17:57,Tunai,Penjualan,15000,,1x Sparkline Orange,non coffe,1,17,15000,0,Pagi,0,2026-10-20
+#2-0279,Kasir 2,2026-10-20,Selasa,17:57,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,17,15000,0,Pagi,0,2026-10-20
+#2-0282,Kasir 2,2026-10-20,Selasa,17:57,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,17,15000,0,Pagi,0,2026-10-20
+#2-0280,Kasir 2,2026-10-20,Selasa,17:57,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,17,15000,0,Pagi,0,2026-10-20
+#2-0285,Kasir 2,2026-10-20,Selasa,17:58,Tunai,Penjualan,25000,,"1x Sparkline Orange, 2x Kacang",Campuran,3,17,25000,0,Pagi,0,2026-10-20
+#2-0286,Kasir 2,2026-10-20,Selasa,17:58,QRIS,Penjualan,16000,,2x Cookies,makanan,2,17,16000,0,Pagi,0,2026-10-20
+#2-0287,Kasir 2,2026-10-20,Selasa,17:58,Tunai,Penjualan,45000,,"1x Salted Caramel, 1x Chocoo, 1x Kopi Vanilla",Campuran,3,17,45000,0,Pagi,0,2026-10-20
+#2-0288,Kasir 2,2026-10-20,Selasa,20:03,QRIS,Penjualan,15000,,1x Kopi Signature,coffe,1,20,15000,0,Sore,0,2026-10-20
+#2-0289,Kasir 2,2026-10-20,Selasa,20:04,Tunai,Penjualan,15000,,1x Matcha,non coffe,1,20,15000,0,Sore,0,2026-10-20
+#2-0290,Kasir 2,2026-10-20,Selasa,20:18,Tunai,Penjualan,60000,,"1x Matcha, 1x Salted Caramel, 1x Kopi Cream, 1x Chocoo",Campuran,4,20,60000,0,Sore,0,2026-10-20
+#2-0292,Kasir 2,2026-10-20,Selasa,20:19,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,20,15000,0,Sore,0,2026-10-20
+#2-0291,Kasir 2,2026-10-20,Selasa,20:19,Tunai,Penjualan,30000,,2x Kopi Signature,coffe,2,20,30000,0,Sore,0,2026-10-20
+#1-0548,Kasir 1,2026-10-20,Selasa,22:32,QRIS,Penjualan,12000,,1x Americano,coffe,1,22,12000,0,Sore,0,2026-10-20
+#1-0549,Kasir 1,2026-10-20,Selasa,22:32,Tunai,Penjualan,23000,,"3x Kacang, 1x Cookies",makanan,4,22,23000,0,Sore,0,2026-10-20
+#1-0550,Kasir 1,2026-10-20,Selasa,22:33,Tunai,Penjualan,45000,,"1x Salted Caramel, 1x Kopi Aren, 1x Sparkline Orange",Campuran,3,22,45000,0,Sore,0,2026-10-20
+#1-0551,Kasir 1,2026-10-21,Rabu,21:23,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,21,15000,0,Sore,0,2026-10-21
+#1-0552,Kasir 1,2026-10-21,Rabu,21:23,QRIS,Penjualan,15000,,1x Red Velvet,non coffe,1,21,15000,0,Sore,0,2026-10-21
+#1-0553,Kasir 1,2026-10-21,Rabu,21:23,Tunai,Pengembalian,15000,Pengembalian uang #1-0551,1x Kopi Aren,coffe,1,21,-15000,0,Sore,0,2026-10-21
+#1-0554,Kasir 1,2026-10-21,Rabu,21:38,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,21,15000,0,Sore,0,2026-10-21
+#1-0555,Kasir 1,2026-10-21,Rabu,21:40,Tunai,Penjualan,75000,,"1x Kopi Cream, 2x Kopi Aren, 1x Salted Caramel, 1x Matcha",Campuran,5,21,75000,0,Sore,0,2026-10-21
+#1-0556,Kasir 1,2026-10-21,Rabu,21:41,QRIS,Penjualan,55000,,"2x Salted Caramel, 1x Kopi Cream, 1x Cookies",Campuran,4,21,55000,0,Sore,0,2026-10-21
+#1-0557,Kasir 1,2026-10-21,Rabu,21:53,Tunai,Penjualan,15000,,1x Signature Peach,coffe,1,21,15000,0,Sore,0,2026-10-21
+#1-0558,Kasir 1,2026-10-21,Rabu,22:28,Tunai,Penjualan,23000,,"1x Salted Caramel, 1x Cookies",Campuran,2,22,23000,0,Sore,0,2026-10-21
+#1-0559,Kasir 1,2026-10-21,Rabu,22:30,Tunai,Penjualan,23000,,"1x Kopi Aren, 1x Cookies",Campuran,2,22,23000,0,Sore,0,2026-10-21
+#1-0560,Kasir 1,2026-10-21,Rabu,22:48,Tunai,Penjualan,8000,,1x Cookies,makanan,1,22,8000,0,Sore,0,2026-10-21
+#1-0561,Kasir 1,2026-10-21,Rabu,23:41,Tunai,Penjualan,15000,,1x Chocoo,non coffe,1,23,15000,0,Sore,0,2026-10-21
+#1-0562,Kasir 1,2026-10-21,Rabu,00:01,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,0,15000,0,Sore,0,2026-10-22
+#1-0563,Kasir 1,2026-10-22,Kamis,19:11,Tunai,Pengembalian,15000,Pengembalian uang #1-0554,1x Kopi Aren,coffe,1,19,-15000,0,Sore,0,2026-10-22
+#1-0564,Kasir 1,2026-10-22,Kamis,22:08,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,22,15000,0,Sore,0,2026-10-22
+#1-0565,Kasir 1,2026-10-22,Kamis,22:55,Tunai,Penjualan,273000,,"3x Cookies, 6x Kopi Signature, 1x Salted Caramel, 2x Kopi Pandan, 1x Kacang, 2x Kopi Aren, 1x Chocoo, 1x Kopi Cream, 1x Mocha, 1x Tempe, 1x Signature Peach, 1x Americano",Campuran,21,22,273000,0,Sore,0,2026-10-22
+#1-0566,Kasir 1,2026-10-22,Kamis,22:56,QRIS,Penjualan,60000,,"3x Kopi Signature, 1x Mocha",coffe,4,22,60000,0,Sore,0,2026-10-22
+#1-0567,Kasir 1,2026-10-22,Kamis,23:50,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,23,15000,0,Sore,0,2026-10-22
+#1-0568,Kasir 1,2026-10-23,Jumat,19:57,Tunai,Penjualan,60000,,"2x Kopi Pandan, 1x Kopi Aren, 1x Kopi Cream",coffe,4,19,60000,0,Sore,0,2026-10-23
+#1-0569,Kasir 1,2026-10-23,Jumat,19:58,Tunai,Penjualan,45000,,"1x Kopi Signature, 1x Salted Caramel, 1x Kopi Aren",coffe,3,19,45000,0,Sore,0,2026-10-23
+#1-0570,Kasir 1,2026-10-23,Jumat,23:45,QRIS,Penjualan,77000,,"1x Kacang, 1x Salted Caramel, 1x Kopi Pandan, 1x Americano, 1x Signature Peach, 1x Kopi Signature",Campuran,6,23,77000,0,Sore,0,2026-10-23
+#1-0571,Kasir 1,2026-10-23,Jumat,00:15,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,0,15000,0,Sore,0,2026-10-24
+#2-0296,Kasir 2,2026-10-25,Minggu,20:50,Tunai,Penjualan,15000,,1x Banana Coffe,coffe,1,20,15000,0,Sore,0,2026-10-25
+#2-0297,Kasir 2,2026-10-25,Minggu,20:50,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,20,15000,0,Sore,0,2026-10-25
+#2-0294,Kasir 2,2026-10-25,Minggu,20:50,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,20,15000,0,Sore,0,2026-10-25
+#2-0293,Kasir 2,2026-10-25,Minggu,20:50,Tunai,Penjualan,15000,,1x Kopi Signature,coffe,1,20,15000,0,Sore,0,2026-10-25
+#2-0295,Kasir 2,2026-10-25,Minggu,20:50,QRIS,Penjualan,15000,,1x Signature Peach,coffe,1,20,15000,0,Sore,0,2026-10-25
+#2-0298,Kasir 2,2026-10-25,Minggu,20:51,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,20,15000,0,Sore,0,2026-10-25
+#2-0299,Kasir 2,2026-10-25,Minggu,20:51,Tunai,Penjualan,12000,,1x Americano,coffe,1,20,12000,0,Sore,0,2026-10-25
+#2-0300,Kasir 2,2026-10-25,Minggu,20:51,Tunai,Penjualan,15000,,1x Salted Caramel,coffe,1,20,15000,0,Sore,0,2026-10-25
+#2-0301,Kasir 2,2026-10-25,Minggu,20:52,QRIS,Penjualan,20000,,"1x Kacang, 1x Kopi Signature",Campuran,2,20,20000,0,Sore,0,2026-10-25
+#2-0302,Kasir 2,2026-10-25,Minggu,20:52,Tunai,Penjualan,15000,,1x Kopi Vanilla,coffe,1,20,15000,0,Sore,0,2026-10-25
+#2-0303,Kasir 2,2026-10-25,Minggu,21:44,Tunai,Penjualan,15000,,1x Kopi Cream,coffe,1,21,15000,0,Sore,0,2026-10-25
+#2-0304,Kasir 2,2026-10-25,Minggu,22:54,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,22,15000,0,Sore,0,2026-10-25
+#2-0305,Kasir 2,2026-10-25,Minggu,22:55,Tunai,Penjualan,30000,,"1x Kopi Vanilla, 1x Kopi Signature",coffe,2,22,30000,0,Sore,0,2026-10-25
+#2-0306,Kasir 2,2026-10-25,Minggu,22:56,Tunai,Penjualan,15000,,1x Signature Peach,coffe,1,22,15000,0,Sore,0,2026-10-25
+#2-0307,Kasir 2,2026-10-25,Minggu,23:16,QRIS,Penjualan,15000,,1x Kopi Aren,coffe,1,23,15000,0,Sore,0,2026-10-25
+#2-0308,Kasir 2,2026-10-25,Minggu,23:16,Tunai,Penjualan,15000,,1x Kopi Aren,coffe,1,23,15000,0,Sore,0,2026-10-25
+#2-0309,Kasir 2,2026-10-26,Senin,17:38,Tunai,Penjualan,30000,,2x Kopi Cream,coffe,2,17,30000,0,Pagi,0,2026-10-26
+#1-0572,Kasir 1,2026-10-27,Selasa,22:49,Tunai,Penjualan,230000,,"4x Kopi Aren, 1x Butterscotch, 1x Kopi Signature, 3x Red Velvet, 2x Salted Caramel, 1x Kopi Cream, 2x Matcha, 1x Kacang, 1x Kopi Pandan",Campuran,16,22,230000,0,Sore,0,2026-10-27
+#1-0573,Kasir 1,2026-10-27,Selasa,22:53,Tunai,Penjualan,293000,,"2x Americano, 3x Kacang, 1x Kopi Cream, 6x Kopi Aren, 2x Chocoo, 3x Salted Caramel, 2x Red Velvet, 1x Cookies, 2x Tempe, 1x Kopi Signature",Campuran,23,22,293000,0,Sore,0,2026-10-27
+#1-0574,Kasir 1,2026-10-29,Kamis,00:00,Tunai,Penjualan,180000,,"2x Matcha, 1x Vanilla, 4x Kopi Aren, 1x Kopi Cream, 1x Salted Caramel, 2x Kopi Signature, 1x Signature Peach",Campuran,12,0,180000,1,Sore,0,2026-10-29
+#1-0575,Kasir 1,2026-10-29,Kamis,00:00,Tunai,Penjualan,27000,,"1x Banana Coffe, 1x Americano",coffe,2,0,27000,1,Sore,0,2026-10-29
+#1-0576,Kasir 1,2026-10-28,Rabu,00:02,QRIS,Penjualan,15000,,1x Kopi Aren,coffe,1,0,15000,0,Sore,0,2026-10-29
+#1-0577,Kasir 1,2026-10-31,Sabtu,10:46,Tunai,Penjualan,128000,,"1x Cookies, 2x Kopi Signature, 1x Butterscotch, 1x Chocoo, 2x Kopi Aren, 1x Banana Coffe, 1x Salted Caramel",Campuran,9,10,128000,0,Pagi,0,2026-10-31
+#1-0578,Kasir 1,2026-10-31,Sabtu,15:47,Tunai,Penjualan,105000,,"1x Kopi Cream, 3x Salted Caramel, 1x Kopi Pandan, 1x Chocoo, 1x Butterscotch",Campuran,7,15,105000,0,Pagi,0,2026-10-31
+#1-0579,Kasir 1,2026-10-31,Sabtu,15:52,Tunai,Penjualan,225000,,"6x Butterscotch, 1x Kopi Signature, 2x Chocoo, 1x Matcha, 2x Kopi Cream, 2x Kopi Aren, 1x Salted Caramel",Campuran,15,15,225000,0,Pagi,0,2026-10-31
+#1-0580,Kasir 1,2026-10-31,Sabtu,15:53,QRIS,Penjualan,105000,,"3x Kopi Aren, 1x Butterscotch, 1x Chocoo, 1x Kopi Vanilla, 1x Salted Caramel",Campuran,7,15,105000,0,Pagi,0,2026-10-31
+#1-0581,Kasir 1,2026-11-08,Minggu,13:12,QRIS,Penjualan,15000,,1x Kopi Cream,coffe,1,13,15000,0,Pagi,0,2026-11-08
+#1-0582,Kasir 1,2026-11-09,Senin,20:11,QRIS,Penjualan,170000,,"2x Chocoo, 5x Salted Caramel, 1x Kopi Vanilla, 1x Red Velvet, 1x Kopi Aren, 1x Kopi Signature, 1x Kacang",Campuran,12,20,170000,0,Sore,0,2026-11-09
+#1-0583,Kasir 1,2026-11-09,Senin,20:28,Tunai,Penjualan,75000,,"2x Kopi Cream, 1x Kopi Vanilla, 1x Kopi Aren, 1x Salted Caramel",coffe,5,20,75000,0,Sore,0,2026-11-09
+#1-0584,Kasir 1,2026-11-09,Senin,21:01,Tunai,Penjualan,255000,,"4x Kopi Aren, 2x Kopi Cream, 2x Kopi Signature, 5x Salted Caramel, 1x Chocoo, 1x Matcha, 2x Signature Peach",Campuran,17,21,255000,0,Sore,0,2026-11-09
+#1-0585,Kasir 1,2026-11-09,Senin,21:01,QRIS,Penjualan,15000,,1x Kopi Pandan,coffe,1,21,15000,0,Sore,0,2026-11-09
