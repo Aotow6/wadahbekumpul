@@ -464,7 +464,10 @@ paths:
                           type: string
                         unit:
                           type: string
-                          enum: [gram, ml, pcs]
+                          enum:
+                          - gram
+                          - ml
+                          - pcs
                         pack_size:
                           type: number
                           nullable: true
@@ -1411,7 +1414,9 @@ paths:
                           type: integer
                         status:
                           type: string
-                          enum: [AKTIF, BATAL]
+                          enum:
+                          - AKTIF
+                          - BATAL
                         category:
                           type: string
                         staff_name:
@@ -1468,7 +1473,10 @@ paths:
                   description: Wajib jika ingredient_id tidak dikirim.
                 unit:
                   type: string
-                  enum: [gram, ml, pcs]
+                  enum:
+                  - gram
+                  - ml
+                  - pcs
                 package_count:
                   type: integer
                   minimum: 1
@@ -1476,7 +1484,10 @@ paths:
                   type: number
                   exclusiveMinimum: true
                   minimum: 0
-              required: [unit, package_count, pack_size]
+              required:
+              - unit
+              - package_count
+              - pack_size
             example:
               ingredient_id: 3
               unit: ml
@@ -1595,7 +1606,9 @@ paths:
                           type: string
                         tracking_status:
                           type: string
-                          enum: [TERCATAT, SALDO_AWAL_DIBUTUHKAN]
+                          enum:
+                          - TERCATAT
+                          - SALDO_AWAL_DIBUTUHKAN
                         stock_quantity:
                           type: number
                           nullable: true
@@ -1725,8 +1738,14 @@ paths:
                   minimum: 0
                 unit:
                   type: string
-                  enum: [gram, ml, pcs]
-              required: [full_packages, pack_size, unit]
+                  enum:
+                  - gram
+                  - ml
+                  - pcs
+              required:
+              - full_packages
+              - pack_size
+              - unit
             example:
               full_packages: 4
               open_pack_remaining: 250
@@ -1903,6 +1922,62 @@ paths:
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+  /reports/predictions:
+    get:
+      tags:
+      - Laporan
+      summary: Prediksi harian dari model Data Science
+      description: '**Akses:** Khusus admin. Diteruskan ke layanan prediksi Data Science (`/prediksi/mingguan`, basis `pencatatan_normal`). Ditangani di server; kunci tidak sampai ke browser. 503 bila layanan belum dikonfigurasi atau terlalu lama merespons, 502 bila responsnya tidak valid.'
+      security:
+      - bearerAuth: []
+      parameters:
+      - name: days
+        in: query
+        schema:
+          type: integer
+          minimum: 1
+          maximum: 14
+          default: 7
+        description: Jumlah hari ke depan
+      responses:
+        '200':
+          description: Berhasil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: success
+                  data:
+                    type: object
+                    description: Diteruskan dari layanan DS; `harian` berisi satu objek per hari prediksi.
+                    additionalProperties: true
+                    properties:
+                      harian:
+                        type: array
+                        items:
+                          type: object
+                          additionalProperties: true
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '502':
+          description: Respons layanan prediksi tidak valid
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '503':
+          description: Layanan prediksi belum dikonfigurasi, mati, atau terlalu lama merespons
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
   /reports/summary:
     get:
       tags:
@@ -2176,16 +2251,22 @@ paths:
       tags:
       - AI
       summary: Prediksi jam ramai
-      description: '**Akses:** Khusus admin. Diteruskan ke layanan prediksi jam ramai. Menghitung dari riwayat beberapa minggu sebelum tanggal yang diminta, jadi pilih tanggal yang riwayatnya tersedia.'
+      description: '**Akses:** Khusus admin. Diteruskan ke layanan prediksi jam ramai (rata-rata musiman berbobot dari hari yang sama pada minggu-minggu lalu), lengkap dengan akurasi uji mundur dibanding baseline. `as_of` menetapkan batas data yang dianggap "hari ini": untuk tanggal yang sudah lewat, isi `as_of` sama dengan `date` supaya hari-hari sesudahnya tidak dianggap tutup. Respons 422 berarti riwayat belum cukup.'
       security:
       - bearerAuth: []
       parameters:
       - name: date
         in: query
+        description: 'Tanggal prediksi (WITA). Bawaan layanan: hari ini. Maksimal 30 hari ke depan.'
         schema:
           type: string
           pattern: ^\d{4}-\d{2}-\d{2}$
-        description: Tanggal prediksi (WITA). Bawaan layanan, hari ini.
+      - name: as_of
+        in: query
+        description: Batas tanggal riwayat (bawaan hari ini).
+        schema:
+          type: string
+          pattern: ^\d{4}-\d{2}-\d{2}$
       - name: weeks
         in: query
         schema:
@@ -2201,6 +2282,19 @@ paths:
           - transactions
           - cups
           - sales
+      - name: source
+        in: query
+        schema:
+          type: string
+          enum:
+          - hourly
+          - transactions
+        description: hourly (bawaan) atau transactions (cadangan)
+      - name: smooth
+        in: query
+        schema:
+          type: boolean
+        description: Perataan antar-jam (bawaan true)
       responses:
         '200':
           description: Berhasil
@@ -2214,8 +2308,102 @@ paths:
                     example: success
                   data:
                     type: object
-                    additionalProperties: true
-                    description: Diteruskan apa adanya dari layanan AI (lihat dokumentasi layanan).
+                    description: Prediksi per jam, jendela ramai, kualitas data, dan akurasi uji mundur
+                    properties:
+                      target_date:
+                        type: string
+                        format: date
+                      weekday:
+                        type: string
+                      metric:
+                        type: string
+                      peak:
+                        type: object
+                        properties:
+                          hour:
+                            type: integer
+                          label:
+                            type: string
+                          expected:
+                            type: number
+                          top_hours:
+                            type: array
+                            items:
+                              type: integer
+                      busy_windows:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            start_hour:
+                              type: integer
+                            end_hour:
+                              type: integer
+                            label:
+                              type: string
+                            level:
+                              type: string
+                              enum:
+                              - normal
+                              - ramai
+                              - sangat_ramai
+                            avg_expected:
+                              type: number
+                      hours:
+                        type: array
+                        items:
+                          type: object
+                          properties:
+                            hour:
+                              type: integer
+                            label:
+                              type: string
+                            level:
+                              type: string
+                              enum:
+                              - sepi
+                              - normal
+                              - ramai
+                              - sangat_ramai
+                            expected:
+                              type: object
+                              properties:
+                                transactions:
+                                  type: number
+                                cups:
+                                  type: number
+                                sales:
+                                  type: number
+                            range_low:
+                              type: number
+                            range_high:
+                              type: number
+                            load_index:
+                              type: number
+                      data_quality:
+                        type: object
+                        properties:
+                          weeks_requested:
+                            type: integer
+                          weeks_used:
+                            type: integer
+                          confidence:
+                            type: string
+                            enum:
+                            - rendah
+                            - sedang
+                            - tinggi
+                      accuracy:
+                        type: object
+                        properties:
+                          folds:
+                            type: integer
+                          wape:
+                            type: number
+                          baseline_wape:
+                            type: number
+                          peak_hit_rate:
+                            type: number
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -2249,7 +2437,7 @@ paths:
       tags:
       - AI
       summary: Rekomendasi promo untuk menu yang lambat laku
-      description: '**Akses:** Khusus admin. Diteruskan ke layanan rekomendasi promo. Periode dihitung mundur dari hari ini.'
+      description: '**Akses:** Khusus admin. Diteruskan ke layanan rekomendasi promo. Periode dihitung mundur dari `as_of` (bawaan hari ini). Mode `summary` (bawaan) cepat dan memakai items_summary; `detail` memanggil detail tiap transaksi dan jauh lebih lambat.'
       security:
       - bearerAuth: []
       parameters:
@@ -2257,8 +2445,24 @@ paths:
         in: query
         schema:
           type: integer
-          minimum: 1
-          maximum: 60
+          enum:
+          - 14
+          - 60
+          - 180
+        description: Rentang hari terakhir (bawaan layanan 14)
+      - name: as_of
+        in: query
+        description: Tanggal akhir periode (bawaan hari ini)
+        schema:
+          type: string
+          pattern: ^\d{4}-\d{2}-\d{2}$
+      - name: source
+        in: query
+        schema:
+          type: string
+          enum:
+          - summary
+          - detail
       - name: top_n
         in: query
         schema:
@@ -2273,6 +2477,12 @@ paths:
           - auto
           - nominal
           - percent
+      - name: exclude_categories
+        in: query
+        schema:
+          type: string
+          maxLength: 200
+        description: Kategori yang dikecualikan, pisahkan dengan koma
       responses:
         '200':
           description: Berhasil
@@ -2320,8 +2530,8 @@ paths:
     post:
       tags:
       - AI
-      summary: Tanya chatbot berbasis data kafe
-      description: '**Akses:** Khusus admin. Chatbot hanya menjawab dari data yang dibacanya, tidak mengubah data apa pun. Dicatat di ai_logs. Batas 10 permintaan per menit per akun.'
+      summary: Tanya chatbot admin (Gemini atau model lokal)
+      description: '**Akses:** Khusus admin. `engine: gemini` memakai Gemini (jawaban bebas); `engine: local` memakai model lokal tanpa Gemini. Chatbot hanya menjawab, tidak mengubah data. Layanan membaca database langsung dan meredaksi nama staf, PIN, dan token. Dicatat di ai_logs. Batas 10 permintaan per menit per akun.'
       security:
       - bearerAuth: []
       requestBody:
@@ -2340,8 +2550,18 @@ paths:
                 days:
                   type: integer
                   minimum: 1
-                  maximum: 60
-                  default: 14
+                  maximum: 180
+                  default: 180
+                as_of:
+                  type: string
+                  format: date
+                  description: Tanggal akhir periode (bawaan hari ini)
+                engine:
+                  type: string
+                  enum:
+                  - gemini
+                  - local
+                  default: gemini
       responses:
         '200':
           description: Berhasil
@@ -2356,19 +2576,36 @@ paths:
                   data:
                     type: object
                     properties:
+                      engine:
+                        type: string
+                        enum:
+                        - gemini
+                        - local
                       answer:
                         type: string
+                      intent:
+                        type: string
+                        nullable: true
+                      confidence:
+                        type: number
+                        nullable: true
+                      alasan:
+                        type: string
+                        nullable: true
+                      rute:
+                        type: string
+                        nullable: true
+                      source:
+                        type: string
+                        nullable: true
+                        description: gemini, fallback, atau lokal
+                      warning:
+                        type: string
+                        nullable: true
+                        description: Diisi bila Gemini gagal dan jawaban berasal dari fallback
                       data_period:
                         type: object
-                        properties:
-                          start:
-                            type: string
-                            format: date
-                          end:
-                            type: string
-                            format: date
-                          days:
-                            type: integer
+                        nullable: true
         '400':
           $ref: '#/components/responses/BadRequest'
         '401':
@@ -2397,7 +2634,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/Error'
-
 components:
   securitySchemes:
     bearerAuth:

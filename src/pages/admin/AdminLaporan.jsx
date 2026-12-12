@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Download, RefreshCw, Sparkles } from 'lucide-react';
 import DateNavigator from '../../components/DateNavigator';
 import { formatDate, getTodayDate } from '../../utils/dates';
+import BusyHoursForecast from '../../components/BusyHoursForecast';
 import { api } from '../../utils/api';
 
 const DAYS = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'];
@@ -310,7 +311,7 @@ export default function AdminLaporan() {
           </div>
         </section>
       </div>
-
+      <BusyHoursForecast targetDate={reportDate} />
       <section className="bg-white border-2 border-brand-maroon rounded-3xl p-6 shadow-[4px_4px_0px_#3E1A2B] mb-6">
         <h3 className="text-lg font-bold text-brand-maroon font-display mb-1">Tren penjualan</h3>
         <p className="text-xs text-gray-500 font-medium mb-6">Omzet harian berdasarkan tanggal transaksi; perbarui otomatis saat ada transaksi baru.</p>

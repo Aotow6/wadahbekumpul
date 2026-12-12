@@ -5,7 +5,8 @@ const SERVICES = {
   classifier: { url: 'CLASSIFIER_URL', key: 'CLASSIFIER_API_KEY', label: 'klasifikasi kategori' },
   busyHours: { url: 'BUSY_HOURS_URL', key: 'BUSY_HOURS_API_KEY', label: 'prediksi jam ramai' },
   promo: { url: 'PROMO_URL', key: 'PROMO_API_KEY', label: 'rekomendasi promo' },
-  chatbot: { url: 'CHATBOT_URL', key: 'CHATBOT_API_KEY', label: 'chatbot' },
+  chatbot: { url: 'CHATBOT_URL', key: 'CHATBOT_API_KEY', label: 'chatbot (Gemini)' },
+  chatbotLocal: { url: 'CHATBOT_LOCAL_URL', key: 'CHATBOT_LOCAL_API_KEY', label: 'chatbot lokal' },
 };
 
 const AI_LIMIT_PER_MINUTE = 10;
@@ -109,17 +110,38 @@ async function promoRecommendations(query) {
   return json.data;
 }
 
-async function chat(user, { question, days }) {
+// engine: 'gemini' (Gemini, jawaban bebas) atau 'local' (model lokal TF-IDF, tanpa Gemini)
+async function chat(user, { question, days, as_of, engine = 'gemini' }) {
   await assertRateLimit(user);
-  const meta = { user, feature: 'LAINNYA', input: question, provider: 'cafe-chatbot' };
+  const isLocal = engine === 'local';
+  const meta = {
+    user, feature: 'LAINNYA', input: question,
+    provider: isLocal ? 'chatbot-lokal' : 'chatbot-gemini',
+  };
   let result;
   try {
-    result = await callService('chatbot', '/api/v1/chat', { method: 'POST', body: { question, days }, timeoutMs: 30000 });
+    result = await callService(isLocal ? 'chatbotLocal' : 'chatbot', '/api/v1/chat', {
+      method: 'POST',
+      body: { question, days, ...(as_of ? { as_of } : {}) },
+      timeoutMs: 45000,
+    });
   } catch (err) {
     await logCall({ ...meta, error: err.message, latency: err.latency, timeout: err.timeout });
     throw err;
   }
-  const output = { answer: result.json.answer, data_period: result.json.data_period };
+  // Layanan mengirim field di level atas (answer, intent, ...) atau di dalam data
+  const body = result.json?.data ?? result.json ?? {};
+  const output = {
+    engine,
+    answer: body.answer,
+    intent: body.intent ?? null,
+    confidence: body.confidence ?? null,
+    alasan: body.alasan ?? null,
+    rute: body.rute ?? null,
+    source: body.source ?? (isLocal ? 'lokal' : null),
+    warning: body.warning ?? null,
+    data_period: body.data_period ?? null,
+  };
   await logCall({ ...meta, output, latency: result.latency });
   return output;
 }
