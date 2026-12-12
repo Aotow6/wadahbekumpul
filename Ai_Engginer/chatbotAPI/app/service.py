@@ -90,6 +90,7 @@ _MENU_FIELD_KEYS = (
     "promotion",
     "policy",
     "description",
+    "hpp",
 )
 _STOCK_KEYS = ("stock", "stock_quantity", "stock_count", "quantity", "qty")
 _AVAILABLE_KEYS = ("available", "is_available", "is_active")
@@ -115,6 +116,9 @@ def _normalize_text(value: str) -> str:
     normalized = normalized.replace("akhir2", "akhir akhir")
     normalized = normalized.replace("akhir 2", "akhir akhir")
     normalized = normalized.replace("kemaren", "kemarin")
+    normalized = normalized.replace("oaling", "paling")
+    normalized = normalized.replace("besqar", "besar")
+    normalized = normalized.replace("sering dibeli", "paling sering dibeli")
     normalized = normalized.replace("omset", "omzet")
     normalized = re.sub(r"[^a-z0-9]+", " ", normalized)
     return " ".join(normalized.split())
@@ -162,7 +166,10 @@ def _merge_menu_context(
         if context:
             merged[_normalize_text(context["name"])] = context
 
-    table_menus = database_tables.get("menus", [])
+    table_menus = [
+        *database_tables.get("menus", []),
+        *database_tables.get("v_menu_costing", []),
+    ]
     for menu in table_menus:
         context = _menu_context(menu)
         if not context:
@@ -227,6 +234,120 @@ def _format_rupiah(value: object) -> str:
         return f"Rp{float(value):,.0f}".replace(",", ".")
     except (TypeError, ValueError):
         return "belum tersedia"
+
+
+def _number(value: object) -> float | None:
+    if isinstance(value, bool):
+        return None
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _base_menu_name(name: str) -> str:
+    return re.sub(r"\s*\([^)]*\)\s*$", "", name).strip().lower()
+
+
+def _sales_rankings(context: dict[str, Any]) -> list[tuple[str, int]]:
+    items = context.get("sales_summary", {}).get("units_sold_by_menu", [])
+    totals: dict[str, int] = {}
+    display_names: dict[str, str] = {}
+    for item in items:
+        if not isinstance(item, dict):
+            continue
+        name = item.get("menu")
+        quantity = item.get("units_sold")
+        if not isinstance(name, str):
+            continue
+        try:
+            quantity_value = int(quantity)
+        except (TypeError, ValueError):
+            continue
+        base_name = _base_menu_name(name)
+        totals[base_name] = totals.get(base_name, 0) + quantity_value
+        display_names.setdefault(base_name, name)
+    rankings = sorted(
+        ((display_names[name], quantity) for name, quantity in totals.items()),
+        key=lambda item: (-item[1], item[0].lower()),
+    )
+    if rankings:
+        return rankings
+
+    database_tables = context.get("database_tables", {})
+    transaction_status = {
+        str(row.get("id")): row.get("status", "SELESAI")
+        for row in database_tables.get("transactions", [])
+        if isinstance(row, dict) and row.get("id") is not None
+    }
+    menu_names = {
+        str(row.get("id")): row.get("name")
+        for row in database_tables.get("menus", [])
+        if isinstance(row, dict) and row.get("id") is not None
+    }
+    fallback_totals: dict[str, int] = {}
+    fallback_names: dict[str, str] = {}
+    for row in database_tables.get("transaction_items", []):
+        if not isinstance(row, dict):
+            continue
+        transaction_id = str(row.get("transaction_id"))
+        if transaction_status.get(transaction_id, "SELESAI") != "SELESAI":
+            continue
+        menu_id = str(row.get("menu_id"))
+        name = menu_names.get(menu_id)
+        quantity = _number(row.get("qty"))
+        if not isinstance(name, str) or quantity is None:
+            continue
+        base_name = _base_menu_name(name)
+        fallback_totals[base_name] = fallback_totals.get(base_name, 0) + int(quantity)
+        fallback_names.setdefault(base_name, name)
+    return sorted(
+        (
+            (fallback_names[name], quantity)
+            for name, quantity in fallback_totals.items()
+        ),
+        key=lambda item: (-item[1], item[0].lower()),
+    )
+
+
+def _margin_rankings(context: dict[str, Any]) -> list[tuple[str, float, float]]:
+    rankings = []
+    for menu in context.get("menus", []):
+        name = _menu_name(menu)
+        price = menu.get("price")
+        hpp = menu.get("hpp")
+        price_value = _number(price)
+        hpp_value = _number(hpp)
+        if price_value is None or hpp_value is None:
+            continue
+        margin = price_value - hpp_value
+        percentage = margin / price_value * 100 if price_value > 0 else 0.0
+        rankings.append((name, margin, percentage))
+    return sorted(
+        rankings,
+        key=lambda item: (-item[1], item[0].lower()),
+    )
+
+
+def _top_sales_answer(context: dict[str, Any]) -> str | None:
+    rankings = _sales_rankings(context)
+    if not rankings:
+        return None
+    top = rankings[:3]
+    rows = ", ".join(f"{name} ({quantity} unit)" for name, quantity in top)
+    return f"Menu paling sering dibeli pada periode ini: {rows}."
+
+
+def _top_margin_answer(context: dict[str, Any]) -> str | None:
+    rankings = _margin_rankings(context)
+    if not rankings:
+        return None
+    top = rankings[:3]
+    rows = ", ".join(
+        f"{name} ({_format_rupiah(margin)}, {percentage:.1f}%)"
+        for name, margin, percentage in top
+    )
+    return f"Menu dengan margin terbesar: {rows}."
 
 
 def _question_period(
@@ -430,6 +551,10 @@ def _analytics_answer_for(question: str, context: dict[str, Any]) -> str | None:
 
 
 def data_answer_for(question: str, context: dict[str, Any]) -> str | None:
+    computed_answer = context.get("computed_answer")
+    if isinstance(computed_answer, str) and computed_answer.strip():
+        return computed_answer
+
     normalized = _normalize_text(question)
 
     if _is_analytics_question(question):
@@ -448,6 +573,84 @@ def data_answer_for(question: str, context: dict[str, Any]) -> str | None:
         )
 
     menus = context.get("menus", [])
+
+    wants_sales_ranking = (
+        "paling sering dibeli" in normalized
+        or "paling banyak dibeli" in normalized
+        or "paling laris" in normalized
+        or "paling sering dipesan" in normalized
+    )
+    wants_margin_ranking = (
+        "margin" in normalized
+        or "paling untung" in normalized
+        or "paling menguntungkan" in normalized
+        or "keuntungan terbesar" in normalized
+    )
+    if wants_sales_ranking or wants_margin_ranking:
+        answers = []
+        if wants_sales_ranking:
+            sales_answer = _top_sales_answer(context)
+            if sales_answer:
+                answers.append(sales_answer)
+        if wants_margin_ranking:
+            margin_answer = _top_margin_answer(context)
+            if margin_answer:
+                answers.append(margin_answer)
+        if answers:
+            return "\n".join(answers)
+        return "Belum ada data penjualan atau HPP yang cukup untuk menentukan ranking menu."
+
+    price_match = re.search(r"(\d[\d.]*(?:\s+\d{3})?)", normalized)
+    if price_match and "harga" in normalized:
+        threshold = float(
+            price_match.group(1).replace(".", "").replace(" ", "")
+        )
+        above = [
+            menu
+            for menu in menus
+            if _number(menu.get("price")) is not None
+            and _number(menu.get("price")) > threshold
+        ]
+        below = [
+            menu
+            for menu in menus
+            if _number(menu.get("price")) is not None
+            and _number(menu.get("price")) < threshold
+        ]
+        above_text = ", ".join(
+            f"{_menu_name(menu)} ({_format_price(menu.get('price'))})"
+            for menu in above
+        )
+        below_text = ", ".join(
+            f"{_menu_name(menu)} ({_format_price(menu.get('price'))})"
+            for menu in below
+        )
+        if "diatas" in normalized or "atas" in normalized:
+            if "dibawah" in normalized or "bawah" in normalized:
+                return (
+                    f"Menu di atas {_format_rupiah(threshold)}: {above_text or 'tidak ada'}.\n"
+                    f"Menu di bawah {_format_rupiah(threshold)}: {below_text or 'tidak ada'}."
+                )
+            return f"Menu di atas {_format_rupiah(threshold)}: {above_text or 'tidak ada'}."
+        if "dibawah" in normalized or "bawah" in normalized:
+            return f"Menu di bawah {_format_rupiah(threshold)}: {below_text or 'tidak ada'}."
+
+    if "saran" in normalized and "promo" in normalized:
+        sales_answer = _top_sales_answer(context)
+        margin_answer = _top_margin_answer(context)
+        candidates = []
+        if sales_answer:
+            candidates.append(sales_answer)
+        if margin_answer:
+            candidates.append(margin_answer)
+        if candidates:
+            return (
+                "Data promo aktif belum tersedia. Berdasarkan penjualan dan margin, "
+                "kandidat promo yang bisa dipertimbangkan:\n"
+                + "\n".join(candidates)
+            )
+        return "Data promo aktif dan data penjualan/HPP belum cukup untuk memberi saran promo."
+
     if _is_ready_question(question):
         rows = [
             f"{_menu_name(menu)}: {_format_price(menu.get('price'))}"
@@ -880,7 +1083,11 @@ class ChatService:
             "menus": menu_context,
             "daily_summary": database_daily or list(daily_metrics.values()),
             "database_tables": {
-                table: rows[:50]
+                table: rows[
+                    :5000
+                    if table in ("menus", "transactions", "transaction_items")
+                    else 50
+                ]
                 for table, rows in database_tables.items()
             },
             "sales_summary": {

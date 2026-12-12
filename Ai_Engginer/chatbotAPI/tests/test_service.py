@@ -5,6 +5,7 @@ from app.config import Settings
 from app.gemini import GeminiApiError
 from app.service import (
     ChatService,
+    _merge_menu_context,
     _retrieve_context,
     _summary_counts,
     data_answer_for,
@@ -137,7 +138,13 @@ def test_chat_context_aggregates_only_completed_sales_and_safe_menu_fields():
             ],
         }
         assert gemini.context["menus"] == [
-            {"name": "Kopi Susu", "category": "Kopi", "price": 18000, "available": None},
+            {
+                "name": "Kopi Susu",
+                "category": "Kopi",
+                "price": 18000,
+                "available": None,
+                "hpp": 6000,
+            },
             {"name": "Americano", "category": "Kopi", "price": 15000, "available": None},
         ]
         assert "customer_name" not in str(gemini.context)
@@ -358,3 +365,117 @@ def test_product_and_general_questions_get_contextual_answers():
         context,
     )
     assert "Halo!" in data_answer_for("hallo", context)
+
+
+def test_menu_ranking_price_filter_and_promo_suggestion():
+    context = {
+        "period": {"start": "2026-06-16", "end": "2026-12-12", "days": 180},
+        "sales_summary": {
+            "units_sold_by_menu": [
+                {"menu": "Kopi Nakal", "units_sold": 100},
+                {"menu": "Es Teh", "units_sold": 80},
+                {"menu": "Kopi Susu", "units_sold": 60},
+            ],
+        },
+        "menus": [
+            {
+                "name": "Kopi Nakal",
+                "price": 18000,
+                "hpp": 6000,
+                "available": True,
+            },
+            {
+                "name": "Es Teh",
+                "price": 6000,
+                "hpp": 2000,
+                "available": True,
+            },
+            {
+                "name": "Kopi Susu",
+                "price": 15000,
+                "hpp": 5000,
+                "available": True,
+            },
+        ],
+    }
+
+    ranking = data_answer_for(
+        "menu apa yang paling sering dibeli dan menu apa yang marginnya oaling besqar",
+        context,
+    )
+    assert "Kopi Nakal (100 unit)" in ranking
+    assert "Kopi Nakal (Rp12.000, 66.7%)" in ranking
+
+    profit = data_answer_for("menu yang paling untung dijual", context)
+    assert "Kopi Nakal" in profit
+    assert "Rp12.000" in profit
+
+    price_filter = data_answer_for(
+        "sebutkan menu yang harganya diatas atau dibawah 15.000",
+        context,
+    )
+    assert "Kopi Nakal" in price_filter
+    assert "Es Teh" in price_filter
+
+    promo = data_answer_for("apa saran menu yang dikasih promo?", context)
+    assert "Data promo aktif belum tersedia" in promo
+    assert "Kopi Nakal" in promo
+
+
+def test_sales_ranking_falls_back_to_transaction_items():
+    context = {
+        "period": {"start": "2026-06-16", "end": "2026-12-12", "days": 180},
+        "sales_summary": {"units_sold_by_menu": []},
+        "database_tables": {
+            "transactions": [
+                {"id": 1, "status": "SELESAI"},
+                {"id": 2, "status": "BATAL"},
+            ],
+            "menus": [
+                {"id": 10, "name": "Kopi Nakal"},
+                {"id": 11, "name": "Es Teh"},
+            ],
+            "transaction_items": [
+                {"transaction_id": 1, "menu_id": 10, "qty": 3},
+                {"transaction_id": 1, "menu_id": 11, "qty": 2},
+                {"transaction_id": 2, "menu_id": 10, "qty": 99},
+            ],
+        },
+        "menus": [],
+    }
+
+    answer = data_answer_for("menu apa yang paling sering dibeli", context)
+
+    assert "Kopi Nakal (3 unit)" in answer
+    assert "Es Teh (2 unit)" in answer
+    assert "99" not in answer
+
+
+def test_fallback_uses_precomputed_grounded_answer():
+    result = fallback_assist(
+        "menu apa yang paling sering dibeli",
+        {
+            "menus": [],
+            "computed_answer": "Menu paling sering dibeli: Kopi Aren (312 unit).",
+        },
+    )
+
+    assert result["answer"] == "Menu paling sering dibeli: Kopi Aren (312 unit)."
+
+
+def test_menu_context_merges_hpp_from_costing_table():
+    menus = _merge_menu_context(
+        [{"name": "Kopi Nakal", "price": 15000, "available": True}],
+        {
+            "v_menu_costing": [
+                {
+                    "name": "Kopi Nakal",
+                    "price": 15000,
+                    "hpp": 2160,
+                    "margin_rp": 12840,
+                }
+            ]
+        },
+    )
+
+    assert menus[0]["hpp"] == 2160
