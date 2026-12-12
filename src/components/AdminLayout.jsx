@@ -5,6 +5,7 @@ import {
   BookOpen, PlusSquare, Moon, BarChart2, Users, LogOut, Coffee, Menu, X, Settings, Package
 } from 'lucide-react';
 import { getUser, logout } from '../utils/api';
+import AiChatWidget from './AiChatWidget';
 
 export default function AdminLayout() {
   const navigate = useNavigate();
@@ -128,6 +129,7 @@ export default function AdminLayout() {
 
         <div className="flex-1 overflow-y-auto">
           <Outlet />
+          <AiChatWidget />
         </div>
       </div>
 
