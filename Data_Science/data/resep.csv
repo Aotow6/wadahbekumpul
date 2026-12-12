@@ -1,0 +1,119 @@
+pemilik,jenis_pemilik,id_bahan,takaran,peran,data_status,sumber
+M001,menu,B01,18,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Signature
+M001,menu,B04,1,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Signature
+M001,menu,B06,15,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Signature
+M001,menu,B02,100,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Signature
+M001,menu,B05,1,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Signature
+M001,menu,B03,15,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Signature
+M001,menu,B12,10,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Signature
+M002,menu,B01,18,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Salted Caramel
+M002,menu,B04,1,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Salted Caramel
+M002,menu,B06,20,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Salted Caramel
+M002,menu,B02,100,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Salted Caramel
+M002,menu,B09,12,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Salted Caramel
+M002,menu,B10,5,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Salted Caramel
+M002,menu,B05,1,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Salted Caramel
+M003,menu,B01,18,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Aren
+M003,menu,B04,1,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Aren
+M003,menu,B06,15,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Aren
+M003,menu,B02,100,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Aren
+M003,menu,B05,1,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Aren
+M003,menu,B07,20,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Aren
+M003,menu,B03,20,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Aren
+M004,menu,B01,18,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Cream
+M004,menu,B04,1,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Cream
+M004,menu,B06,15,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Cream
+M004,menu,B02,100,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Cream
+M004,menu,B05,1,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Cream
+M004,menu,B07,20,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Cream
+M004,menu,B08,20,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Cream
+M005,menu,B01,18,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Pandan
+M005,menu,B04,1,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Pandan
+M005,menu,B06,15,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Pandan
+M005,menu,B02,100,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Pandan
+M005,menu,B05,1,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Pandan
+M005,menu,B12,15,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Pandan
+M005,menu,B08,10,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Kopi Pandan
+M006,menu,B01,18,utama,ASLI,"Record owner: sheet HPP Menu / hpp galang: Mocha (resep di catatan owner sama dengan Kopi Cream, tanpa cokelat)"
+M006,menu,B04,1,utama,ASLI,"Record owner: sheet HPP Menu / hpp galang: Mocha (resep di catatan owner sama dengan Kopi Cream, tanpa cokelat)"
+M006,menu,B06,15,utama,ASLI,"Record owner: sheet HPP Menu / hpp galang: Mocha (resep di catatan owner sama dengan Kopi Cream, tanpa cokelat)"
+M006,menu,B02,100,utama,ASLI,"Record owner: sheet HPP Menu / hpp galang: Mocha (resep di catatan owner sama dengan Kopi Cream, tanpa cokelat)"
+M006,menu,B05,1,utama,ASLI,"Record owner: sheet HPP Menu / hpp galang: Mocha (resep di catatan owner sama dengan Kopi Cream, tanpa cokelat)"
+M006,menu,B07,20,utama,ASLI,"Record owner: sheet HPP Menu / hpp galang: Mocha (resep di catatan owner sama dengan Kopi Cream, tanpa cokelat)"
+M006,menu,B08,20,utama,ASLI,"Record owner: sheet HPP Menu / hpp galang: Mocha (resep di catatan owner sama dengan Kopi Cream, tanpa cokelat)"
+M007,menu,B16,17,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Matcha
+M007,menu,B04,1,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Matcha
+M007,menu,B11,5,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Matcha
+M007,menu,B02,100,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Matcha
+M007,menu,B07,10,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Matcha
+M007,menu,B08,5,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Matcha
+M007,menu,B05,1,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Matcha
+M008,menu,B14,15,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Red Velvet
+M008,menu,B04,1,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Red Velvet
+M008,menu,B06,15,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Red Velvet
+M008,menu,B02,100,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Red Velvet
+M008,menu,B07,20,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Red Velvet
+M008,menu,B05,1,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Red Velvet
+M008,menu,B08,5,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Red Velvet
+M009,menu,B15,15,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Chocoo
+M009,menu,B04,1,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Chocoo
+M009,menu,B06,15,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Chocoo
+M009,menu,B02,100,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Chocoo
+M009,menu,B07,20,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Chocoo
+M009,menu,B05,1,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Chocoo
+M009,menu,B08,5,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Chocoo
+M010,menu,B17,130,utama,ASLI,"Record owner: sheet HPP Menu / hpp galang: Sparkline Orange (takaran asli, harga sprite/sunquick dipisah estimasi)"
+M010,menu,B04,1,utama,ASLI,"Record owner: sheet HPP Menu / hpp galang: Sparkline Orange (takaran asli, harga sprite/sunquick dipisah estimasi)"
+M010,menu,B18,25,utama,ASLI,"Record owner: sheet HPP Menu / hpp galang: Sparkline Orange (takaran asli, harga sprite/sunquick dipisah estimasi)"
+M010,menu,B05,1,utama,ASLI,"Record owner: sheet HPP Menu / hpp galang: Sparkline Orange (takaran asli, harga sprite/sunquick dipisah estimasi)"
+M011,menu,B01,18,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Signature Peach
+M011,menu,B04,1,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Signature Peach
+M011,menu,B13,25,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Signature Peach
+M011,menu,B05,1,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: Signature Peach
+M012,menu,B01,18,utama,ESTIMASI,"Estimasi tim DS: Americano = kopi + air, belum ada di catatan owner"
+M012,menu,B21,150,utama,ESTIMASI,"Estimasi tim DS: Americano = kopi + air, belum ada di catatan owner"
+M012,menu,B04,1,utama,ESTIMASI,"Estimasi tim DS: Americano = kopi + air, belum ada di catatan owner"
+M012,menu,B05,1,utama,ESTIMASI,"Estimasi tim DS: Americano = kopi + air, belum ada di catatan owner"
+M013,menu,B01,18,utama,ESTIMASI,"Referensi SOP Menu Lima (Lima Banana), belum ada di catatan owner"
+M013,menu,B04,1,utama,ESTIMASI,"Referensi SOP Menu Lima (Lima Banana), belum ada di catatan owner"
+M013,menu,B06,15,utama,ESTIMASI,"Referensi SOP Menu Lima (Lima Banana), belum ada di catatan owner"
+M013,menu,B02,100,utama,ESTIMASI,"Referensi SOP Menu Lima (Lima Banana), belum ada di catatan owner"
+M013,menu,B05,1,utama,ESTIMASI,"Referensi SOP Menu Lima (Lima Banana), belum ada di catatan owner"
+M013,menu,B19,15,utama,ESTIMASI,"Referensi SOP Menu Lima (Lima Banana), belum ada di catatan owner"
+M013,menu,B12,5,utama,ESTIMASI,"Referensi SOP Menu Lima (Lima Banana), belum ada di catatan owner"
+M013,menu,B08,10,utama,ESTIMASI,"Referensi SOP Menu Lima (Lima Banana), belum ada di catatan owner"
+M014,menu,B01,18,utama,ESTIMASI,Estimasi tim DS: pola Kopi Vanilla dengan sirup butterscotch
+M014,menu,B04,1,utama,ESTIMASI,Estimasi tim DS: pola Kopi Vanilla dengan sirup butterscotch
+M014,menu,B06,15,utama,ESTIMASI,Estimasi tim DS: pola Kopi Vanilla dengan sirup butterscotch
+M014,menu,B02,100,utama,ESTIMASI,Estimasi tim DS: pola Kopi Vanilla dengan sirup butterscotch
+M014,menu,B05,1,utama,ESTIMASI,Estimasi tim DS: pola Kopi Vanilla dengan sirup butterscotch
+M014,menu,B07,20,utama,ESTIMASI,Estimasi tim DS: pola Kopi Vanilla dengan sirup butterscotch
+M014,menu,B08,5,utama,ESTIMASI,Estimasi tim DS: pola Kopi Vanilla dengan sirup butterscotch
+M014,menu,B20,15,utama,ESTIMASI,Estimasi tim DS: pola Kopi Vanilla dengan sirup butterscotch
+M015,menu,B01,18,utama,ESTIMASI,"Estimasi tim DS: disamakan dengan Kopi Aren, resep belum ada di catatan owner"
+M015,menu,B04,1,utama,ESTIMASI,"Estimasi tim DS: disamakan dengan Kopi Aren, resep belum ada di catatan owner"
+M015,menu,B06,15,utama,ESTIMASI,"Estimasi tim DS: disamakan dengan Kopi Aren, resep belum ada di catatan owner"
+M015,menu,B02,100,utama,ESTIMASI,"Estimasi tim DS: disamakan dengan Kopi Aren, resep belum ada di catatan owner"
+M015,menu,B05,1,utama,ESTIMASI,"Estimasi tim DS: disamakan dengan Kopi Aren, resep belum ada di catatan owner"
+M015,menu,B07,20,utama,ESTIMASI,"Estimasi tim DS: disamakan dengan Kopi Aren, resep belum ada di catatan owner"
+M015,menu,B03,20,utama,ESTIMASI,"Estimasi tim DS: disamakan dengan Kopi Aren, resep belum ada di catatan owner"
+M016,menu,B01,18,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: vanilla Coffee
+M016,menu,B04,1,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: vanilla Coffee
+M016,menu,B06,15,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: vanilla Coffee
+M016,menu,B02,100,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: vanilla Coffee
+M016,menu,B05,1,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: vanilla Coffee
+M016,menu,B07,20,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: vanilla Coffee
+M016,menu,B08,5,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: vanilla Coffee
+M016,menu,B11,15,utama,ASLI,Record owner: sheet HPP Menu / hpp galang: vanilla Coffee
+M017,menu,B04,1,utama,ESTIMASI,Estimasi tim DS: pola Kopi Vanilla tanpa kopi
+M017,menu,B06,15,utama,ESTIMASI,Estimasi tim DS: pola Kopi Vanilla tanpa kopi
+M017,menu,B02,100,utama,ESTIMASI,Estimasi tim DS: pola Kopi Vanilla tanpa kopi
+M017,menu,B07,20,utama,ESTIMASI,Estimasi tim DS: pola Kopi Vanilla tanpa kopi
+M017,menu,B05,1,utama,ESTIMASI,Estimasi tim DS: pola Kopi Vanilla tanpa kopi
+M017,menu,B08,5,utama,ESTIMASI,Estimasi tim DS: pola Kopi Vanilla tanpa kopi
+M017,menu,B11,15,utama,ESTIMASI,Estimasi tim DS: pola Kopi Vanilla tanpa kopi
+M018,menu,B22,1,utama,ESTIMASI,Estimasi tim DS
+M019,menu,B23,1,utama,ESTIMASI,Estimasi tim DS
+M020,menu,B24,1,utama,ESTIMASI,Estimasi tim DS
+Shot,tambahan,B01,18,tambahan,ASLI,Satu shot = 18 g kopi (takaran kopi di semua resep owner)
+Sirup,tambahan,B11,15,tambahan,ASLI,Satu porsi sirup = 15 ml (takaran sirup di resep owner)

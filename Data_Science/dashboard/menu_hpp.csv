@@ -1,0 +1,23 @@
+id_menu,nama_menu,kategori_label,is_cup,harga_jual_rp,hpp_rp,hpp_status,laba_per_porsi_rp,margin_pct
+M001,Kopi Signature,Kopi,True,15000,9810.0,LENGKAP,5190.0,34.6
+M002,Salted Caramel,Kopi,True,15000,10120.0,LENGKAP,4880.0,32.53
+M003,Kopi Aren,Kopi,True,15000,10088.0,LENGKAP,4912.0,32.75
+M004,Kopi Cream,Kopi,True,15000,9374.0,LENGKAP,5626.0,37.51
+M005,Kopi Pandan,Kopi,True,15000,9613.0,LENGKAP,5387.0,35.91
+M006,Mocha,Kopi,True,15000,9374.0,LENGKAP,5626.0,37.51
+M007,Matcha,Non-kopi,True,15000,7024.0,LENGKAP,7976.0,53.17
+M008,Red Velvet,Non-kopi,True,15000,6670.0,LENGKAP,8330.0,55.53
+M009,Chocoo,Non-kopi,True,15000,6880.0,LENGKAP,8120.0,54.13
+M010,Sparkline Orange,Non-kopi,True,15000,6296.0,LENGKAP,8704.0,58.03
+M011,Signature Peach,Kopi,True,15000,7460.0,LENGKAP,7540.0,50.27
+M012,Americano,Kopi,True,12000,5118.0,LENGKAP,6882.0,57.35
+M013,Banana Coffe,Kopi,True,15000,10113.0,LENGKAP,4887.0,32.58
+M014,Butterscotch,Kopi,True,15000,10390.0,LENGKAP,4610.0,30.73
+M015,Kopi Nakal,Kopi,True,15000,10088.0,LENGKAP,4912.0,32.75
+M016,Kopi Vanilla,Kopi,True,15000,10390.0,LENGKAP,4610.0,30.73
+M017,Vanilla,Non-kopi,True,15000,6880.0,LENGKAP,8120.0,54.13
+M018,Cookies,Camilan,False,8000,6500.0,LENGKAP,1500.0,18.75
+M019,Kacang,Camilan,False,5000,4000.0,LENGKAP,1000.0,20.0
+M020,Tempe,Camilan,False,5000,4000.0,LENGKAP,1000.0,20.0
+PS01,Sewa PS (PlayBox),PlayBox,False,10000,0.0,LENGKAP,10000.0,100.0
+X001,Item Lainnya,Lainnya,False,5000,,TIDAK_LENGKAP,,
