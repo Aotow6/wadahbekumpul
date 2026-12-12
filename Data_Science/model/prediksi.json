@@ -1,0 +1,1669 @@
+{
+  "info": {
+    "data_sampai": "2026-11-09",
+    "hari_beroperasi": 60,
+    "model_regresi": "Linear Regression (Ridge)",
+    "model_klasifikasi": "Random Forest",
+    "model_harian": "Random Forest",
+    "ambang_ramai_struk_per_jam": 3,
+    "ambang_peluang_ramai": 0.65,
+    "mae_uji_regresi": 0.9692737403961658,
+    "mae_uji_baseline": 0.9666113173147056,
+    "f1_uji_klasifikasi": 0.2564102564102564,
+    "mae_uji_gelas_harian": 14.699774675079817
+  },
+  "prediksi": [
+    {
+      "basis": "terkini",
+      "tanggal": "2026-11-10",
+      "hari": "Selasa",
+      "prediksi_gelas": 12.9,
+      "prediksi_struk": 9.2,
+      "jam_puncak": 23,
+      "jumlah_jam_ramai": 0,
+      "bahan": {
+        "perkiraan_biji_kopi_gram": 180.0,
+        "perkiraan_susu_uht_ml": 1217.0,
+        "perkiraan_krimer_bubuk_gram": 183.0
+      },
+      "per_jam": [
+        {
+          "jam": 9,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.121,
+          "label": "Sepi"
+        },
+        {
+          "jam": 10,
+          "prediksi_struk": 0.12,
+          "peluang_ramai": 0.119,
+          "label": "Sepi"
+        },
+        {
+          "jam": 11,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.1,
+          "label": "Sepi"
+        },
+        {
+          "jam": 12,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.098,
+          "label": "Sepi"
+        },
+        {
+          "jam": 13,
+          "prediksi_struk": 0.16,
+          "peluang_ramai": 0.174,
+          "label": "Sepi"
+        },
+        {
+          "jam": 14,
+          "prediksi_struk": 0.09,
+          "peluang_ramai": 0.241,
+          "label": "Sepi"
+        },
+        {
+          "jam": 15,
+          "prediksi_struk": 0.48,
+          "peluang_ramai": 0.203,
+          "label": "Sepi"
+        },
+        {
+          "jam": 16,
+          "prediksi_struk": 0.34,
+          "peluang_ramai": 0.191,
+          "label": "Sepi"
+        },
+        {
+          "jam": 17,
+          "prediksi_struk": 0.39,
+          "peluang_ramai": 0.177,
+          "label": "Sepi"
+        },
+        {
+          "jam": 18,
+          "prediksi_struk": 0.72,
+          "peluang_ramai": 0.245,
+          "label": "Sepi"
+        },
+        {
+          "jam": 19,
+          "prediksi_struk": 0.83,
+          "peluang_ramai": 0.237,
+          "label": "Sepi"
+        },
+        {
+          "jam": 20,
+          "prediksi_struk": 1.29,
+          "peluang_ramai": 0.348,
+          "label": "Sedang"
+        },
+        {
+          "jam": 21,
+          "prediksi_struk": 1.35,
+          "peluang_ramai": 0.324,
+          "label": "Sedang"
+        },
+        {
+          "jam": 22,
+          "prediksi_struk": 1.52,
+          "peluang_ramai": 0.333,
+          "label": "Sedang"
+        },
+        {
+          "jam": 23,
+          "prediksi_struk": 1.7,
+          "peluang_ramai": 0.401,
+          "label": "Sedang"
+        },
+        {
+          "jam": 0,
+          "prediksi_struk": 0.22,
+          "peluang_ramai": 0.153,
+          "label": "Sepi"
+        },
+        {
+          "jam": 1,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.145,
+          "label": "Sepi"
+        }
+      ]
+    },
+    {
+      "basis": "terkini",
+      "tanggal": "2026-11-11",
+      "hari": "Rabu",
+      "prediksi_gelas": 17.2,
+      "prediksi_struk": 7.9,
+      "jam_puncak": 23,
+      "jumlah_jam_ramai": 0,
+      "bahan": {
+        "perkiraan_biji_kopi_gram": 240.0,
+        "perkiraan_susu_uht_ml": 1622.0,
+        "perkiraan_krimer_bubuk_gram": 243.0
+      },
+      "per_jam": [
+        {
+          "jam": 9,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.12,
+          "label": "Sepi"
+        },
+        {
+          "jam": 10,
+          "prediksi_struk": 0.02,
+          "peluang_ramai": 0.119,
+          "label": "Sepi"
+        },
+        {
+          "jam": 11,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.1,
+          "label": "Sepi"
+        },
+        {
+          "jam": 12,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.097,
+          "label": "Sepi"
+        },
+        {
+          "jam": 13,
+          "prediksi_struk": 0.06,
+          "peluang_ramai": 0.173,
+          "label": "Sepi"
+        },
+        {
+          "jam": 14,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.246,
+          "label": "Sepi"
+        },
+        {
+          "jam": 15,
+          "prediksi_struk": 0.38,
+          "peluang_ramai": 0.202,
+          "label": "Sepi"
+        },
+        {
+          "jam": 16,
+          "prediksi_struk": 0.23,
+          "peluang_ramai": 0.19,
+          "label": "Sepi"
+        },
+        {
+          "jam": 17,
+          "prediksi_struk": 0.29,
+          "peluang_ramai": 0.174,
+          "label": "Sepi"
+        },
+        {
+          "jam": 18,
+          "prediksi_struk": 0.62,
+          "peluang_ramai": 0.249,
+          "label": "Sepi"
+        },
+        {
+          "jam": 19,
+          "prediksi_struk": 0.73,
+          "peluang_ramai": 0.237,
+          "label": "Sepi"
+        },
+        {
+          "jam": 20,
+          "prediksi_struk": 1.19,
+          "peluang_ramai": 0.347,
+          "label": "Sedang"
+        },
+        {
+          "jam": 21,
+          "prediksi_struk": 1.25,
+          "peluang_ramai": 0.321,
+          "label": "Sedang"
+        },
+        {
+          "jam": 22,
+          "prediksi_struk": 1.42,
+          "peluang_ramai": 0.334,
+          "label": "Sedang"
+        },
+        {
+          "jam": 23,
+          "prediksi_struk": 1.6,
+          "peluang_ramai": 0.403,
+          "label": "Sedang"
+        },
+        {
+          "jam": 0,
+          "prediksi_struk": 0.12,
+          "peluang_ramai": 0.153,
+          "label": "Sepi"
+        },
+        {
+          "jam": 1,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.145,
+          "label": "Sepi"
+        }
+      ]
+    },
+    {
+      "basis": "terkini",
+      "tanggal": "2026-11-12",
+      "hari": "Kamis",
+      "prediksi_gelas": 15.8,
+      "prediksi_struk": 6.5,
+      "jam_puncak": 23,
+      "jumlah_jam_ramai": 0,
+      "bahan": {
+        "perkiraan_biji_kopi_gram": 221.0,
+        "perkiraan_susu_uht_ml": 1490.0,
+        "perkiraan_krimer_bubuk_gram": 224.0
+      },
+      "per_jam": [
+        {
+          "jam": 9,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.121,
+          "label": "Sepi"
+        },
+        {
+          "jam": 10,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.121,
+          "label": "Sepi"
+        },
+        {
+          "jam": 11,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.102,
+          "label": "Sepi"
+        },
+        {
+          "jam": 12,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.099,
+          "label": "Sepi"
+        },
+        {
+          "jam": 13,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.173,
+          "label": "Sepi"
+        },
+        {
+          "jam": 14,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.247,
+          "label": "Sepi"
+        },
+        {
+          "jam": 15,
+          "prediksi_struk": 0.24,
+          "peluang_ramai": 0.201,
+          "label": "Sepi"
+        },
+        {
+          "jam": 16,
+          "prediksi_struk": 0.1,
+          "peluang_ramai": 0.19,
+          "label": "Sepi"
+        },
+        {
+          "jam": 17,
+          "prediksi_struk": 0.15,
+          "peluang_ramai": 0.172,
+          "label": "Sepi"
+        },
+        {
+          "jam": 18,
+          "prediksi_struk": 0.48,
+          "peluang_ramai": 0.255,
+          "label": "Sepi"
+        },
+        {
+          "jam": 19,
+          "prediksi_struk": 0.59,
+          "peluang_ramai": 0.246,
+          "label": "Sepi"
+        },
+        {
+          "jam": 20,
+          "prediksi_struk": 1.05,
+          "peluang_ramai": 0.345,
+          "label": "Sedang"
+        },
+        {
+          "jam": 21,
+          "prediksi_struk": 1.11,
+          "peluang_ramai": 0.317,
+          "label": "Sedang"
+        },
+        {
+          "jam": 22,
+          "prediksi_struk": 1.28,
+          "peluang_ramai": 0.321,
+          "label": "Sedang"
+        },
+        {
+          "jam": 23,
+          "prediksi_struk": 1.46,
+          "peluang_ramai": 0.394,
+          "label": "Sedang"
+        },
+        {
+          "jam": 0,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.159,
+          "label": "Sepi"
+        },
+        {
+          "jam": 1,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.147,
+          "label": "Sepi"
+        }
+      ]
+    },
+    {
+      "basis": "terkini",
+      "tanggal": "2026-11-13",
+      "hari": "Jumat",
+      "prediksi_gelas": 14.0,
+      "prediksi_struk": 7.0,
+      "jam_puncak": 23,
+      "jumlah_jam_ramai": 0,
+      "bahan": {
+        "perkiraan_biji_kopi_gram": 196.0,
+        "perkiraan_susu_uht_ml": 1321.0,
+        "perkiraan_krimer_bubuk_gram": 198.0
+      },
+      "per_jam": [
+        {
+          "jam": 9,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.122,
+          "label": "Sepi"
+        },
+        {
+          "jam": 10,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.133,
+          "label": "Sepi"
+        },
+        {
+          "jam": 11,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.109,
+          "label": "Sepi"
+        },
+        {
+          "jam": 12,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.104,
+          "label": "Sepi"
+        },
+        {
+          "jam": 13,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.188,
+          "label": "Sepi"
+        },
+        {
+          "jam": 14,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.292,
+          "label": "Sepi"
+        },
+        {
+          "jam": 15,
+          "prediksi_struk": 0.29,
+          "peluang_ramai": 0.255,
+          "label": "Sepi"
+        },
+        {
+          "jam": 16,
+          "prediksi_struk": 0.15,
+          "peluang_ramai": 0.247,
+          "label": "Sepi"
+        },
+        {
+          "jam": 17,
+          "prediksi_struk": 0.21,
+          "peluang_ramai": 0.219,
+          "label": "Sepi"
+        },
+        {
+          "jam": 18,
+          "prediksi_struk": 0.54,
+          "peluang_ramai": 0.29,
+          "label": "Sepi"
+        },
+        {
+          "jam": 19,
+          "prediksi_struk": 0.64,
+          "peluang_ramai": 0.306,
+          "label": "Sepi"
+        },
+        {
+          "jam": 20,
+          "prediksi_struk": 1.11,
+          "peluang_ramai": 0.401,
+          "label": "Sedang"
+        },
+        {
+          "jam": 21,
+          "prediksi_struk": 1.17,
+          "peluang_ramai": 0.375,
+          "label": "Sedang"
+        },
+        {
+          "jam": 22,
+          "prediksi_struk": 1.34,
+          "peluang_ramai": 0.372,
+          "label": "Sedang"
+        },
+        {
+          "jam": 23,
+          "prediksi_struk": 1.52,
+          "peluang_ramai": 0.445,
+          "label": "Sedang"
+        },
+        {
+          "jam": 0,
+          "prediksi_struk": 0.04,
+          "peluang_ramai": 0.217,
+          "label": "Sepi"
+        },
+        {
+          "jam": 1,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.164,
+          "label": "Sepi"
+        }
+      ]
+    },
+    {
+      "basis": "terkini",
+      "tanggal": "2026-11-14",
+      "hari": "Sabtu",
+      "prediksi_gelas": 27.8,
+      "prediksi_struk": 11.8,
+      "jam_puncak": 23,
+      "jumlah_jam_ramai": 0,
+      "bahan": {
+        "perkiraan_biji_kopi_gram": 389.0,
+        "perkiraan_susu_uht_ml": 2622.0,
+        "perkiraan_krimer_bubuk_gram": 393.0
+      },
+      "per_jam": [
+        {
+          "jam": 9,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.128,
+          "label": "Sepi"
+        },
+        {
+          "jam": 10,
+          "prediksi_struk": 0.32,
+          "peluang_ramai": 0.29,
+          "label": "Sepi"
+        },
+        {
+          "jam": 11,
+          "prediksi_struk": 0.13,
+          "peluang_ramai": 0.121,
+          "label": "Sepi"
+        },
+        {
+          "jam": 12,
+          "prediksi_struk": 0.11,
+          "peluang_ramai": 0.138,
+          "label": "Sepi"
+        },
+        {
+          "jam": 13,
+          "prediksi_struk": 0.32,
+          "peluang_ramai": 0.208,
+          "label": "Sepi"
+        },
+        {
+          "jam": 14,
+          "prediksi_struk": 0.33,
+          "peluang_ramai": 0.295,
+          "label": "Sepi"
+        },
+        {
+          "jam": 15,
+          "prediksi_struk": 0.66,
+          "peluang_ramai": 0.298,
+          "label": "Sepi"
+        },
+        {
+          "jam": 16,
+          "prediksi_struk": 0.55,
+          "peluang_ramai": 0.238,
+          "label": "Sepi"
+        },
+        {
+          "jam": 17,
+          "prediksi_struk": 0.51,
+          "peluang_ramai": 0.229,
+          "label": "Sepi"
+        },
+        {
+          "jam": 18,
+          "prediksi_struk": 0.76,
+          "peluang_ramai": 0.298,
+          "label": "Sepi"
+        },
+        {
+          "jam": 19,
+          "prediksi_struk": 1.08,
+          "peluang_ramai": 0.317,
+          "label": "Sedang"
+        },
+        {
+          "jam": 20,
+          "prediksi_struk": 1.51,
+          "peluang_ramai": 0.378,
+          "label": "Sedang"
+        },
+        {
+          "jam": 21,
+          "prediksi_struk": 1.39,
+          "peluang_ramai": 0.425,
+          "label": "Sedang"
+        },
+        {
+          "jam": 22,
+          "prediksi_struk": 1.59,
+          "peluang_ramai": 0.4,
+          "label": "Sedang"
+        },
+        {
+          "jam": 23,
+          "prediksi_struk": 2.1,
+          "peluang_ramai": 0.428,
+          "label": "Sedang"
+        },
+        {
+          "jam": 0,
+          "prediksi_struk": 0.48,
+          "peluang_ramai": 0.292,
+          "label": "Sepi"
+        },
+        {
+          "jam": 1,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.197,
+          "label": "Sepi"
+        }
+      ]
+    },
+    {
+      "basis": "terkini",
+      "tanggal": "2026-11-15",
+      "hari": "Minggu",
+      "prediksi_gelas": 19.8,
+      "prediksi_struk": 6.5,
+      "jam_puncak": 23,
+      "jumlah_jam_ramai": 0,
+      "bahan": {
+        "perkiraan_biji_kopi_gram": 277.0,
+        "perkiraan_susu_uht_ml": 1868.0,
+        "perkiraan_krimer_bubuk_gram": 280.0
+      },
+      "per_jam": [
+        {
+          "jam": 9,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.12,
+          "label": "Sepi"
+        },
+        {
+          "jam": 10,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.253,
+          "label": "Sepi"
+        },
+        {
+          "jam": 11,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.109,
+          "label": "Sepi"
+        },
+        {
+          "jam": 12,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.127,
+          "label": "Sepi"
+        },
+        {
+          "jam": 13,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.197,
+          "label": "Sepi"
+        },
+        {
+          "jam": 14,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.265,
+          "label": "Sepi"
+        },
+        {
+          "jam": 15,
+          "prediksi_struk": 0.24,
+          "peluang_ramai": 0.278,
+          "label": "Sepi"
+        },
+        {
+          "jam": 16,
+          "prediksi_struk": 0.13,
+          "peluang_ramai": 0.232,
+          "label": "Sepi"
+        },
+        {
+          "jam": 17,
+          "prediksi_struk": 0.09,
+          "peluang_ramai": 0.222,
+          "label": "Sepi"
+        },
+        {
+          "jam": 18,
+          "prediksi_struk": 0.34,
+          "peluang_ramai": 0.296,
+          "label": "Sepi"
+        },
+        {
+          "jam": 19,
+          "prediksi_struk": 0.67,
+          "peluang_ramai": 0.31,
+          "label": "Sepi"
+        },
+        {
+          "jam": 20,
+          "prediksi_struk": 1.1,
+          "peluang_ramai": 0.381,
+          "label": "Sedang"
+        },
+        {
+          "jam": 21,
+          "prediksi_struk": 0.98,
+          "peluang_ramai": 0.42,
+          "label": "Sepi"
+        },
+        {
+          "jam": 22,
+          "prediksi_struk": 1.17,
+          "peluang_ramai": 0.399,
+          "label": "Sedang"
+        },
+        {
+          "jam": 23,
+          "prediksi_struk": 1.68,
+          "peluang_ramai": 0.423,
+          "label": "Sedang"
+        },
+        {
+          "jam": 0,
+          "prediksi_struk": 0.06,
+          "peluang_ramai": 0.269,
+          "label": "Sepi"
+        },
+        {
+          "jam": 1,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.188,
+          "label": "Sepi"
+        }
+      ]
+    },
+    {
+      "basis": "terkini",
+      "tanggal": "2026-11-16",
+      "hari": "Senin",
+      "prediksi_gelas": 14.5,
+      "prediksi_struk": 6.3,
+      "jam_puncak": 23,
+      "jumlah_jam_ramai": 0,
+      "bahan": {
+        "perkiraan_biji_kopi_gram": 203.0,
+        "perkiraan_susu_uht_ml": 1368.0,
+        "perkiraan_krimer_bubuk_gram": 205.0
+      },
+      "per_jam": [
+        {
+          "jam": 9,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.131,
+          "label": "Sepi"
+        },
+        {
+          "jam": 10,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.123,
+          "label": "Sepi"
+        },
+        {
+          "jam": 11,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.106,
+          "label": "Sepi"
+        },
+        {
+          "jam": 12,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.105,
+          "label": "Sepi"
+        },
+        {
+          "jam": 13,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.173,
+          "label": "Sepi"
+        },
+        {
+          "jam": 14,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.237,
+          "label": "Sepi"
+        },
+        {
+          "jam": 15,
+          "prediksi_struk": 0.22,
+          "peluang_ramai": 0.198,
+          "label": "Sepi"
+        },
+        {
+          "jam": 16,
+          "prediksi_struk": 0.07,
+          "peluang_ramai": 0.191,
+          "label": "Sepi"
+        },
+        {
+          "jam": 17,
+          "prediksi_struk": 0.13,
+          "peluang_ramai": 0.183,
+          "label": "Sepi"
+        },
+        {
+          "jam": 18,
+          "prediksi_struk": 0.46,
+          "peluang_ramai": 0.247,
+          "label": "Sepi"
+        },
+        {
+          "jam": 19,
+          "prediksi_struk": 0.57,
+          "peluang_ramai": 0.241,
+          "label": "Sepi"
+        },
+        {
+          "jam": 20,
+          "prediksi_struk": 1.03,
+          "peluang_ramai": 0.343,
+          "label": "Sedang"
+        },
+        {
+          "jam": 21,
+          "prediksi_struk": 1.09,
+          "peluang_ramai": 0.316,
+          "label": "Sedang"
+        },
+        {
+          "jam": 22,
+          "prediksi_struk": 1.26,
+          "peluang_ramai": 0.328,
+          "label": "Sedang"
+        },
+        {
+          "jam": 23,
+          "prediksi_struk": 1.44,
+          "peluang_ramai": 0.396,
+          "label": "Sedang"
+        },
+        {
+          "jam": 0,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.153,
+          "label": "Sepi"
+        },
+        {
+          "jam": 1,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.146,
+          "label": "Sepi"
+        }
+      ]
+    },
+    {
+      "basis": "pencatatan_normal",
+      "tanggal": "2026-11-10",
+      "hari": "Selasa",
+      "prediksi_gelas": 25.7,
+      "prediksi_struk": 18.0,
+      "jam_puncak": 23,
+      "jumlah_jam_ramai": 3,
+      "bahan": {
+        "perkiraan_biji_kopi_gram": 359.0,
+        "perkiraan_susu_uht_ml": 2424.0,
+        "perkiraan_krimer_bubuk_gram": 364.0
+      },
+      "per_jam": [
+        {
+          "jam": 9,
+          "prediksi_struk": 0.26,
+          "peluang_ramai": 0.016,
+          "label": "Sepi"
+        },
+        {
+          "jam": 10,
+          "prediksi_struk": 0.56,
+          "peluang_ramai": 0.166,
+          "label": "Sepi"
+        },
+        {
+          "jam": 11,
+          "prediksi_struk": 0.37,
+          "peluang_ramai": 0.017,
+          "label": "Sepi"
+        },
+        {
+          "jam": 12,
+          "prediksi_struk": 0.35,
+          "peluang_ramai": 0.016,
+          "label": "Sepi"
+        },
+        {
+          "jam": 13,
+          "prediksi_struk": 0.54,
+          "peluang_ramai": 0.142,
+          "label": "Sepi"
+        },
+        {
+          "jam": 14,
+          "prediksi_struk": 0.61,
+          "peluang_ramai": 0.137,
+          "label": "Sepi"
+        },
+        {
+          "jam": 15,
+          "prediksi_struk": 0.69,
+          "peluang_ramai": 0.274,
+          "label": "Sepi"
+        },
+        {
+          "jam": 16,
+          "prediksi_struk": 1.1,
+          "peluang_ramai": 0.387,
+          "label": "Sedang"
+        },
+        {
+          "jam": 17,
+          "prediksi_struk": 0.82,
+          "peluang_ramai": 0.492,
+          "label": "Sepi"
+        },
+        {
+          "jam": 18,
+          "prediksi_struk": 1.19,
+          "peluang_ramai": 0.462,
+          "label": "Sedang"
+        },
+        {
+          "jam": 19,
+          "prediksi_struk": 1.09,
+          "peluang_ramai": 0.526,
+          "label": "Sedang"
+        },
+        {
+          "jam": 20,
+          "prediksi_struk": 1.53,
+          "peluang_ramai": 0.606,
+          "label": "Sedang"
+        },
+        {
+          "jam": 21,
+          "prediksi_struk": 2.39,
+          "peluang_ramai": 0.717,
+          "label": "Ramai"
+        },
+        {
+          "jam": 22,
+          "prediksi_struk": 2.31,
+          "peluang_ramai": 0.84,
+          "label": "Ramai"
+        },
+        {
+          "jam": 23,
+          "prediksi_struk": 3.19,
+          "peluang_ramai": 0.802,
+          "label": "Ramai"
+        },
+        {
+          "jam": 0,
+          "prediksi_struk": 0.83,
+          "peluang_ramai": 0.228,
+          "label": "Sepi"
+        },
+        {
+          "jam": 1,
+          "prediksi_struk": 0.21,
+          "peluang_ramai": 0.022,
+          "label": "Sepi"
+        }
+      ]
+    },
+    {
+      "basis": "pencatatan_normal",
+      "tanggal": "2026-11-11",
+      "hari": "Rabu",
+      "prediksi_gelas": 29.6,
+      "prediksi_struk": 16.3,
+      "jam_puncak": 23,
+      "jumlah_jam_ramai": 3,
+      "bahan": {
+        "perkiraan_biji_kopi_gram": 414.0,
+        "perkiraan_susu_uht_ml": 2792.0,
+        "perkiraan_krimer_bubuk_gram": 419.0
+      },
+      "per_jam": [
+        {
+          "jam": 9,
+          "prediksi_struk": 0.16,
+          "peluang_ramai": 0.016,
+          "label": "Sepi"
+        },
+        {
+          "jam": 10,
+          "prediksi_struk": 0.46,
+          "peluang_ramai": 0.178,
+          "label": "Sepi"
+        },
+        {
+          "jam": 11,
+          "prediksi_struk": 0.27,
+          "peluang_ramai": 0.018,
+          "label": "Sepi"
+        },
+        {
+          "jam": 12,
+          "prediksi_struk": 0.25,
+          "peluang_ramai": 0.014,
+          "label": "Sepi"
+        },
+        {
+          "jam": 13,
+          "prediksi_struk": 0.44,
+          "peluang_ramai": 0.15,
+          "label": "Sepi"
+        },
+        {
+          "jam": 14,
+          "prediksi_struk": 0.51,
+          "peluang_ramai": 0.146,
+          "label": "Sepi"
+        },
+        {
+          "jam": 15,
+          "prediksi_struk": 0.59,
+          "peluang_ramai": 0.263,
+          "label": "Sepi"
+        },
+        {
+          "jam": 16,
+          "prediksi_struk": 1.0,
+          "peluang_ramai": 0.356,
+          "label": "Sedang"
+        },
+        {
+          "jam": 17,
+          "prediksi_struk": 0.72,
+          "peluang_ramai": 0.484,
+          "label": "Sepi"
+        },
+        {
+          "jam": 18,
+          "prediksi_struk": 1.09,
+          "peluang_ramai": 0.474,
+          "label": "Sedang"
+        },
+        {
+          "jam": 19,
+          "prediksi_struk": 0.99,
+          "peluang_ramai": 0.546,
+          "label": "Sepi"
+        },
+        {
+          "jam": 20,
+          "prediksi_struk": 1.43,
+          "peluang_ramai": 0.602,
+          "label": "Sedang"
+        },
+        {
+          "jam": 21,
+          "prediksi_struk": 2.29,
+          "peluang_ramai": 0.717,
+          "label": "Ramai"
+        },
+        {
+          "jam": 22,
+          "prediksi_struk": 2.21,
+          "peluang_ramai": 0.842,
+          "label": "Ramai"
+        },
+        {
+          "jam": 23,
+          "prediksi_struk": 3.09,
+          "peluang_ramai": 0.804,
+          "label": "Ramai"
+        },
+        {
+          "jam": 0,
+          "prediksi_struk": 0.73,
+          "peluang_ramai": 0.22,
+          "label": "Sepi"
+        },
+        {
+          "jam": 1,
+          "prediksi_struk": 0.11,
+          "peluang_ramai": 0.021,
+          "label": "Sepi"
+        }
+      ]
+    },
+    {
+      "basis": "pencatatan_normal",
+      "tanggal": "2026-11-12",
+      "hari": "Kamis",
+      "prediksi_gelas": 24.8,
+      "prediksi_struk": 14.1,
+      "jam_puncak": 23,
+      "jumlah_jam_ramai": 3,
+      "bahan": {
+        "perkiraan_biji_kopi_gram": 347.0,
+        "perkiraan_susu_uht_ml": 2339.0,
+        "perkiraan_krimer_bubuk_gram": 351.0
+      },
+      "per_jam": [
+        {
+          "jam": 9,
+          "prediksi_struk": 0.02,
+          "peluang_ramai": 0.015,
+          "label": "Sepi"
+        },
+        {
+          "jam": 10,
+          "prediksi_struk": 0.32,
+          "peluang_ramai": 0.182,
+          "label": "Sepi"
+        },
+        {
+          "jam": 11,
+          "prediksi_struk": 0.14,
+          "peluang_ramai": 0.019,
+          "label": "Sepi"
+        },
+        {
+          "jam": 12,
+          "prediksi_struk": 0.11,
+          "peluang_ramai": 0.022,
+          "label": "Sepi"
+        },
+        {
+          "jam": 13,
+          "prediksi_struk": 0.31,
+          "peluang_ramai": 0.154,
+          "label": "Sepi"
+        },
+        {
+          "jam": 14,
+          "prediksi_struk": 0.37,
+          "peluang_ramai": 0.149,
+          "label": "Sepi"
+        },
+        {
+          "jam": 15,
+          "prediksi_struk": 0.45,
+          "peluang_ramai": 0.275,
+          "label": "Sepi"
+        },
+        {
+          "jam": 16,
+          "prediksi_struk": 0.86,
+          "peluang_ramai": 0.346,
+          "label": "Sepi"
+        },
+        {
+          "jam": 17,
+          "prediksi_struk": 0.59,
+          "peluang_ramai": 0.496,
+          "label": "Sepi"
+        },
+        {
+          "jam": 18,
+          "prediksi_struk": 0.96,
+          "peluang_ramai": 0.472,
+          "label": "Sepi"
+        },
+        {
+          "jam": 19,
+          "prediksi_struk": 0.86,
+          "peluang_ramai": 0.552,
+          "label": "Sepi"
+        },
+        {
+          "jam": 20,
+          "prediksi_struk": 1.3,
+          "peluang_ramai": 0.557,
+          "label": "Sedang"
+        },
+        {
+          "jam": 21,
+          "prediksi_struk": 2.15,
+          "peluang_ramai": 0.664,
+          "label": "Ramai"
+        },
+        {
+          "jam": 22,
+          "prediksi_struk": 2.08,
+          "peluang_ramai": 0.79,
+          "label": "Ramai"
+        },
+        {
+          "jam": 23,
+          "prediksi_struk": 2.95,
+          "peluang_ramai": 0.816,
+          "label": "Ramai"
+        },
+        {
+          "jam": 0,
+          "prediksi_struk": 0.59,
+          "peluang_ramai": 0.23,
+          "label": "Sepi"
+        },
+        {
+          "jam": 1,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.024,
+          "label": "Sepi"
+        }
+      ]
+    },
+    {
+      "basis": "pencatatan_normal",
+      "tanggal": "2026-11-13",
+      "hari": "Jumat",
+      "prediksi_gelas": 25.6,
+      "prediksi_struk": 14.9,
+      "jam_puncak": 23,
+      "jumlah_jam_ramai": 3,
+      "bahan": {
+        "perkiraan_biji_kopi_gram": 358.0,
+        "perkiraan_susu_uht_ml": 2415.0,
+        "perkiraan_krimer_bubuk_gram": 362.0
+      },
+      "per_jam": [
+        {
+          "jam": 9,
+          "prediksi_struk": 0.07,
+          "peluang_ramai": 0.019,
+          "label": "Sepi"
+        },
+        {
+          "jam": 10,
+          "prediksi_struk": 0.38,
+          "peluang_ramai": 0.223,
+          "label": "Sepi"
+        },
+        {
+          "jam": 11,
+          "prediksi_struk": 0.19,
+          "peluang_ramai": 0.033,
+          "label": "Sepi"
+        },
+        {
+          "jam": 12,
+          "prediksi_struk": 0.17,
+          "peluang_ramai": 0.03,
+          "label": "Sepi"
+        },
+        {
+          "jam": 13,
+          "prediksi_struk": 0.36,
+          "peluang_ramai": 0.178,
+          "label": "Sepi"
+        },
+        {
+          "jam": 14,
+          "prediksi_struk": 0.42,
+          "peluang_ramai": 0.173,
+          "label": "Sepi"
+        },
+        {
+          "jam": 15,
+          "prediksi_struk": 0.51,
+          "peluang_ramai": 0.286,
+          "label": "Sepi"
+        },
+        {
+          "jam": 16,
+          "prediksi_struk": 0.91,
+          "peluang_ramai": 0.357,
+          "label": "Sepi"
+        },
+        {
+          "jam": 17,
+          "prediksi_struk": 0.64,
+          "peluang_ramai": 0.498,
+          "label": "Sepi"
+        },
+        {
+          "jam": 18,
+          "prediksi_struk": 1.01,
+          "peluang_ramai": 0.487,
+          "label": "Sedang"
+        },
+        {
+          "jam": 19,
+          "prediksi_struk": 0.91,
+          "peluang_ramai": 0.594,
+          "label": "Sepi"
+        },
+        {
+          "jam": 20,
+          "prediksi_struk": 1.35,
+          "peluang_ramai": 0.577,
+          "label": "Sedang"
+        },
+        {
+          "jam": 21,
+          "prediksi_struk": 2.2,
+          "peluang_ramai": 0.652,
+          "label": "Ramai"
+        },
+        {
+          "jam": 22,
+          "prediksi_struk": 2.13,
+          "peluang_ramai": 0.772,
+          "label": "Ramai"
+        },
+        {
+          "jam": 23,
+          "prediksi_struk": 3.01,
+          "peluang_ramai": 0.833,
+          "label": "Ramai"
+        },
+        {
+          "jam": 0,
+          "prediksi_struk": 0.65,
+          "peluang_ramai": 0.234,
+          "label": "Sepi"
+        },
+        {
+          "jam": 1,
+          "prediksi_struk": 0.03,
+          "peluang_ramai": 0.027,
+          "label": "Sepi"
+        }
+      ]
+    },
+    {
+      "basis": "pencatatan_normal",
+      "tanggal": "2026-11-14",
+      "hari": "Sabtu",
+      "prediksi_gelas": 39.1,
+      "prediksi_struk": 21.1,
+      "jam_puncak": 23,
+      "jumlah_jam_ramai": 3,
+      "bahan": {
+        "perkiraan_biji_kopi_gram": 547.0,
+        "perkiraan_susu_uht_ml": 3688.0,
+        "perkiraan_krimer_bubuk_gram": 553.0
+      },
+      "per_jam": [
+        {
+          "jam": 9,
+          "prediksi_struk": 0.42,
+          "peluang_ramai": 0.032,
+          "label": "Sepi"
+        },
+        {
+          "jam": 10,
+          "prediksi_struk": 0.78,
+          "peluang_ramai": 0.365,
+          "label": "Sepi"
+        },
+        {
+          "jam": 11,
+          "prediksi_struk": 0.51,
+          "peluang_ramai": 0.054,
+          "label": "Sepi"
+        },
+        {
+          "jam": 12,
+          "prediksi_struk": 0.57,
+          "peluang_ramai": 0.336,
+          "label": "Sepi"
+        },
+        {
+          "jam": 13,
+          "prediksi_struk": 0.7,
+          "peluang_ramai": 0.215,
+          "label": "Sepi"
+        },
+        {
+          "jam": 14,
+          "prediksi_struk": 0.81,
+          "peluang_ramai": 0.366,
+          "label": "Sepi"
+        },
+        {
+          "jam": 15,
+          "prediksi_struk": 0.86,
+          "peluang_ramai": 0.292,
+          "label": "Sepi"
+        },
+        {
+          "jam": 16,
+          "prediksi_struk": 1.32,
+          "peluang_ramai": 0.395,
+          "label": "Sedang"
+        },
+        {
+          "jam": 17,
+          "prediksi_struk": 0.96,
+          "peluang_ramai": 0.529,
+          "label": "Sepi"
+        },
+        {
+          "jam": 18,
+          "prediksi_struk": 1.21,
+          "peluang_ramai": 0.358,
+          "label": "Sedang"
+        },
+        {
+          "jam": 19,
+          "prediksi_struk": 1.32,
+          "peluang_ramai": 0.581,
+          "label": "Sedang"
+        },
+        {
+          "jam": 20,
+          "prediksi_struk": 1.68,
+          "peluang_ramai": 0.563,
+          "label": "Sedang"
+        },
+        {
+          "jam": 21,
+          "prediksi_struk": 2.37,
+          "peluang_ramai": 0.759,
+          "label": "Ramai"
+        },
+        {
+          "jam": 22,
+          "prediksi_struk": 2.36,
+          "peluang_ramai": 0.773,
+          "label": "Ramai"
+        },
+        {
+          "jam": 23,
+          "prediksi_struk": 3.7,
+          "peluang_ramai": 0.848,
+          "label": "Ramai"
+        },
+        {
+          "jam": 0,
+          "prediksi_struk": 1.15,
+          "peluang_ramai": 0.421,
+          "label": "Sedang"
+        },
+        {
+          "jam": 1,
+          "prediksi_struk": 0.36,
+          "peluang_ramai": 0.07,
+          "label": "Sepi"
+        }
+      ]
+    },
+    {
+      "basis": "pencatatan_normal",
+      "tanggal": "2026-11-15",
+      "hari": "Minggu",
+      "prediksi_gelas": 26.5,
+      "prediksi_struk": 14.1,
+      "jam_puncak": 23,
+      "jumlah_jam_ramai": 3,
+      "bahan": {
+        "perkiraan_biji_kopi_gram": 370.0,
+        "perkiraan_susu_uht_ml": 2500.0,
+        "perkiraan_krimer_bubuk_gram": 375.0
+      },
+      "per_jam": [
+        {
+          "jam": 9,
+          "prediksi_struk": 0.01,
+          "peluang_ramai": 0.026,
+          "label": "Sepi"
+        },
+        {
+          "jam": 10,
+          "prediksi_struk": 0.36,
+          "peluang_ramai": 0.312,
+          "label": "Sepi"
+        },
+        {
+          "jam": 11,
+          "prediksi_struk": 0.1,
+          "peluang_ramai": 0.039,
+          "label": "Sepi"
+        },
+        {
+          "jam": 12,
+          "prediksi_struk": 0.15,
+          "peluang_ramai": 0.283,
+          "label": "Sepi"
+        },
+        {
+          "jam": 13,
+          "prediksi_struk": 0.29,
+          "peluang_ramai": 0.184,
+          "label": "Sepi"
+        },
+        {
+          "jam": 14,
+          "prediksi_struk": 0.39,
+          "peluang_ramai": 0.311,
+          "label": "Sepi"
+        },
+        {
+          "jam": 15,
+          "prediksi_struk": 0.44,
+          "peluang_ramai": 0.285,
+          "label": "Sepi"
+        },
+        {
+          "jam": 16,
+          "prediksi_struk": 0.91,
+          "peluang_ramai": 0.41,
+          "label": "Sepi"
+        },
+        {
+          "jam": 17,
+          "prediksi_struk": 0.55,
+          "peluang_ramai": 0.494,
+          "label": "Sepi"
+        },
+        {
+          "jam": 18,
+          "prediksi_struk": 0.8,
+          "peluang_ramai": 0.354,
+          "label": "Sepi"
+        },
+        {
+          "jam": 19,
+          "prediksi_struk": 0.9,
+          "peluang_ramai": 0.567,
+          "label": "Sepi"
+        },
+        {
+          "jam": 20,
+          "prediksi_struk": 1.26,
+          "peluang_ramai": 0.547,
+          "label": "Sedang"
+        },
+        {
+          "jam": 21,
+          "prediksi_struk": 1.96,
+          "peluang_ramai": 0.725,
+          "label": "Ramai"
+        },
+        {
+          "jam": 22,
+          "prediksi_struk": 1.94,
+          "peluang_ramai": 0.745,
+          "label": "Ramai"
+        },
+        {
+          "jam": 23,
+          "prediksi_struk": 3.28,
+          "peluang_ramai": 0.832,
+          "label": "Ramai"
+        },
+        {
+          "jam": 0,
+          "prediksi_struk": 0.74,
+          "peluang_ramai": 0.405,
+          "label": "Sepi"
+        },
+        {
+          "jam": 1,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.063,
+          "label": "Sepi"
+        }
+      ]
+    },
+    {
+      "basis": "pencatatan_normal",
+      "tanggal": "2026-11-16",
+      "hari": "Senin",
+      "prediksi_gelas": 24.2,
+      "prediksi_struk": 13.7,
+      "jam_puncak": 23,
+      "jumlah_jam_ramai": 3,
+      "bahan": {
+        "perkiraan_biji_kopi_gram": 338.0,
+        "perkiraan_susu_uht_ml": 2283.0,
+        "perkiraan_krimer_bubuk_gram": 342.0
+      },
+      "per_jam": [
+        {
+          "jam": 9,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.032,
+          "label": "Sepi"
+        },
+        {
+          "jam": 10,
+          "prediksi_struk": 0.3,
+          "peluang_ramai": 0.161,
+          "label": "Sepi"
+        },
+        {
+          "jam": 11,
+          "prediksi_struk": 0.11,
+          "peluang_ramai": 0.025,
+          "label": "Sepi"
+        },
+        {
+          "jam": 12,
+          "prediksi_struk": 0.09,
+          "peluang_ramai": 0.025,
+          "label": "Sepi"
+        },
+        {
+          "jam": 13,
+          "prediksi_struk": 0.28,
+          "peluang_ramai": 0.138,
+          "label": "Sepi"
+        },
+        {
+          "jam": 14,
+          "prediksi_struk": 0.35,
+          "peluang_ramai": 0.133,
+          "label": "Sepi"
+        },
+        {
+          "jam": 15,
+          "prediksi_struk": 0.43,
+          "peluang_ramai": 0.264,
+          "label": "Sepi"
+        },
+        {
+          "jam": 16,
+          "prediksi_struk": 0.84,
+          "peluang_ramai": 0.392,
+          "label": "Sepi"
+        },
+        {
+          "jam": 17,
+          "prediksi_struk": 0.56,
+          "peluang_ramai": 0.47,
+          "label": "Sepi"
+        },
+        {
+          "jam": 18,
+          "prediksi_struk": 0.93,
+          "peluang_ramai": 0.46,
+          "label": "Sepi"
+        },
+        {
+          "jam": 19,
+          "prediksi_struk": 0.83,
+          "peluang_ramai": 0.514,
+          "label": "Sepi"
+        },
+        {
+          "jam": 20,
+          "prediksi_struk": 1.27,
+          "peluang_ramai": 0.586,
+          "label": "Sedang"
+        },
+        {
+          "jam": 21,
+          "prediksi_struk": 2.13,
+          "peluang_ramai": 0.714,
+          "label": "Ramai"
+        },
+        {
+          "jam": 22,
+          "prediksi_struk": 2.05,
+          "peluang_ramai": 0.833,
+          "label": "Ramai"
+        },
+        {
+          "jam": 23,
+          "prediksi_struk": 2.93,
+          "peluang_ramai": 0.795,
+          "label": "Ramai"
+        },
+        {
+          "jam": 0,
+          "prediksi_struk": 0.57,
+          "peluang_ramai": 0.229,
+          "label": "Sepi"
+        },
+        {
+          "jam": 1,
+          "prediksi_struk": 0.0,
+          "peluang_ramai": 0.028,
+          "label": "Sepi"
+        }
+      ]
+    }
+  ]
+}

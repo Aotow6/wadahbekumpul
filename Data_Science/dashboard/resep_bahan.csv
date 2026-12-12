@@ -1,0 +1,117 @@
+id_menu,id_bahan,nama_bahan,satuan_pakai,takaran_per_porsi,harga_per_satuan_rp,biaya_rp
+M001,B01,Biji kopi,gram,18,195.0,3510.0
+M001,B04,Gelas cup 14 oz + tutup,pcs,1,1400.0,1400.0
+M001,B06,Krimer bubuk,gram,15,42.0,630.0
+M001,B02,Susu UHT,ml,100,22.0,2200.0
+M001,B05,Sedotan,pcs,1,50.0,50.0
+M001,B03,Gula aren,gram,15,68.0,1020.0
+M001,B12,Sirup pandan,ml,10,100.0,1000.0
+M002,B01,Biji kopi,gram,18,195.0,3510.0
+M002,B04,Gelas cup 14 oz + tutup,pcs,1,1400.0,1400.0
+M002,B06,Krimer bubuk,gram,20,42.0,840.0
+M002,B02,Susu UHT,ml,100,22.0,2200.0
+M002,B09,Caramel sauce,ml,12,135.0,1620.0
+M002,B10,Sirup caramel,ml,5,100.0,500.0
+M002,B05,Sedotan,pcs,1,50.0,50.0
+M003,B01,Biji kopi,gram,18,195.0,3510.0
+M003,B04,Gelas cup 14 oz + tutup,pcs,1,1400.0,1400.0
+M003,B06,Krimer bubuk,gram,15,42.0,630.0
+M003,B02,Susu UHT,ml,100,22.0,2200.0
+M003,B05,Sedotan,pcs,1,50.0,50.0
+M003,B07,Susu evaporasi,ml,20,46.9,938.0
+M003,B03,Gula aren,gram,20,68.0,1360.0
+M004,B01,Biji kopi,gram,18,195.0,3510.0
+M004,B04,Gelas cup 14 oz + tutup,pcs,1,1400.0,1400.0
+M004,B06,Krimer bubuk,gram,15,42.0,630.0
+M004,B02,Susu UHT,ml,100,22.0,2200.0
+M004,B05,Sedotan,pcs,1,50.0,50.0
+M004,B07,Susu evaporasi,ml,20,46.9,938.0
+M004,B08,Susu kental manis,ml,20,32.3,646.0
+M005,B01,Biji kopi,gram,18,195.0,3510.0
+M005,B04,Gelas cup 14 oz + tutup,pcs,1,1400.0,1400.0
+M005,B06,Krimer bubuk,gram,15,42.0,630.0
+M005,B02,Susu UHT,ml,100,22.0,2200.0
+M005,B05,Sedotan,pcs,1,50.0,50.0
+M005,B12,Sirup pandan,ml,15,100.0,1500.0
+M005,B08,Susu kental manis,ml,10,32.3,323.0
+M006,B01,Biji kopi,gram,18,195.0,3510.0
+M006,B04,Gelas cup 14 oz + tutup,pcs,1,1400.0,1400.0
+M006,B06,Krimer bubuk,gram,15,42.0,630.0
+M006,B02,Susu UHT,ml,100,22.0,2200.0
+M006,B05,Sedotan,pcs,1,50.0,50.0
+M006,B07,Susu evaporasi,ml,20,46.9,938.0
+M006,B08,Susu kental manis,ml,20,32.3,646.0
+M007,B16,Bubuk matcha,gram,17,132.0,2244.0
+M007,B04,Gelas cup 14 oz + tutup,pcs,1,1400.0,1400.0
+M007,B11,Sirup vanila,ml,5,100.0,500.0
+M007,B02,Susu UHT,ml,100,22.0,2200.0
+M007,B07,Susu evaporasi,ml,10,46.9,469.0
+M007,B08,Susu kental manis,ml,5,32.3,161.5
+M007,B05,Sedotan,pcs,1,50.0,50.0
+M008,B14,Bubuk red velvet,gram,15,86.0,1290.0
+M008,B04,Gelas cup 14 oz + tutup,pcs,1,1400.0,1400.0
+M008,B06,Krimer bubuk,gram,15,42.0,630.0
+M008,B02,Susu UHT,ml,100,22.0,2200.0
+M008,B07,Susu evaporasi,ml,20,46.9,938.0
+M008,B05,Sedotan,pcs,1,50.0,50.0
+M008,B08,Susu kental manis,ml,5,32.3,161.5
+M009,B15,Bubuk cokelat,gram,15,100.0,1500.0
+M009,B04,Gelas cup 14 oz + tutup,pcs,1,1400.0,1400.0
+M009,B06,Krimer bubuk,gram,15,42.0,630.0
+M009,B02,Susu UHT,ml,100,22.0,2200.0
+M009,B07,Susu evaporasi,ml,20,46.9,938.0
+M009,B05,Sedotan,pcs,1,50.0,50.0
+M009,B08,Susu kental manis,ml,5,32.3,161.5
+M010,B17,Sprite,ml,130,11.4,1482.0
+M010,B04,Gelas cup 14 oz + tutup,pcs,1,1400.0,1400.0
+M010,B18,Sunquick,ml,25,134.56,3364.0
+M010,B05,Sedotan,pcs,1,50.0,50.0
+M011,B01,Biji kopi,gram,18,195.0,3510.0
+M011,B04,Gelas cup 14 oz + tutup,pcs,1,1400.0,1400.0
+M011,B13,Sirup peach,ml,25,100.0,2500.0
+M011,B05,Sedotan,pcs,1,50.0,50.0
+M012,B01,Biji kopi,gram,18,195.0,3510.0
+M012,B21,Air mineral,ml,150,1.053,157.895
+M012,B04,Gelas cup 14 oz + tutup,pcs,1,1400.0,1400.0
+M012,B05,Sedotan,pcs,1,50.0,50.0
+M013,B01,Biji kopi,gram,18,195.0,3510.0
+M013,B04,Gelas cup 14 oz + tutup,pcs,1,1400.0,1400.0
+M013,B06,Krimer bubuk,gram,15,42.0,630.0
+M013,B02,Susu UHT,ml,100,22.0,2200.0
+M013,B05,Sedotan,pcs,1,50.0,50.0
+M013,B19,Sirup pisang,ml,15,100.0,1500.0
+M013,B12,Sirup pandan,ml,5,100.0,500.0
+M013,B08,Susu kental manis,ml,10,32.3,323.0
+M014,B01,Biji kopi,gram,18,195.0,3510.0
+M014,B04,Gelas cup 14 oz + tutup,pcs,1,1400.0,1400.0
+M014,B06,Krimer bubuk,gram,15,42.0,630.0
+M014,B02,Susu UHT,ml,100,22.0,2200.0
+M014,B05,Sedotan,pcs,1,50.0,50.0
+M014,B07,Susu evaporasi,ml,20,46.9,938.0
+M014,B08,Susu kental manis,ml,5,32.3,161.5
+M014,B20,Sirup butterscotch,ml,15,100.0,1500.0
+M015,B01,Biji kopi,gram,18,195.0,3510.0
+M015,B04,Gelas cup 14 oz + tutup,pcs,1,1400.0,1400.0
+M015,B06,Krimer bubuk,gram,15,42.0,630.0
+M015,B02,Susu UHT,ml,100,22.0,2200.0
+M015,B05,Sedotan,pcs,1,50.0,50.0
+M015,B07,Susu evaporasi,ml,20,46.9,938.0
+M015,B03,Gula aren,gram,20,68.0,1360.0
+M016,B01,Biji kopi,gram,18,195.0,3510.0
+M016,B04,Gelas cup 14 oz + tutup,pcs,1,1400.0,1400.0
+M016,B06,Krimer bubuk,gram,15,42.0,630.0
+M016,B02,Susu UHT,ml,100,22.0,2200.0
+M016,B05,Sedotan,pcs,1,50.0,50.0
+M016,B07,Susu evaporasi,ml,20,46.9,938.0
+M016,B08,Susu kental manis,ml,5,32.3,161.5
+M016,B11,Sirup vanila,ml,15,100.0,1500.0
+M017,B04,Gelas cup 14 oz + tutup,pcs,1,1400.0,1400.0
+M017,B06,Krimer bubuk,gram,15,42.0,630.0
+M017,B02,Susu UHT,ml,100,22.0,2200.0
+M017,B07,Susu evaporasi,ml,20,46.9,938.0
+M017,B05,Sedotan,pcs,1,50.0,50.0
+M017,B08,Susu kental manis,ml,5,32.3,161.5
+M017,B11,Sirup vanila,ml,15,100.0,1500.0
+M018,B22,Cookies (titipan),pcs,1,6500.0,6500.0
+M019,B23,Kacang (titipan),pcs,1,4000.0,4000.0
+M020,B24,Tempe (titipan),pcs,1,4000.0,4000.0

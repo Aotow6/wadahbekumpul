@@ -83,6 +83,9 @@ export default function AdminLaporan() {
   const [error, setError] = useState('');
   const [lastUpdated, setLastUpdated] = useState(null);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [forecast, setForecast] = useState(null);
+  const [forecastLoading, setForecastLoading] = useState(true);
+  const [forecastError, setForecastError] = useState('');
   const { from: rangeFrom, to: rangeTo } = getDateRange(reportDate, period);
 
   useEffect(() => {
@@ -125,6 +128,44 @@ export default function AdminLaporan() {
       window.clearInterval(timer);
     };
   }, [rangeFrom, rangeTo, refreshKey]);
+
+  useEffect(() => {
+    let active = true;
+    let inFlight = false;
+
+    async function loadForecast(initial = false) {
+      if (inFlight) return;
+      inFlight = true;
+      if (initial) {
+        setForecast(null);
+        setForecastError('');
+        setForecastLoading(true);
+      }
+
+      try {
+        const data = await api('/reports/predictions?days=7');
+        if (active) {
+          setForecast(data);
+          setForecastError('');
+        }
+      } catch (err) {
+        if (active) setForecastError(err.message);
+      } finally {
+        inFlight = false;
+        if (active) setForecastLoading(false);
+      }
+    }
+
+    loadForecast(true);
+    const timer = window.setInterval(() => {
+      if (!document.hidden) loadForecast();
+    }, 30000);
+
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
+  }, [refreshKey]);
 
   const totals = report?.totals;
   const dailyRows = useMemo(
@@ -219,6 +260,65 @@ export default function AdminLaporan() {
           </div>
         </div>
       </div>
+
+      <section className="bg-white border-2 border-brand-maroon rounded-3xl p-5 shadow-[4px_4px_0px_#3E1A2B] mb-6">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
+          <div>
+            <h2 className="text-lg font-bold text-brand-maroon font-display">Prediksi 7 hari ke depan</h2>
+            <p className="text-xs text-gray-500 mt-1">Diperbarui otomatis tiap 30 detik.</p>
+          </div>
+        </div>
+
+        {forecastError && (
+          <div role="alert" className="mb-4 rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+            {forecast ? `Gagal memperbarui prediksi: ${forecastError}` : forecastError}
+          </div>
+        )}
+        {forecastLoading && !forecast && <p className="py-5 text-center text-sm text-gray-500">Mengambil prediksi...</p>}
+        {!forecastLoading && !forecastError && !forecast && (
+          <p className="py-5 text-center text-sm text-gray-500">Belum ada data prediksi.</p>
+        )}
+
+        {forecast && (
+          <>
+            <div className="flex flex-wrap gap-x-5 gap-y-1 mb-4 text-xs text-gray-500">
+              <span>Model struk/jam: <b className="text-brand-maroon">{forecast.model.regression}</b></span>
+              <span>Model gelas: <b className="text-brand-maroon">{forecast.model.daily_cup_forecast}</b></span>
+              <span>Sumber data: <b className="text-brand-maroon">{forecast.data_source === 'csv+database' ? 'CSV + database' : 'CSV historis'}</b></span>
+              <span>Data terbaru: <b className="text-brand-maroon">{forecast.data_through || 'belum tersedia'}</b></span>
+              <span>Model dilatih sampai: <b className="text-brand-maroon">{forecast.trained_through || 'tidak diketahui'}</b></span>
+            </div>
+            <p className="mb-3 text-sm font-bold text-brand-maroon">
+              Total prediksi: {Number(forecast.total_gelas || 0).toLocaleString('id-ID', { maximumFractionDigits: 1 })} gelas dalam 7 hari
+            </p>
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
+              {(forecast.harian || []).map((day) => {
+                const busyHours = (forecast.jam_ramai || [])
+                  .filter((hour) => hour.tanggal === day.tanggal)
+                  .sort((a, b) => Number(b.prediksi_struk) - Number(a.prediksi_struk))
+                  .slice(0, 3);
+                return (
+                  <article key={day.tanggal} className="rounded-2xl border border-brand-maroon/30 bg-[#FDF8E8] p-4">
+                    <h3 className="font-bold text-brand-maroon">{day.hari} · {day.tanggal}</h3>
+                    <p className="mt-2 text-sm text-gray-700">
+                      Prediksi <b>{Number(day.prediksi_gelas).toLocaleString('id-ID', { maximumFractionDigits: 1 })} gelas</b>
+                      {' '}· {Number(day.prediksi_struk_harian).toLocaleString('id-ID', { maximumFractionDigits: 1 })} transaksi
+                    </p>
+                    <p className="mt-1 text-xs text-gray-600">
+                      Jam puncak {String(day.jam_puncak).padStart(2, '0')}.00 · {day.jumlah_jam_ramai} jam ramai
+                    </p>
+                    <p className="mt-2 text-xs text-gray-600">
+                      Jam ramai teratas: {busyHours
+                        .map((hour) => `${String(hour.jam).padStart(2, '0')}.00`)
+                        .join(', ') || 'belum tersedia'}
+                    </p>
+                  </article>
+                );
+              })}
+            </div>
+          </>
+        )}
+      </section>
 
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4 text-xs text-gray-500">
         <span>
