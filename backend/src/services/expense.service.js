@@ -8,7 +8,10 @@ async function categories() {
   return rows;
 }
 
-async function create(user, { description, amount, category_id, payment_method = null, spent_at = null }) {
+async function create(user, {
+  description, amount, category_id, payment_method = null, spent_at = null,
+  ai_log_id = null, suggested_category_id = null,
+}) {
   const client = await pool.connect();
   try {
     await client.query('BEGIN');
@@ -25,14 +28,37 @@ async function create(user, { description, amount, category_id, payment_method =
     const cnt = await client.query('SELECT COUNT(*)::int AS n FROM expenses');
     const code = `EXP-${String(cnt.rows[0].n + 1).padStart(4, '0')}`;
 
+    // Hanya log AI milik akun ini yang boleh ditautkan
+    let aiLogId = null;
+    if (ai_log_id) {
+      const own = await client.query(
+        'SELECT id FROM ai_logs WHERE id = $1 AND created_by = $2',
+        [ai_log_id, user.id]
+      );
+      aiLogId = own.rows[0] ? own.rows[0].id : null;
+    }
+
     const { rows } = await client.query(
       `INSERT INTO expenses
-         (code, staff_id, shift_id, spent_at, description, amount, category_id, payment_method)
-       VALUES ($1, $2, $3, COALESCE($4, now()), $5, $6, $7, $8)
+         (code, staff_id, shift_id, spent_at, description, amount, category_id, payment_method,
+          suggested_category_id, ai_log_id)
+       VALUES ($1, $2, $3, COALESCE($4, now()), $5, $6, $7, $8, $9, $10)
        RETURNING id, code, spent_at, description, amount, category_id, payment_method`,
       [code, user.id, sh.rows[0] ? sh.rows[0].id : null, spent_at,
-       description, amount, category_id, payment_method]
+       description, amount, category_id, payment_method,
+       aiLogId ? suggested_category_id : null, aiLogId]
     );
+
+    if (aiLogId) {
+      await client.query(
+        `UPDATE ai_logs
+         SET user_decision = CASE WHEN $2::int IS NOT NULL AND $2::int = $3::int
+                                  THEN 'DIKONFIRMASI' ELSE 'DIUBAH' END,
+             decided_at = now()
+         WHERE id = $1 AND user_decision = 'MENUNGGU'`,
+        [aiLogId, suggested_category_id, category_id]
+      );
+    }
     await client.query('COMMIT');
     return rows[0];
   } catch (err) {

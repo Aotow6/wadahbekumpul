@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import PageHeader from '../../components/PageHeader';
 import { AlertTriangle, Banknote, CheckCircle2, QrCode, Sparkles } from 'lucide-react';
 import IngredientPurchaseFields from '../../components/IngredientPurchaseFields';
+import ExpenseAiSuggest from '../../components/ExpenseAiSuggest';
+import { toBaseUnit } from '../../utils/expenseAi';
 import { api } from '../../utils/api';
 import { formatDate } from '../../utils/dates';
 
@@ -38,6 +40,8 @@ export default function AdminPengeluaran() {
   const [saved, setSaved] = useState(false);
   const [saveError, setSaveError] = useState('');
   const [pendingPurchase, setPendingPurchase] = useState(null);
+  const [aiLogId, setAiLogId] = useState(null);
+  const [suggestedCategoryId, setSuggestedCategoryId] = useState(null);
 
   const loadData = useCallback(async () => {
     setLoadError('');
@@ -111,11 +115,17 @@ export default function AdminPengeluaran() {
         payment_method: method,
       };
       if (date && date !== todayWita()) body.spent_at = `${date}T12:00:00+08:00`;
+      if (aiLogId) {
+        body.ai_log_id = aiLogId;
+        body.suggested_category_id = suggestedCategoryId;
+      }
       const expense = await api('/expenses', { method: 'POST', body });
       expenseSaved = true;
 
       setDescription('');
       setAmountText('');
+      setAiLogId(null);
+      setSuggestedCategoryId(null);
 
       if (activeCategory?.in_hpp) {
         const purchaseBody = {
@@ -173,6 +183,26 @@ export default function AdminPengeluaran() {
     }
   };
 
+  // Menerapkan saran AI ke form. Kategori selalu diisi; isian lain hanya bila masih kosong.
+  const applyAiSuggestion = (suggestion) => {
+    setAiLogId(suggestion.ai_log_id ?? null);
+    setSuggestedCategoryId(suggestion.category_id ?? null);
+    if (suggestion.category_id) setCategoryId(suggestion.category_id);
+    if (suggestion.amount && !amountText) setAmountText(`Rp${Number(suggestion.amount).toLocaleString('id-ID')}`);
+    if (suggestion.payment_method && method === null) setMethod(suggestion.payment_method);
+    if (suggestion.date && suggestion.date <= todayWita()) setDate(suggestion.date);
+    if (suggestion.material_name && !purchaseName) {
+      setPurchaseName(suggestion.material_name);
+      setSelectedIngredient(null);
+      const base = toBaseUnit(suggestion.unit, suggestion.content_per_package);
+      if (base) {
+        setUnit(base.unit);
+        setPackSize(String(base.packSize));
+      }
+      if (suggestion.package_count > 0) setPackageCount(String(Math.round(suggestion.package_count)));
+    }
+  };
+
   const changePurchaseName = (value) => {
     setPurchaseName(value);
     setSelectedIngredient(null);
@@ -191,7 +221,7 @@ export default function AdminPengeluaran() {
     <div className="p-4 md:p-8 max-w-7xl mx-auto w-full overflow-hidden">
       <PageHeader
         title="Pengeluaran"
-        subtitle="Catat belanja dan biaya harian. Belanja bahan baku atau kemasan juga memperbarui daftar bahan."
+        subtitle="Catat belanja dan biaya harian. Kategori bisa disarankan AI, dan kamu yang memutuskan. Belanja bahan baku juga memperbarui daftar bahan."
       />
 
       {loadError && (
@@ -218,6 +248,7 @@ export default function AdminPengeluaran() {
                 className="block w-full min-h-[3.25rem] max-h-48 resize-y bg-white border-2 border-brand-maroon rounded-xl px-4 py-2.5 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-brand-orange font-sans"
               />
               <p className="mt-1 text-right text-[10px] font-medium text-gray-400">{description.length}/200</p>
+              <ExpenseAiSuggest description={description} onApply={applyAiSuggestion} />
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
@@ -249,12 +280,11 @@ export default function AdminPengeluaran() {
             <div className="mb-6">
               <div className="flex items-center gap-2 mb-3">
                 <span className="block text-[10px] md:text-xs font-bold text-gray-500 uppercase tracking-wide">Kategori</span>
-                <span
-                  title="Saran kategori otomatis dari AI masih dalam pengerjaan"
-                  className="flex items-center gap-1 bg-[#EBDCA4] text-brand-maroon text-[9px] md:text-[10px] font-bold px-2 py-0.5 rounded-full border border-dashed border-brand-maroon opacity-80"
-                >
-                  <Sparkles size={10} /> Disarankan AI · WIP
-                </span>
+                {aiLogId && (
+                  <span className="flex items-center gap-1 bg-[#EBDCA4] text-brand-maroon text-[9px] md:text-[10px] font-bold px-2 py-0.5 rounded-full border border-brand-maroon">
+                    <Sparkles size={10} /> Disarankan AI
+                  </span>
+                )}
               </div>
               <div className="flex flex-wrap gap-2">
                 {loading && <p className="text-sm text-gray-500">Memuat kategori…</p>}
