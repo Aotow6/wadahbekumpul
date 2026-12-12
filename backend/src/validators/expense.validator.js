@@ -6,9 +6,6 @@ const createSchema = Joi.object({
   category_id: Joi.number().integer().positive().required(),
   payment_method: Joi.string().valid('QRIS', 'Tunai').allow(null),
   spent_at: Joi.date().iso().max('now'),
-  // Tautan ke saran AI (opsional): dipakai untuk mencatat apakah saran diterima atau diubah
-  ai_log_id: Joi.number().integer().positive().allow(null),
-  suggested_category_id: Joi.number().integer().positive().allow(null),
 }).required();
 
 const listQuerySchema = Joi.object({
