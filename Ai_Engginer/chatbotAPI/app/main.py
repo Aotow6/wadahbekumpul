@@ -41,7 +41,7 @@ class ChatResponse(BaseModel):
     confidence: float = Field(ge=0.0, le=1.0)
     alasan: str = Field(min_length=1)
     rute: Literal["rag", "alur_pemesanan", "pemilik_usaha", "fallback"]
-    source: Literal["gemini", "fallback"]
+    source: Literal["gemini", "fallback", "local"]
     warning: str | None = None
     data_period: dict[str, str | int | None]
 

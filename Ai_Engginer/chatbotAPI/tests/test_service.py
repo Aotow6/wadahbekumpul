@@ -162,7 +162,7 @@ def test_assist_uses_admin_context_and_returns_answer():
         assert result["answer"] == "Cek status pesanan dan jelaskan langkah berikutnya."
         assert result["intent"] == "pemesanan"
         assert gemini.context["menus"][0]["name"] == "Kopi Susu"
-        assert gemini.context["database_tables"]["expenses"][0]["amount"] == 5000
+        assert "database_tables" not in gemini.context
         assert gemini.context["period"]["days"] == 180
         assert result["data_period"]["days"] == 180
 
@@ -173,12 +173,13 @@ def test_context_includes_monthly_transaction_analytics():
     async def run():
         gemini = FakeGemini()
         service = ChatService(FakeCafe(), gemini, Settings(timezone="Asia/Makassar"))
-        await service.assist(
+        answer, _, _ = await service.reply(
             "Berapa transaksi bulan Oktober?",
             days=31,
             as_of=date(2026, 10, 31),
         )
 
+        assert answer == "Kopi Susu paling banyak terjual."
         assert gemini.context["monthly_summary"] == [{
             "month": "2026-10",
             "completed_transactions": 31,
@@ -214,11 +215,13 @@ def test_ready_menu_retrieval_excludes_sold_out_items():
     async def run():
         gemini = CapturingGemini()
         service = ChatService(ProductCafe(), gemini, Settings(timezone="Asia/Makassar"))
-        await service.assist("menu apa saja yang ready dijual", days=1)
+        result = await service.assist("menu apa saja yang ready dijual", days=1)
 
-        names = [menu["name"] for menu in gemini.context["menus"]]
-        assert names == ["Kopi Nakal", "Kopi Susu"]
-        assert "Es Teh" not in names
+        assert result["source"] == "local"
+        assert "Kopi Nakal" in result["answer"]
+        assert "Kopi Susu" in result["answer"]
+        assert "Es Teh" not in result["answer"]
+        assert gemini.calls == 0
 
     asyncio.run(run())
 
@@ -461,6 +464,31 @@ def test_fallback_uses_precomputed_grounded_answer():
     )
 
     assert result["answer"] == "Menu paling sering dibeli: Kopi Aren (312 unit)."
+
+
+def test_local_answer_cache_avoids_second_database_build():
+    class CountingCafe(ProductCafe):
+        def __init__(self):
+            self.calls = 0
+
+        async def get_menus(self):
+            self.calls += 1
+            return await super().get_menus()
+
+    async def run():
+        cafe = CountingCafe()
+        gemini = CapturingGemini()
+        service = ChatService(cafe, gemini, Settings(timezone="Asia/Makassar"))
+
+        first = await service.assist("menu apa saja yang ready", days=1)
+        second = await service.assist("menu apa saja yang ready", days=1)
+
+        assert first["source"] == "local"
+        assert second["source"] == "local"
+        assert cafe.calls == 1
+        assert gemini.calls == 0
+
+    asyncio.run(run())
 
 
 def test_menu_context_merges_hpp_from_costing_table():

@@ -830,6 +830,16 @@ def _retrieve_context(
     return retrieval_context, len(selected)
 
 
+def _compact_gemini_context(
+    retrieval_context: dict[str, Any],
+) -> dict[str, Any]:
+    return {
+        "period": retrieval_context.get("period"),
+        "menus": retrieval_context.get("menus", [])[:15],
+        "retrieval": retrieval_context.get("retrieval"),
+    }
+
+
 def _format_price(value: Any) -> str:
     try:
         number = float(value)
@@ -957,6 +967,40 @@ class ChatService:
         self._cafe = cafe
         self._gemini = gemini
         self._settings = settings
+        self._local_answer_cache: dict[
+            tuple[str, int, str],
+            tuple[float, dict[str, object]],
+        ] = {}
+
+    def _cache_key(
+        self,
+        question: str,
+        days: int,
+        as_of: date | None,
+    ) -> tuple[str, int, str]:
+        timezone = ZoneInfo(self._settings.timezone)
+        key_date = as_of or datetime.now(timezone).date()
+        return (_normalize_text(question), days, key_date.isoformat())
+
+    def _cached_local_answer(
+        self,
+        key: tuple[str, int, str],
+    ) -> dict[str, object] | None:
+        entry = self._local_answer_cache.get(key)
+        if entry is None:
+            return None
+        cached_at, result = entry
+        if time.monotonic() - cached_at > self._settings.local_answer_cache_ttl:
+            self._local_answer_cache.pop(key, None)
+            return None
+        return result.copy()
+
+    def _store_local_answer(
+        self,
+        key: tuple[str, int, str],
+        result: dict[str, object],
+    ) -> None:
+        self._local_answer_cache[key] = (time.monotonic(), result.copy())
 
     async def reply(self, question: str, days: int, as_of: date | None = None) -> tuple[str, date, date]:
         context, start, today = await self._build_context(days, as_of)
@@ -1129,6 +1173,28 @@ class ChatService:
         history: list[dict[str, str]] | None = None,
     ) -> dict[str, object]:
         started = time.perf_counter()
+        cache_key = self._cache_key(question, days, as_of)
+        cached = self._cached_local_answer(cache_key)
+        if cached is not None:
+            log.info(
+                "chat_request",
+                extra={
+                    "chat_question": question[:200],
+                    "chat_intent": cached.get("intent"),
+                    "chat_confidence": cached.get("confidence"),
+                    "chat_retrieval_count": 0,
+                    "chat_fallback_reason": None,
+                    "chat_finish_reason": None,
+                    "chat_latency_ms": round(
+                        (time.perf_counter() - started) * 1000,
+                        2,
+                    ),
+                    "chat_token_usage": None,
+                    "chat_cache_hit": True,
+                },
+            )
+            return cached
+
         context, _, _ = await self._build_context(days, as_of)
         computed_answer = data_answer_for(question, context)
         retrieval_context, retrieval_count = _retrieve_context(question, context, history)
@@ -1137,15 +1203,60 @@ class ChatService:
         fallback_reason: str | None = None
         finish_reason: str | None = None
         usage_metadata: dict[str, object] | None = None
+        retry_count = 0
+        http_status: int | None = None
 
-        if _is_product_question(question) and not _is_analytics_question(question) and retrieval_count == 0:
+        if computed_answer:
+            result = {
+                "answer": computed_answer,
+                "intent": (
+                    "tanya_produk"
+                    if _is_product_question(question) or _is_analytics_question(question)
+                    else "lainnya"
+                ),
+                "confidence": 0.95,
+                "alasan": "Pertanyaan dijawab dari data yang tersedia.",
+                "rute": (
+                    "rag"
+                    if _is_product_question(question) or _is_analytics_question(question)
+                    else "fallback"
+                ),
+                "source": "local",
+                "data_period": context["period"],
+            }
+            self._store_local_answer(cache_key, result)
+            log.info(
+                "chat_request",
+                extra={
+                    "chat_question": question[:200],
+                    "chat_intent": result.get("intent"),
+                    "chat_confidence": result.get("confidence"),
+                    "chat_retrieval_count": retrieval_count,
+                    "chat_fallback_reason": None,
+                    "chat_finish_reason": None,
+                    "chat_latency_ms": round(
+                        (time.perf_counter() - started) * 1000,
+                        2,
+                    ),
+                    "chat_token_usage": None,
+                    "chat_cache_hit": False,
+                },
+            )
+            source = "local"
+            warning = None
+        elif _is_product_question(question) and not _is_analytics_question(question) and retrieval_count == 0:
             result = fallback_assist(question, retrieval_context)
             fallback_reason = "no_relevant_product"
             source = "fallback"
             warning = None
         else:
             try:
-                result = await self._gemini.assist(question, retrieval_context, history)
+                gemini_context = _compact_gemini_context(retrieval_context)
+                result = await self._gemini.assist(
+                    question,
+                    gemini_context,
+                    history,
+                )
                 finish_reason = result.pop("_finish_reason", None)
                 usage_metadata = result.pop("_usage_metadata", None)
                 if computed_answer:
@@ -1165,9 +1276,13 @@ class ChatService:
             except GeminiApiError as exc:
                 result = fallback_assist(question, retrieval_context)
                 fallback_reason = exc.fallback_reason
+                retry_count = exc.retry_count
+                http_status = exc.status_code
                 source = "fallback"
                 warning = f"Gemini tidak tersedia ({exc.message}); jawaban fallback digunakan."
 
+        if computed_answer:
+            return result
         result["source"] = source
         result["data_period"] = context["period"]
         if warning:
@@ -1185,6 +1300,9 @@ class ChatService:
                 "chat_finish_reason": finish_reason,
                 "chat_latency_ms": latency_ms,
                 "chat_token_usage": usage_metadata,
+                "chat_cache_hit": False,
+                "chat_retry_count": retry_count,
+                "chat_http_status": http_status,
             },
         )
         return result

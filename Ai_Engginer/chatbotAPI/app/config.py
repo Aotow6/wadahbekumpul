@@ -23,6 +23,7 @@ class Settings:
     http_timeout: float = 20.0
     max_context_days: int = 180
     cafe_concurrency: int = 8
+    local_answer_cache_ttl: int = 300
 
     @classmethod
     def from_env(cls) -> Settings:
@@ -40,6 +41,12 @@ class Settings:
             http_timeout=float(os.getenv("HTTP_TIMEOUT", cls.http_timeout)),
             max_context_days=int(os.getenv("MAX_CONTEXT_DAYS", cls.max_context_days)),
             cafe_concurrency=int(os.getenv("CAFE_CONCURRENCY", cls.cafe_concurrency)),
+            local_answer_cache_ttl=int(
+                os.getenv(
+                    "LOCAL_ANSWER_CACHE_TTL",
+                    cls.local_answer_cache_ttl,
+                )
+            ),
         )
 
 

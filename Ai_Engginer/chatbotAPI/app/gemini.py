@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import random
 from urllib.parse import quote
 
 import httpx
@@ -73,11 +74,13 @@ class GeminiApiError(Exception):
         message: str,
         status_code: int = 502,
         fallback_reason: str = "gemini_error",
+        retry_count: int = 0,
     ) -> None:
         super().__init__(message)
         self.message = message
         self.status_code = status_code
         self.fallback_reason = fallback_reason
+        self.retry_count = retry_count
 
 
 class GeminiClient:
@@ -111,23 +114,36 @@ class GeminiClient:
                 )
             except httpx.TimeoutException as exc:
                 if attempt < 2:
-                    await asyncio.sleep(0.25 * (2 ** attempt))
+                    await asyncio.sleep(
+                        0.25 * (2 ** attempt) + random.uniform(0, 0.1)
+                    )
                     continue
                 raise GeminiApiError(
                     f"Permintaan {operation} ke Gemini melewati batas waktu.",
                     504,
                     "timeout",
+                    attempt + 1,
                 ) from exc
             except httpx.HTTPError as exc:
                 raise GeminiApiError(
                     f"Gagal menghubungi layanan Gemini saat {operation}.",
                     fallback_reason="network_error",
+                    retry_count=attempt + 1,
                 ) from exc
 
             if response.status_code >= 400:
                 retryable = response.status_code in (429, 500, 502, 503, 504)
                 if retryable and attempt < 2:
-                    await asyncio.sleep(0.25 * (2 ** attempt))
+                    retry_after = None
+                    headers = getattr(response, "headers", {})
+                    if headers:
+                        retry_after = headers.get("retry-after")
+                    delay = (
+                        float(retry_after)
+                        if retry_after and retry_after.replace(".", "", 1).isdigit()
+                        else 0.25 * (2 ** attempt)
+                    )
+                    await asyncio.sleep(delay + random.uniform(0, 0.1))
                     continue
 
                 if response.status_code in (401, 403):
@@ -144,12 +160,14 @@ class GeminiClient:
                     message,
                     503 if response.status_code in (429, 503) else 502,
                     f"http_{response.status_code}",
+                    attempt + 1,
                 )
             return response
 
         raise GeminiApiError(
             f"Permintaan {operation} ke Gemini gagal setelah retry.",
             fallback_reason="retry_exhausted",
+            retry_count=3,
         )
 
     @staticmethod

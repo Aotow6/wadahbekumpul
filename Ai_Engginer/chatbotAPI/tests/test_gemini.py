@@ -196,5 +196,6 @@ def test_assist_timeout_has_fallback_reason():
         asyncio.run(client.assist("Cek status", {"menus": []}))
     except GeminiApiError as error:
         assert error.fallback_reason == "timeout"
+        assert error.retry_count == 3
     else:
         raise AssertionError("Timeout harus ditolak.")

@@ -66,6 +66,11 @@ maksimum data yang diproses.
 Gemini. Riwayat percakapan dapat dikirim sebagai `history` (maksimal 10 giliran)
 agar pertanyaan lanjutan tetap memahami rujukan.
 
+Jawaban deterministik untuk menu, harga, ranking, omzet, dan transaksi dihitung
+lokal dan tidak memanggil Gemini. `LOCAL_ANSWER_CACHE_TTL` mengatur masa cache
+jawaban lokal dalam detik (bawaan 300). Context yang masih dikirim ke Gemini
+dibatasi pada periode dan maksimal 15 menu relevan.
+
 ## Menggunakan database Neon langsung
 
 Chatbot API dapat membaca menu dan transaksi langsung dari Neon. Isi
