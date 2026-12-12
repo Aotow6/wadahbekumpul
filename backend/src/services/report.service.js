@@ -95,6 +95,14 @@ async function prediction({ days = 7 }) {
       body: JSON.stringify(history),
       signal: controller.signal,
     });
+
+    if (response.status === 405) {
+      response = await fetch(url, {
+        method: 'GET',
+        headers: { 'X-API-Key': apiKey },
+        signal: controller.signal,
+      });
+    }
   } catch (err) {
     const error = new Error(
       err.name === 'AbortError'
