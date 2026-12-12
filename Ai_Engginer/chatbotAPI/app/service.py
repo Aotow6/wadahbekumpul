@@ -30,7 +30,19 @@ _PRODUCT_CUES = (
     "varian",
     "kebijakan",
 )
-_ANALYTICS_CUES = ("penjualan", "transaksi", "omzet", "pendapatan", "laris")
+_ANALYTICS_CUES = (
+    "penjualan",
+    "transaksi",
+    "omzet",
+    "omset",
+    "pendapatan",
+    "penghasilan",
+    "bersih",
+    "laba",
+    "keuntungan",
+    "profit",
+    "laris",
+)
 _READY_CUES = ("ready", "tersedia", "ada stok", "dijual", "jual")
 _STOP_WORDS = {
     "apa",
@@ -47,6 +59,20 @@ _STOP_WORDS = {
     "produk",
     "saja",
     "yang",
+}
+_MONTH_NAMES = {
+    "januari": 1,
+    "februari": 2,
+    "maret": 3,
+    "april": 4,
+    "mei": 5,
+    "juni": 6,
+    "juli": 7,
+    "agustus": 8,
+    "september": 9,
+    "oktober": 10,
+    "november": 11,
+    "desember": 12,
 }
 _MENU_FIELD_KEYS = (
     "name",
@@ -82,6 +108,14 @@ def _normalize_text(value: str) -> str:
     normalized = unicodedata.normalize("NFKD", value)
     normalized = "".join(char for char in normalized if not unicodedata.combining(char))
     normalized = normalized.lower()
+    normalized = normalized.replace("ayng", "yang")
+    normalized = normalized.replace("tranksaksi", "transaksi")
+    normalized = normalized.replace("transkasi", "transaksi")
+    normalized = normalized.replace("tranksaksi", "transaksi")
+    normalized = normalized.replace("akhir2", "akhir akhir")
+    normalized = normalized.replace("akhir 2", "akhir akhir")
+    normalized = normalized.replace("kemaren", "kemarin")
+    normalized = normalized.replace("omset", "omzet")
     normalized = re.sub(r"[^a-z0-9]+", " ", normalized)
     return " ".join(normalized.split())
 
@@ -156,6 +190,317 @@ def _is_analytics_question(question: str) -> bool:
 def _is_ready_question(question: str) -> bool:
     normalized = _normalize_text(question)
     return any(cue in normalized for cue in _READY_CUES)
+
+
+def _is_sold_out_question(question: str) -> bool:
+    normalized = _normalize_text(question)
+    return "habis" in normalized or "tidak tersedia" in normalized
+
+
+def _is_menu_list_question(question: str) -> bool:
+    normalized = _normalize_text(question)
+    return (
+        "menu" in normalized
+        and (
+            "lihat" in normalized
+            or "daftar" in normalized
+            or "semua" in normalized
+            or "apa saja" in normalized
+            or "kita" in normalized
+        )
+    )
+
+
+def _is_generic_product_detail_question(question: str) -> bool:
+    normalized = _normalize_text(question)
+    return (
+        normalized.strip() in {"varian", "promo", "kebijakan", "stok"}
+        or (
+            "kebijakan" in normalized
+            and ("promo" in normalized or "gimana" in normalized)
+        )
+    )
+
+
+def _format_rupiah(value: object) -> str:
+    try:
+        return f"Rp{float(value):,.0f}".replace(",", ".")
+    except (TypeError, ValueError):
+        return "belum tersedia"
+
+
+def _question_period(
+    normalized: str,
+    period_start: str,
+    period_end: str,
+) -> tuple[date, date]:
+    start = date.fromisoformat(period_start)
+    end = date.fromisoformat(period_end)
+
+    if "kemarin" in normalized:
+        day = end - timedelta(days=1)
+        return day, day
+    if "hari ini" in normalized:
+        return end, end
+
+    month_match = re.search(r"(\d+)\s+bulan", normalized)
+    if month_match:
+        months = int(month_match.group(1))
+        month_index = end.year * 12 + end.month - months
+        first = date(month_index // 12, month_index % 12 + 1, 1)
+        return first, end
+
+    day_match = re.search(r"(\d+)\s+hari", normalized)
+    if day_match:
+        days = int(day_match.group(1))
+        return max(start, end - timedelta(days=days - 1)), end
+
+    if "akhir akhir" in normalized:
+        return max(start, end - timedelta(days=29)), end
+
+    if "bulan ini" in normalized:
+        return end.replace(day=1), end
+
+    for name, month in _MONTH_NAMES.items():
+        if re.search(rf"\b{re.escape(name)}\b", normalized):
+            year = end.year
+            if month > end.month:
+                year -= 1
+            month_start = date(year, month, 1)
+            if month == 12:
+                next_month = date(year + 1, 1, 1)
+            else:
+                next_month = date(year, month + 1, 1)
+            month_end = min(end, next_month - timedelta(days=1))
+            return max(start, month_start), month_end
+
+    return start, end
+
+
+def _period_rows(
+    context: dict[str, Any],
+    table: str,
+    start: date,
+    end: date,
+    date_field: str = "day",
+) -> list[dict[str, Any]]:
+    rows = (
+        context.get("daily_summary", [])
+        if table == "v_daily_summary"
+        else context.get("database_tables", {}).get(table, [])
+    )
+    if not rows:
+        rows = context.get("database_tables", {}).get(table, [])
+
+    result = []
+    for row in rows:
+        if not isinstance(row, dict):
+            continue
+        raw_day = row.get(date_field)
+        if raw_day is None:
+            continue
+        try:
+            row_day = date.fromisoformat(str(raw_day)[:10])
+        except ValueError:
+            continue
+        if start <= row_day <= end:
+            result.append(row)
+    return result
+
+
+def _sum_field(
+    context: dict[str, Any],
+    table: str,
+    field: str,
+    start: date,
+    end: date,
+) -> float:
+    total = 0.0
+    for row in _period_rows(context, table, start, end):
+        try:
+            total += float(row.get(field) or 0)
+        except (TypeError, ValueError):
+            continue
+    return total
+
+
+def _top_staff_answer(
+    context: dict[str, Any],
+    start: date,
+    end: date,
+) -> str:
+    rows = _period_rows(
+        context,
+        "v_transaction_totals",
+        start,
+        end,
+        date_field="occurred_at",
+    )
+    totals: dict[str, int] = {}
+    names: dict[str, str] = {}
+    for row in rows:
+        if row.get("status", "SELESAI") != "SELESAI":
+            continue
+        staff_id = row.get("staff_id")
+        if staff_id is None:
+            continue
+        key = str(staff_id)
+        totals[key] = totals.get(key, 0) + 1
+        staff_name = row.get("staff_name")
+        if isinstance(staff_name, str) and staff_name.strip() and staff_name != "[REDACTED]":
+            names[key] = staff_name.strip()
+
+    if not totals:
+        return "Belum ada data transaksi staff pada periode tersebut."
+    staff_id, count = max(totals.items(), key=lambda item: item[1])
+    label = names.get(staff_id, f"Staff ID {staff_id}")
+    return f"{label} melakukan transaksi terbanyak pada periode ini: {count} transaksi."
+
+
+def _analytics_answer_for(question: str, context: dict[str, Any]) -> str | None:
+    normalized = _normalize_text(question)
+    period_start = context["period"]["start"]
+    period_end = context["period"]["end"]
+    start, end = _question_period(normalized, period_start, period_end)
+
+    if "siapa" in normalized and "transaksi" in normalized:
+        return _top_staff_answer(context, start, end)
+
+    rows = _period_rows(context, "v_daily_summary", start, end)
+    if not rows:
+        return (
+            f"Belum ada data ringkasan penjualan pada periode "
+            f"{start.isoformat()} sampai {end.isoformat()}."
+        )
+    transaction_count = sum(int(row.get("transactions") or 0) for row in rows)
+    cups = sum(int(row.get("cups") or 0) for row in rows)
+    sales = sum(float(row.get("sales") or 0) for row in rows)
+
+    if "penghasilan" in normalized or "bersih" in normalized:
+        net = _sum_field(context, "v_daily_summary", "profit_loss", start, end)
+        if net == 0:
+            net = _sum_field(context, "v_daily_summary", "gross_profit", start, end)
+        return (
+            f"Penghasilan bersih pada periode {start.isoformat()} sampai "
+            f"{end.isoformat()} adalah {_format_rupiah(net)}."
+        )
+
+    if "omzet" in normalized or "pendapatan" in normalized:
+        return (
+            f"Omzet pada periode {start.isoformat()} sampai {end.isoformat()} "
+            f"adalah {_format_rupiah(sales)}."
+        )
+
+    if "penjualan" in normalized:
+        return (
+            f"Penjualan pada periode {start.isoformat()} sampai {end.isoformat()} "
+            f"mencapai {cups} unit dari {transaction_count} transaksi "
+            f"dengan omzet {_format_rupiah(sales)}."
+        )
+
+    if "transaksi" in normalized:
+        if re.search(r"\d+\s+bulan", normalized):
+            monthly = []
+            for row in rows:
+                month = str(row.get("day", ""))[:7]
+                if month and not any(item[0] == month for item in monthly):
+                    monthly.append((month, 0))
+                for index, (item_month, count) in enumerate(monthly):
+                    if item_month == month:
+                        monthly[index] = (
+                            month,
+                            count + int(row.get("transactions") or 0),
+                        )
+                        break
+            breakdown = ", ".join(
+                f"{month}: {count} transaksi"
+                for month, count in sorted(monthly)
+            )
+            return (
+                f"Pada periode {start.isoformat()} sampai {end.isoformat()} "
+                f"terjadi {transaction_count} transaksi."
+                + (f" Rincian bulanan: {breakdown}." if breakdown else "")
+            )
+        return (
+            f"Pada periode {start.isoformat()} sampai {end.isoformat()} "
+            f"terjadi {transaction_count} transaksi selesai."
+        )
+
+    return None
+
+
+def data_answer_for(question: str, context: dict[str, Any]) -> str | None:
+    normalized = _normalize_text(question)
+
+    if _is_analytics_question(question):
+        return _analytics_answer_for(question, context)
+
+    if "hallo" in normalized or "halo" in normalized or "hai" in normalized:
+        return (
+            "Halo! Saya siap membantu informasi produk, stok, promo, kebijakan, "
+            "dan ringkasan penjualan usaha."
+        )
+
+    if "bantu" in normalized and ("apa" in normalized or "aja" in normalized):
+        return (
+            "Saya bisa membantu cek menu, harga, stok, varian, promo, kebijakan, "
+            "serta ringkasan penjualan dan transaksi usaha."
+        )
+
+    menus = context.get("menus", [])
+    if _is_ready_question(question):
+        rows = [
+            f"{_menu_name(menu)}: {_format_price(menu.get('price'))}"
+            for menu in menus
+            if _is_ready(menu)
+        ]
+        if rows:
+            return "Menu yang ready saat ini:\n- " + "\n- ".join(rows)
+        return "Tidak ada menu yang ready berdasarkan data yang tersedia."
+
+    if _is_menu_list_question(question):
+        rows = []
+        for menu in menus:
+            name = _menu_name(menu)
+            status = "ready" if _is_ready(menu) else "habis"
+            rows.append(f"{name}: {_format_price(menu.get('price'))} ({status})")
+        if rows:
+            return "Menu yang tersedia saat ini:\n- " + "\n- ".join(rows)
+        return "Belum ada data menu pada katalog."
+
+    if _is_sold_out_question(question):
+        names = [
+            _menu_name(menu)
+            for menu in menus
+            if not _is_ready(menu)
+        ]
+        if names:
+            return "Menu yang sedang habis: " + ", ".join(names) + "."
+        return "Tidak ada menu habis berdasarkan data yang tersedia."
+
+    if "varian" in normalized:
+        rows = []
+        for menu in menus:
+            variants = menu.get("variants") or menu.get("variant")
+            if variants:
+                rows.append(f"{_menu_name(menu)}: {variants}")
+        if rows:
+            return "Varian produk yang tersedia:\n- " + "\n- ".join(rows)
+        return "Data varian produk belum tersedia pada katalog."
+
+    if "promo" in normalized or "kebijakan" in normalized:
+        rows = []
+        for menu in menus:
+            promo = menu.get("promo") or menu.get("promotion")
+            policy = menu.get("policy")
+            detail = promo or policy
+            if detail:
+                rows.append(f"{_menu_name(menu)}: {detail}")
+        if rows:
+            return "Data promo/kebijakan yang tersedia:\n- " + "\n- ".join(rows)
+        return "Data promo atau kebijakan belum tersedia pada katalog."
+
+    return None
 
 
 def _parse_stock(menu: dict[str, Any]) -> float | None:
@@ -252,11 +597,23 @@ def _retrieve_context(
     ):
         return context, len(context.get("menus", []))
 
-    if _is_ready_question(question) or _product_terms(question):
+    if _is_sold_out_question(question):
+        selected = [
+            menu
+            for menu in context.get("menus", [])
+            if not _is_ready(menu)
+        ]
+    elif _is_ready_question(question):
         retrieval_question = question
+        selected = _select_menus(retrieval_question, context.get("menus", []))
+    elif _is_menu_list_question(question) or _is_generic_product_detail_question(question):
+        selected = context.get("menus", [])
+    elif _product_terms(question):
+        retrieval_question = question
+        selected = _select_menus(retrieval_question, context.get("menus", []))
     else:
         retrieval_question = f"{history_query} {question}".strip()
-    selected = _select_menus(retrieval_question, context.get("menus", []))
+        selected = _select_menus(retrieval_question, context.get("menus", []))
     retrieval_context = {
         "period": context["period"],
         "menus": selected,
@@ -332,6 +689,17 @@ def fallback_assist(
     menus = (context or {}).get("menus", [])
     catalog = (context or {}).get("catalog", menus)
     normalized = _normalize_text(question)
+    data_answer = data_answer_for(question, context or {})
+    if data_answer:
+        intent = "tanya_produk" if _is_product_question(question) or _is_analytics_question(question) else "lainnya"
+        route = "rag" if intent == "tanya_produk" else "fallback"
+        return {
+            "answer": data_answer,
+            "intent": intent,
+            "confidence": 0.95 if intent == "tanya_produk" else 0.9,
+            "alasan": "Pertanyaan dijawab dari ringkasan data yang tersedia.",
+            "rute": route,
+        }
     product_cues = ("harga", "stok", "ready", "tersedia", "produk", "menu", "promo", "diskon", "varian", "kebijakan")
 
     if any(cue in normalized for cue in product_cues):
@@ -429,12 +797,29 @@ class ChatService:
 
         units_sold: dict[str, int] = {}
         completed_transactions = 0
+        total_sales = 0.0
+        total_cups = 0
         monthly_sales: dict[str, dict[str, object]] = {}
+        daily_metrics: dict[str, dict[str, object]] = {}
         for day, transactions in zip(dates, transactions_by_day):
             month = day.strftime("%Y-%m")
             month_summary = monthly_sales.setdefault(
                 month,
-                {"completed_transactions": 0, "units_sold_by_menu": {}},
+                {
+                    "completed_transactions": 0,
+                    "units_sold_by_menu": {},
+                    "sales": 0.0,
+                    "cups": 0,
+                },
+            )
+            day_summary = daily_metrics.setdefault(
+                day.isoformat(),
+                {
+                    "day": day.isoformat(),
+                    "transactions": 0,
+                    "sales": 0.0,
+                    "cups": 0,
+                },
             )
             month_units = month_summary["units_sold_by_menu"]
             assert isinstance(month_units, dict)
@@ -444,9 +829,34 @@ class ChatService:
                 if transaction.get("status", "SELESAI") != "SELESAI":
                     continue
                 completed_transactions += 1
+                day_summary["transactions"] = int(day_summary["transactions"]) + 1
                 month_summary["completed_transactions"] = (
                     int(month_summary["completed_transactions"]) + 1
                 )
+                transaction_sales = 0.0
+                for key in ("total_amount", "sales", "grand_total", "total"):
+                    value = transaction.get(key)
+                    if value is not None:
+                        try:
+                            transaction_sales = float(value)
+                        except (TypeError, ValueError):
+                            transaction_sales = 0.0
+                        break
+                transaction_cups = 0
+                for key in ("cups", "quantity", "qty"):
+                    value = transaction.get(key)
+                    if value is not None:
+                        try:
+                            transaction_cups = int(value)
+                        except (TypeError, ValueError):
+                            transaction_cups = 0
+                        break
+                total_sales += transaction_sales
+                total_cups += transaction_cups
+                day_summary["sales"] = float(day_summary["sales"]) + transaction_sales
+                day_summary["cups"] = int(day_summary["cups"]) + transaction_cups
+                month_summary["sales"] = float(month_summary["sales"]) + transaction_sales
+                month_summary["cups"] = int(month_summary["cups"]) + transaction_cups
                 for name, quantity in _summary_counts(transaction.get("items_summary")).items():
                     units_sold[name] = units_sold.get(name, 0) + quantity
                     month_units[name] = int(month_units.get(name, 0)) + quantity
@@ -459,6 +869,7 @@ class ChatService:
                 for tx in transactions
             )
         ]
+        database_daily = database_tables.get("v_daily_summary", [])
         context = {
             "period": {"start": start.isoformat(), "end": today.isoformat(), "days": days},
             "available_data_range": {
@@ -467,12 +878,15 @@ class ChatService:
                 "note": "Jika kosong, tidak ada transaksi selesai pada periode tersebut.",
             },
             "menus": menu_context,
+            "daily_summary": database_daily or list(daily_metrics.values()),
             "database_tables": {
                 table: rows[:50]
                 for table, rows in database_tables.items()
             },
             "sales_summary": {
                 "completed_transactions": completed_transactions,
+                "sales": total_sales,
+                "cups": total_cups,
                 "units_sold_by_menu": [
                     {"menu": name, "units_sold": count}
                     for name, count in sorted(units_sold.items(), key=lambda item: (-item[1], item[0]))[:100]
@@ -482,6 +896,8 @@ class ChatService:
                 {
                     "month": month,
                     "completed_transactions": summary["completed_transactions"],
+                    "sales": summary["sales"],
+                    "cups": summary["cups"],
                     "units_sold_by_menu": [
                         {"menu": name, "units_sold": count}
                         for name, count in sorted(
@@ -507,7 +923,10 @@ class ChatService:
     ) -> dict[str, object]:
         started = time.perf_counter()
         context, _, _ = await self._build_context(days, as_of)
+        computed_answer = data_answer_for(question, context)
         retrieval_context, retrieval_count = _retrieve_context(question, context, history)
+        if computed_answer:
+            retrieval_context["computed_answer"] = computed_answer
         fallback_reason: str | None = None
         finish_reason: str | None = None
         usage_metadata: dict[str, object] | None = None
@@ -522,6 +941,18 @@ class ChatService:
                 result = await self._gemini.assist(question, retrieval_context, history)
                 finish_reason = result.pop("_finish_reason", None)
                 usage_metadata = result.pop("_usage_metadata", None)
+                if computed_answer:
+                    result["answer"] = computed_answer
+                    if _is_analytics_question(question) or _is_product_question(question):
+                        result["intent"] = "tanya_produk"
+                        result["confidence"] = 0.95
+                        result["alasan"] = "Pertanyaan dijawab dari data yang tersedia."
+                        result["rute"] = "rag"
+                    else:
+                        result["intent"] = "lainnya"
+                        result["confidence"] = 0.9
+                        result["alasan"] = "Pertanyaan umum dijawab secara langsung."
+                        result["rute"] = "fallback"
                 source = "gemini"
                 warning = None
             except GeminiApiError as exc:

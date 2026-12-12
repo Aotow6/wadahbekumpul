@@ -41,6 +41,8 @@ rujukan.
 satu kalimat dan arahkan kembali ke hal yang bisa dibantu.
 11. Jika ada stok rendah atau promo aktif yang relevan, sebutkan singkat di
 akhir sebagai info tambahan.
+12. Jika blok <DATA> memiliki field `computed_answer`, gunakan angka dan fakta
+dari nilai tersebut sebagai sumber utama, lalu sajikan secara natural.
 
 Contoh:
 Pengguna: harga kopi nakal berapa

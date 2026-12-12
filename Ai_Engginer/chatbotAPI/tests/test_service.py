@@ -3,7 +3,13 @@ from datetime import date, timedelta
 
 from app.config import Settings
 from app.gemini import GeminiApiError
-from app.service import ChatService, _retrieve_context, _summary_counts, fallback_assist
+from app.service import (
+    ChatService,
+    _retrieve_context,
+    _summary_counts,
+    data_answer_for,
+    fallback_assist,
+)
 
 
 class FakeCafe:
@@ -123,6 +129,8 @@ def test_chat_context_aggregates_only_completed_sales_and_safe_menu_fields():
         assert start == end
         assert gemini.context["sales_summary"] == {
             "completed_transactions": 1,
+            "sales": 0.0,
+            "cups": 0,
             "units_sold_by_menu": [
                 {"menu": "Kopi Susu (Shot)", "units_sold": 2},
                 {"menu": "Americano", "units_sold": 1},
@@ -167,6 +175,8 @@ def test_context_includes_monthly_transaction_analytics():
         assert gemini.context["monthly_summary"] == [{
             "month": "2026-10",
             "completed_transactions": 31,
+            "sales": 0.0,
+            "cups": 0,
             "units_sold_by_menu": [
                 {"menu": "Kopi Susu (Shot)", "units_sold": 62},
                 {"menu": "Americano", "units_sold": 31},
@@ -263,3 +273,88 @@ def test_fallback_answers_are_distinct_and_never_leak_internal_instruction():
     assert price != missing
     assert "Cek data produk yang tersedia" not in ready + price + missing
     assert "Kopi Nakal harganya Rp18.000" in price
+
+
+def test_grounded_analytics_answers_requested_questions():
+    context = {
+        "period": {
+            "start": "2026-06-16",
+            "end": "2026-12-12",
+            "days": 180,
+        },
+        "daily_summary": [
+            {
+                "day": "2026-12-11",
+                "transactions": 5,
+                "sales": 500000,
+                "cups": 10,
+                "profit_loss": 100000,
+            },
+            {
+                "day": "2026-12-01",
+                "transactions": 3,
+                "sales": 300000,
+                "cups": 6,
+                "profit_loss": 60000,
+            },
+            {
+                "day": "2026-10-10",
+                "transactions": 4,
+                "sales": 400000,
+                "cups": 8,
+                "profit_loss": 80000,
+            },
+        ],
+        "database_tables": {
+            "v_transaction_totals": [
+                {"occurred_at": "2026-12-11", "staff_id": 7, "status": "SELESAI"},
+                {"occurred_at": "2026-12-10", "staff_id": 7, "status": "SELESAI"},
+                {"occurred_at": "2026-12-09", "staff_id": 9, "status": "SELESAI"},
+            ],
+        },
+        "menus": [],
+    }
+
+    assert "5 transaksi" in data_answer_for("bagaimana penjualan kemaren?", context)
+    assert "Rp800.000" in data_answer_for("omset bulan ini berapa", context)
+    assert "Rp400.000" in data_answer_for("omset bulan oktober berapa", context)
+    assert "Rp1.200.000" in data_answer_for("omset kita berapa", context)
+    assert "Rp240.000" in data_answer_for(
+        "penghasilan bersih yang kita dapatkan berapa selama ini",
+        context,
+    )
+    assert "8 transaksi" in data_answer_for(
+        "berapa transkasi yang terjadi akhir2 ini",
+        context,
+    )
+    assert "Rincian bulanan" in data_answer_for(
+        "berikan aku data tranksaksi 3 bulan terakhir",
+        context,
+    )
+    assert "Staff ID 7" in data_answer_for(
+        "siapa orang yang paling banyak melakukan tranksaksi",
+        context,
+    )
+
+
+def test_product_and_general_questions_get_contextual_answers():
+    context = {
+        "period": {"start": "2026-12-01", "end": "2026-12-12", "days": 12},
+        "menus": [
+            {"name": "Kopi Nakal", "price": 18000, "available": True, "stock": 24},
+            {"name": "Es Teh", "price": 6000, "available": False, "stock": 0},
+        ],
+    }
+
+    assert "Kopi Nakal" in data_answer_for("aku mau lihat menu kita", context)
+    assert "Es Teh" in data_answer_for("stok apa yang lagi habis", context)
+    assert "Data varian produk belum tersedia" in data_answer_for("varian", context)
+    assert "Data promo atau kebijakan belum tersedia" in data_answer_for(
+        "kebijakan promo nya gimana",
+        context,
+    )
+    assert "Saya bisa membantu" in data_answer_for(
+        "kamu bisa bantu aku apa aja",
+        context,
+    )
+    assert "Halo!" in data_answer_for("hallo", context)
